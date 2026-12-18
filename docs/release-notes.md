@@ -1,6 +1,6 @@
 # Walmart Research v2.3.66
 
-[项目首页](../README.md) · [English](../README.en.md) · [完整功能指南](features.md) · [下载当前源码](https://github.com/CALOS985/walmart-research/archive/refs/heads/main.zip)
+[项目首页](../README.md) · [English](../README.en.md) · [五页产品指南（PDF）](Walmart-Research-Guide.pdf) · [完整功能指南](features.md) · [下载当前源码](https://github.com/CALOS985/walmart-research/archive/refs/heads/main.zip)
 
 **本次更新补全了公开版产品说明、界面截图和可下载样例。** 应用版本仍为 v2.3.66，已有部署无需迁移数据库或更换助手。以下是这个版本可以使用的功能。
 

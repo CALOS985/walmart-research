@@ -11,7 +11,7 @@ A self-hosted research dashboard for Walmart US sellers, analysts, and product t
 [![License](https://img.shields.io/badge/license-MIT-23845e)](LICENSE)
 [![Interface](https://img.shields.io/badge/UI-Simplified_Chinese-193b4a)](#try-the-demo)
 
-[中文版](README.md) · [Run the demo](#try-the-demo) · [Workflow](#follow-the-evidence) · [Feature guide (中文)](docs/features.md) · [Hosted dashboard](https://wmtnb.com/) · [Contact](#contact)
+[中文版](README.md) · [Product guide (PDF, 中文)](docs/Walmart-Research-Guide.pdf) · [Run the demo](#try-the-demo) · [Workflow](#follow-the-evidence) · [Feature guide (中文)](docs/features.md) · [Hosted dashboard](https://wmtnb.com/) · [Contact](#contact)
 
 </div>
 

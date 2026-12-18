@@ -11,7 +11,7 @@
 [![MIT](https://img.shields.io/badge/license-MIT-23845e)](LICENSE)
 [![界面](https://img.shields.io/badge/UI-简体中文-193b4a)](docs/tour.md)
 
-[本地演示](#本地演示) · [完整功能指南](docs/features.md) · [图文案例](docs/tour.md) · [在线工作台](https://wmtnb.com/) · [部署指南](docs/self-hosting.md) · [English](README.en.md) · [联系作者](#联系作者)
+[五页产品指南（PDF）](docs/Walmart-Research-Guide.pdf) · [本地演示](#本地演示) · [完整功能指南](docs/features.md) · [图文案例](docs/tour.md) · [在线工作台](https://wmtnb.com/) · [部署指南](docs/self-hosting.md) · [English](README.en.md) · [联系作者](#联系作者)
 
 </div>
 
