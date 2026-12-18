@@ -72,6 +72,8 @@ Aster costs **$299.99** and ranks first organically. Meadow costs **$65 less** b
 
 ![Five fictional sofas compared by price, organic rank, displayed position, and timestamped inventory signals](docs/images/comparison.png)
 
+**How sensitive is the sales estimate?** The tracking page (产品追踪) divides written reviews by an assumed review rate. Aster has 242 written reviews. At 1% the model gives 24,200 units, and at 2% it gives 12,100. Neither figure measures actual orders or monthly sales. A separate estimate subtracts an assumed review lag from the earliest observed review date. Missing reviews, merged variants and incentives can change both estimates. [See the two estimates](docs/images/listing-estimates.png).
+
 ### 2. Check how often a promising newcomer appeared
 
 In **智能选品**, look for new entrants, sustained rank gains, or highly ranked listings with few reviews. Select **查看依据** to inspect the evidence behind a score.
