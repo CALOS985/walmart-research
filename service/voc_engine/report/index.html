@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>沃尔玛 VOC 离线报告</title>
+  <!-- report-style -->
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="topline">
+      <div class="report-name"><span class="brand">沃尔玛 VOC</span><span>离线报告</span></div>
+      <nav aria-label="报告导航"><a href="#overview">评分</a><a href="#feedback">反馈</a><a href="#reviews">评论</a><a href="#product" id="product-nav" hidden>商品</a></nav>
+    </div>
+    <div class="hero">
+      <div>
+        <div class="item" id="item"></div>
+        <h1 id="title">商品评论</h1>
+        <p class="sample" id="sample"></p>
+        <span class="badge" id="sample-badge" hidden></span>
+      </div>
+      <section class="score" aria-label="平均评分">
+        <span>平均评分</span>
+        <div class="score-main"><strong id="average">—</strong><span>/ 5</span></div>
+        <span id="score-base"></span>
+      </section>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="overview" id="overview" aria-label="评分概览">
+    <div class="metrics" id="metrics"></div>
+    <div class="charts">
+      <section class="panel"><h2>星级分布</h2><div class="stars" id="stars"></div></section>
+      <section class="panel">
+        <div class="panel-head"><h2>月度趋势</h2>
+          <select id="trend-range" aria-label="月份范围"><option value="12">近 12 个月</option><option value="24">近 24 个月</option><option value="all">全部月份</option></select>
+        </div>
+        <div id="trend" class="trend"></div>
+      </section>
+    </div>
+    <details class="support" id="method" hidden><summary>样本与统计说明</summary><div class="support-content" id="method-content"></div></details>
+  </section>
+
+  <section id="feedback" class="section">
+    <h2 class="section-title">主要反馈</h2>
+    <div class="reasons" id="reasons"></div>
+    <details class="support" id="topics" hidden><summary>主题标签</summary><div class="support-content dimensions" id="dimensions"></div></details>
+    <details class="support" id="word-section" hidden>
+      <summary>词频</summary>
+      <div class="support-content">
+        <div class="panel-head">
+          <select id="word-scope" aria-label="词频范围"><option value="all">全部评论</option><option value="negative">差评</option><option value="positive">好评</option><option value="phrases">常见短语</option></select>
+          <button type="button" class="secondary" id="word-download">下载 PNG</button>
+        </div>
+        <div class="words" id="words"></div>
+      </div>
+    </details>
+  </section>
+
+  <section id="reviews" class="section">
+    <h2 class="section-title">评论明细</h2>
+    <div class="panel review-panel">
+      <div class="filters" aria-label="筛选评论">
+        <label class="query">搜索<input type="search" id="review-search" placeholder="评论、标签或 Item ID"></label>
+        <label>评分<select id="rating-filter">
+          <option value="">全部评分</option><option value="bad">1–2 星</option><option value="good">4–5 星</option>
+          <option value="5">5 星</option><option value="4">4 星</option><option value="3">3 星</option><option value="2">2 星</option><option value="1">1 星</option>
+        </select></label>
+        <label>购买验证<select id="verified-filter"><option value="">全部</option><option value="yes">已验证</option><option value="no">无验证徽章</option><option value="unknown">未知</option></select></label>
+        <label>起始日期<input id="date-from" type="date"></label>
+        <label>结束日期<input id="date-to" type="date"></label>
+      </div>
+      <div class="review-count">
+        <span id="filtered-count" role="status"></span>
+        <button type="button" class="text-button" id="clear-filters" hidden>清除筛选</button>
+      </div>
+      <div class="review-list" id="review-rows"></div>
+      <div class="pagination" id="pagination" hidden>
+        <button type="button" class="secondary" id="prev-page">上一页</button><span id="table-page" aria-live="polite"></span><button type="button" class="secondary" id="next-page">下一页</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="product" class="section" hidden>
+    <h2 class="section-title">商品资料</h2>
+    <div class="panel" id="product-details"></div>
+  </section>
+</main>
+<footer class="wrap footer" id="as-of"></footer>
+<dialog id="review-dialog" aria-labelledby="detail-title">
+  <div class="dialog-head"><strong>评论原文</strong><button type="button" class="secondary" id="close-dialog">关闭</button></div>
+  <div id="review-detail"></div>
+</dialog>
+<!-- report-data -->
+<!-- report-script -->
+</body>
+</html>

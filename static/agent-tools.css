@@ -1,0 +1,134 @@
+/* Prompt library inside the dashboard's shared modal. */
+#modal:has(#at-library) {
+  width: min(790px, calc(100vw - 26px));
+  max-height: 94dvh;
+  padding: clamp(16px, 3.1vw, 26px);
+}
+#at-library { font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+#at-library .at-toolbar, #at-library .at-actions, #at-library .at-categories {
+  display: flex; gap: 9px; align-items: center;
+}
+#at-library .input { width: 100%; font-size: 13px; min-width: 0; }
+#at-search { flex: 1; }
+#at-library .at-categories {
+  flex-wrap: wrap; gap: 4px; margin: 14px 0;
+  border-bottom: 1px solid var(--line); padding-bottom: 12px;
+}
+#at-library small { color: var(--muted); font-size: 12px; }
+#at-library .at-categories small { margin-left: auto; }
+#at-library button:not(.btn) {
+  font-size: 13px; color: #405b6e; cursor: pointer;
+  background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 6px 12px;
+}
+#at-library button:not(.btn):hover { background: #f2f8f8; }
+#at-library button[aria-pressed=true] {
+  background: var(--teal-light); color: #00665c; font-weight: 600;
+}
+#at-library .at-browse {
+  display: grid; grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+  height: clamp(284px, 43dvh, 398px); gap: 16px;
+}
+#at-library .at-list {
+  position: relative; overflow: auto; overscroll-behavior: contain;
+  padding-right: 6px; scrollbar-width: thin;
+}
+#at-library .at-list button {
+  display: block; width: 100%; text-align: left; padding: 11px 12px; margin-bottom: 4px;
+}
+#at-library .at-list button:focus-visible { outline-offset: -2px; }
+#at-library .at-list button[aria-pressed=true] { background: #edf8f6; border-color: #a0d6cb; }
+#at-library .at-list b, #at-library .at-list span {
+  display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+#at-library .at-list span { font-size: 12px; color: var(--muted); margin-top: 5px; font-weight: 400; }
+#at-library .at-preview {
+  min-height: 0; border: 1px solid var(--line); border-radius: 12px;
+  background: #f9fbfc; display: flex; flex-direction: column;
+}
+#at-library .at-prompt { padding: 18px; flex: 1; min-height: 0; overflow: auto; }
+#at-library .at-prompt small { background: var(--teal-light); color: #006459; border-radius: 5px; padding: 3px 7px; }
+#at-library h3 { font-size: 16px; margin: 12px 0 8px; }
+#at-library .at-prompt p { white-space: pre-wrap; font-size: 14px; line-height: 1.8; color: #314f61; margin: 0; }
+#at-library .at-actions { justify-content: flex-end; flex-wrap: wrap; }
+#at-library .at-preview .at-actions { padding: 12px; border-top: 1px solid var(--line); }
+#at-library [data-do=use] { margin-left: auto; }
+#at-library.at-editing > :is(.at-toolbar, .at-browse, .at-categories) { display: none; }
+#at-library fieldset { padding: 0; border: 0; margin: 0; min-width: 0; }
+#at-library .at-editor label { display: block; font-weight: 600; margin-top: 14px; }
+#at-library .at-editor .input { margin-top: 6px; display: block; font-weight: 400; line-height: 1.7; }
+#at-library .at-editor textarea { resize: vertical; min-height: 126px; max-height: 45dvh; }
+#at-count { display: block; text-align: right; margin: 6px 0 9px; }
+#at-library .at-status:not(:empty) { margin-top: 12px; color: var(--teal); }
+#at-library .at-status.at-error { color: var(--red); }
+#at-library .at-empty, .at-charts .at-empty { margin: auto; padding: 18px; color: var(--muted); }
+@media (max-width: 620px) {
+  #at-library .at-browse { grid-template-columns: minmax(0,1fr); grid-template-rows: 1fr 1.7fr; height: clamp(326px, 56dvh, 490px); gap: 10px; }
+  #at-library .at-list button { margin: 0; padding: 6px 9px; }
+  #at-library .at-list span { display: none; }
+  #at-library .at-prompt { padding: 12px; }
+  #at-library h3 { font-size: 15px; margin: 8px 0 4px; }
+  #at-library .at-preview .at-actions { padding: 8px; gap: 5px; }
+  #at-library .at-preview .btn { font-size: 12px; padding: 8px; }
+  #at-library .at-toolbar .btn { padding: 9px 8px; }
+  #at-library .at-categories button { padding: 6px 8px; }
+}
+
+/* Local evidence charts fit both the evidence column and a full answer. */
+.at-charts {
+  color: var(--ink); font-size: 13px; line-height: 1.45;
+  min-width: 0; max-width: 100%; margin-block: 10px; text-align: left; white-space: normal;
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.at-charts .at-source {
+  background: white; border: 1px solid var(--line); border-radius: 12px;
+  padding: 0 12px; margin-block: 7px; min-width: 0;
+}
+.at-charts .at-source > summary {
+  padding: 12px 0; font-size: 13px; font-weight: 600; cursor: pointer; color: #274858;
+}
+.at-charts .at-source > summary b { color: var(--teal); margin-inline: 2px 3px; }
+.at-charts .at-switch { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 6px; }
+.at-charts .at-switch button {
+  color: #445f72; background: #f1f5f8; font-size: 12px; border: 0; border-radius: 6px;
+  cursor: pointer; font-weight: 500; padding: 7px 9px; line-height: 1.45; text-align: left;
+  max-width: 100%; white-space: normal; overflow-wrap: anywhere;
+}
+.at-charts .at-switch [aria-pressed=true] { color: #006459; font-weight: 650; background: #ddf4ee; }
+.at-charts .at-switch button:hover { box-shadow: inset 0 0 0 1px #8fcbc0; }
+.at-charts .at-plot { max-width: 540px; border-radius: 6px; margin-inline: auto; }
+.at-charts .at-plot svg {
+  display: block; width: 100%; height: auto; fill: none; stroke: none;
+  font-size: 10px; font-family: var(--font);
+}
+.at-charts .at-plot text { fill: #5a7283; }
+.at-charts .at-gridline { stroke: #dae5e9; stroke-dasharray: 4 3; stroke-width: 1; }
+.at-charts .at-gridline.at-zero { stroke: #a2b4bf; stroke-dasharray: none; }
+.at-charts .at-trace { fill: none; stroke: #088179; stroke-width: 2.1; stroke-linecap: round; }
+.at-charts .at-mark circle { fill: #fff; stroke: #07786e; stroke-width: 1.7; }
+.at-charts .at-mark.at-picked circle { fill: #00776e; stroke: #ccf1e7; stroke-width: 3; r: 5px; }
+.at-charts .at-mark.at-picked line { stroke: #77b6ad; stroke-width: 1; stroke-dasharray: 3 2; }
+.at-charts .at-bar { fill: #09847a; opacity: .67; }
+.at-charts .at-bar.at-negative { fill: #c06439; }
+.at-charts .at-picked .at-bar { opacity: 1; }
+.at-charts .at-hit { fill: transparent; stroke: none; cursor: crosshair; }
+.at-charts .at-readout {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  margin-block: 4px; text-align: center; font-size: 12px; color: #405c70;
+}
+.at-charts .at-readout strong { color: #00695d; font-size: 13px; display: inline-block; margin-left: 4px; }
+.at-charts .at-readout button {
+  font-size: 20px; border: 1px solid var(--line); border-radius: 7px; width: 30px; flex: none;
+  height: 30px; padding: 0; text-align: center; line-height: 1; background: #fff; cursor: pointer;
+}
+.at-charts .at-readout button:disabled { color: #a2b3be; cursor: default; }
+.at-charts .at-data { font-size: 12px; color: #446477; }
+.at-charts .at-data summary { padding: 8px 0 10px; cursor: pointer; }
+.at-charts .at-data summary:hover { color: var(--teal); }
+.at-charts .at-data > div { max-height: 210px; overflow: auto; margin-bottom: 10px; }
+.at-charts .at-data table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.at-charts .at-data th, .at-charts .at-data td {
+  border-top: 1px solid var(--line); padding: 6px 0; text-align: left; font-size: 12px;
+  font-weight: 400; color: #3d5a6b; white-space: normal;
+}
+.at-charts .at-data th { width: 63%; }
+.at-charts .at-data td { text-align: right; color: var(--ink); font-weight: 600; }

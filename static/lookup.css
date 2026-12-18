@@ -1,0 +1,61 @@
+#lookup-open{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;background:#f8fafc;font-weight:500;color:#355267}
+#lookup-open kbd{font-family:inherit;font-size:11px;line-height:16px;border:1px solid #d6e0e7;border-radius:4px;background:white;padding:0 5px;color:#61778a}
+#lookup-panel{padding:0;border:1px solid #dce5ec;width:min(670px,calc(100vw - 24px));max-width:none;max-height:90vh;max-height:90dvh;margin:auto;overflow:hidden;color:#183547;background:white;box-shadow:0 20px 70px #0d26394d}
+.lk-frame{max-height:89vh;max-height:89dvh;display:flex;flex-direction:column}
+.lk-frame button{cursor:pointer;font:inherit;border:0;background:none;color:inherit;padding:0;border-radius:7px}
+.lk-frame button:focus-visible{outline:2px solid #087e75;outline-offset:-2px}
+.lk-frame button:hover{background:#edf5f6}
+.lk-head,.lk-tabs,.lk-meta,.lk-item,.lk-foot,.lk-frame #lk-here:not([hidden]){display:flex;align-items:center}
+.lk-head{padding:13px 17px;gap:12px;border-bottom:1px solid #e2eaf0;color:#496578}
+.lk-head svg{width:20px;height:20px}
+#lk-query{flex:1;min-width:0;appearance:none;border:none;outline:0;font-size:16px;line-height:32px;background:none;color:#183547}
+#lk-query::placeholder{color:#708394}
+#lk-close{border:1px solid #d6e0e7;font-size:12px;line-height:28px;padding:0 10px;white-space:nowrap}
+.lk-item mark{background:#fdf0be;color:inherit;border-radius:3px}
+.lk-frame button[data-lk-forget]{width:32px;height:32px;line-height:1;font-size:21px;color:#647d8b}
+.lk-tabs{padding:12px 18px 4px;gap:4px;font-size:13px;flex-wrap:wrap}
+.lk-tabs button{padding:8px 12px}
+.lk-tabs button[aria-pressed=true]{background:#e2f5f1;color:#006b63;font-weight:650}
+#lk-category{width:auto;margin-left:auto;padding:5px 9px;font-size:12px;height:33px}
+.lk-meta{padding:9px 20px;gap:6px;justify-content:space-between;font-size:12px;color:#5b7587;min-height:42px}
+.lk-meta button{color:#006e65;white-space:nowrap;padding:4px 6px;gap:5px}
+#lk-results{padding:0 10px 12px;height:min(420px,50vh);height:min(420px,50dvh);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#lk-results h3{margin:8px 12px 5px;font-size:12px;color:#506d81}
+.lk-item{border-radius:9px;padding:0 7px;gap:4px}
+.lk-item:has(.lk-active),.lk-item:hover{background:#edf7f5}
+.lk-frame [data-lk-open]{display:flex;align-items:center;text-align:left;gap:12px;padding:10px 5px;flex:1;min-width:0}
+.lk-frame [data-lk-open]:hover{background:transparent}
+.lk-frame [data-lk-open]>span:last-child{min-width:0}
+.lk-item strong,.lk-item small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.lk-item strong{font-size:14px;font-weight:580;color:#183547}
+.lk-item small{font-size:12px;color:#567085;margin-top:4px}
+.lk-tag{min-width:48px;font-size:11px;line-height:23px;text-align:center;background:#edf2f8;color:#415f78;border-radius:5px}
+.lk-active .lk-tag{background:#d3eee8;color:#016d62}
+.lk-frame button[data-lk-star]{width:34px;height:34px;display:grid;place-items:center;color:#7a91a2}
+.lk-frame button[data-lk-star]:hover{color:#a56c00;background:#fef5df}
+.lk-frame button[aria-pressed=true] svg{color:#a66e0d;fill:#ffd16c}
+.lk-foot{padding:12px 20px;justify-content:space-between;font-size:12px;background:#f8fafc;color:#557082;border-top:1px solid #e2eaf0}
+.lk-empty{padding:44px 14px;text-align:center;font-size:14px;color:#516e82}
+@media(max-width:1270px){.top-right:has(#lookup-open)>.region{display:none}}
+@media(max-width:1000px){#lookup-open span,#lookup-open kbd{display:none}#lookup-open{width:32px;height:32px;padding:0}}
+@media(max-width:660px){
+  .topbar:has(#lookup-open){height:auto;min-height:52px}
+  .lk-foot span:first-child{display:none}
+  .lk-foot{justify-content:center}
+  .lk-head{padding:8px 11px;gap:7px}
+  .lk-tabs{padding:10px 8px 2px;gap:1px}
+  .lk-tabs button{padding:7px 8px;font-size:12px}
+  #lk-category{font-size:11px;padding:4px}
+  .lk-meta{padding:6px 12px}
+  #lk-results{padding-left:4px;padding-right:4px}
+  .lk-item{gap:0;padding:0 2px}
+  .lk-frame [data-lk-open]{gap:6px}
+  .lk-item strong{font-size:13px}
+  .lk-item small{white-space:normal;line-height:1.5;overflow-wrap:anywhere}
+}
+@media(max-width:435px){
+  .topbar:has(#lookup-open) .top-right{gap:4px}
+  .topbar:has(#lookup-open) .top-right .btn{padding:5px;font-size:11px}
+  .topbar:has(#lookup-open) .top-right #agent-toggle{font-size:15px}
+  .topbar:has(#lookup-open) .top-right #account-open{max-width:26%}
+}

@@ -1,0 +1,35 @@
+/* Keep the active dashboard, chat drawer and dialogs out of the PDF. */
+#report-paper{display:none;--report-ready:1}
+@page report-sheet{size:A4;margin:17mm 17mm 19mm}
+@media print{
+  html:has(body.report-printing),body.report-printing{
+    position:static!important;display:block!important;background:white!important;
+    overflow:visible!important;min-height:0!important;height:auto!important;
+    min-width:0!important;width:auto!important;padding:0!important;margin:0!important
+  }
+  body.report-printing>:not(#report-paper),body.report-printing::before,body.report-printing::after,
+  body.report-printing dialog::backdrop{display:none!important}
+  body.report-printing #report-paper{
+    display:block!important;page:report-sheet;margin:0;padding:0;color:#183b4a;
+    font:11pt/1.67 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;overflow-wrap:anywhere
+  }
+  #report-paper :is(h1,h2,h3,p,pre){white-space:pre-wrap;orphans:2;widows:2;line-height:1.6;margin:0 0 6pt;color:inherit}
+  #report-paper :is(h1,h2,h3,.rp-brand){break-after:avoid;line-height:1.4}
+  #report-paper .rp-brand{color:#007970;font-size:10pt;letter-spacing:1pt;font-weight:bold}
+  #report-paper h1{font-size:21pt;color:#122f40;margin:9pt 0}
+  #report-paper .rp-meta{font-size:9pt;color:#496578}
+  #report-paper h2{font-size:14pt;color:#006e66;margin:17pt 0 9pt;border-bottom:1px solid #bfdad8;padding-bottom:5pt}
+  #report-paper h3{font-size:12pt;color:#123c4a;margin-top:12pt}
+  #report-paper :is(.rp-quote,.rp-code){background:#edf7f6;padding:7pt 10pt;border-left:2pt solid #4fafa5}
+  #report-paper .rp-code{font:9pt/1.5 Consolas,monospace;margin:0;padding-block:2pt}
+  #report-paper .rp-bullet{padding-left:12pt;text-indent:-12pt}
+  #report-paper .rp-source{font-size:9.5pt;color:#365565}
+  #report-paper table{display:table;width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;margin:7pt 0 12pt;font-size:9.5pt}
+  #report-paper tr{break-inside:avoid}
+  #report-paper thead{display:table-header-group}
+  #report-paper :is(th,td){position:static;width:auto;min-width:0;padding:5pt 6pt;white-space:pre-wrap;overflow:visible;
+    border:1px solid #d8e6e5;text-align:left;vertical-align:top;font:inherit;color:inherit}
+  #report-paper th{font-weight:bold;color:#0c574f;background:#dfefed}
+  #report-paper tr:nth-child(even) td{background:#f1f7f7}
+}

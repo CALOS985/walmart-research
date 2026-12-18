@@ -1,0 +1,136 @@
+/* Constrain to the chat pane, which can be narrow even on desktop. */
+.ac-settings {
+  container: channels / inline-size;
+  max-width: 856px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: clamp(14px, 2vw, 28px);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.ac-settings fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+.ac-settings .input[hidden] { display: none; }
+.ac-settings h3 { font-size: 17px; margin: 0; }
+.ac-settings small, .ac-settings p { color: var(--muted); font-size: 12px; font-weight: 400; }
+.ac-settings p { margin: 6px 0 16px; }
+.ac-settings h3 small { margin-inline-start: 6px; }
+.ac-settings .ac-heading, .ac-settings .ac-row, .ac-settings .ac-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.ac-settings .ac-row {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-block: 12px;
+  padding: 14px 16px;
+}
+.ac-settings .ac-row.ac-current { background: #f4fbf9; border-color: #a9d7ce; }
+.ac-settings .ac-info { flex: 1 1 240px; min-width: 0; }
+.ac-settings .ac-info strong { font-size: 14px; }
+.ac-settings .ac-badge {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1.65;
+  color: #006d64;
+  background: var(--teal-light);
+  padding: 1px 8px;
+  border-radius: 6px;
+  margin-left: 4px;
+}
+.ac-settings .ac-details { display: block; margin-top: 4px; }
+.ac-settings .ac-actions { gap: 7px; justify-content: flex-start; }
+.ac-settings .ac-presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.ac-settings .ac-presets button[data-preset] {
+  position: relative;
+  min-width: 0;
+  padding: 9px 12px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--ink);
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ac-settings [data-preset] small { display: block; font-size: 11px; margin-top: 3px; }
+.ac-settings [data-preset]:not(:disabled):hover { background: #f3fbfa; border-color: #91c9c3; }
+.ac-settings .ac-presets button[data-preset][aria-pressed=true] { border-color: var(--teal); color: #006b61; background: #edf9f6; }
+.ac-settings [data-preset][aria-pressed=true]::after {
+  content: "";
+  position: absolute;
+  right: 11px;
+  bottom: 12px;
+  width: 9px;
+  height: 5px;
+  border: solid var(--teal);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+.ac-settings .ac-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.ac-settings label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ac-settings fieldset > label, .ac-settings .ac-models { margin-top: 14px; }
+.ac-settings .input {
+  display: block;
+  width: 100%;
+  height: 39px;
+  margin-top: 6px;
+  text-overflow: ellipsis;
+}
+.ac-settings .input:read-only:not(select), .ac-settings select:disabled { color: #475f6e; background: #f5f8fa; }
+.ac-settings fieldset > small { display: block; margin-top: 5px; }
+.ac-settings label.ac-activate {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-weight: 500;
+}
+.ac-settings .ac-activate input { accent-color: var(--teal); width: 15px; height: 15px; margin: 0; }
+.ac-settings .ac-actions.ac-bottom {
+  justify-content: space-between;
+}
+.ac-settings .ac-footer {
+  position: sticky;
+  bottom: 0;
+  margin: 14px -4px 0;
+  padding: 10px 4px;
+  background: white;
+  border-top: 1px solid var(--line);
+  z-index: 1;
+}
+.ac-settings fieldset > .ac-status { position: sticky; bottom: 8px; }
+.ac-settings .input { scroll-margin-bottom: 124px; }
+.ac-settings .ac-status:not(:empty) { background: #eaf7f4; border-radius: 8px; color: #006258; padding: 10px 12px; margin-block: 12px; }
+.ac-settings .ac-status.ac-error:not(:empty) { color: var(--red); background: #fff2f2; }
+.ac-settings p.ac-error { color: var(--red); }
+.ac-settings fieldset:disabled button { cursor: wait; }
+@container channels (max-width: 620px) {
+  .ac-settings .ac-presets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container channels (max-width: 460px) {
+  .ac-settings .ac-presets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .ac-settings .ac-presets button[data-preset] { font-size: 12px; padding: 8px; }
+  .ac-settings .ac-grid { grid-template-columns: minmax(0, 1fr); }
+  .ac-settings .ac-row { padding: 12px; }
+  .ac-settings .ac-actions { gap: 6px; }
+  .ac-settings .btn.small { padding: 8px 9px; }
+  .ac-settings h3 { font-size: 15px; }
+}

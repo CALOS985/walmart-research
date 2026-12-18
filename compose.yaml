@@ -1,0 +1,90 @@
+name: walmart-research
+services:
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: research
+      POSTGRES_USER: research
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请先运行 configure.py 生成 .env}
+    volumes:
+      - sql_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U research -d research"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [private]
+  init:
+    build: .
+    image: walmart-research:2.3.66
+    command: ["python", "-m", "service.manage", "init-db"]
+    environment: &app-env
+      DATABASE_URL: postgresql+psycopg://research:${POSTGRES_PASSWORD}@db:5432/research
+      PUBLIC_URL: https://${DOMAIN:?请配置域名}
+      REGISTRATION_ENABLED: "true"
+      BROWSER_DATA_DIR: /app/data/browser
+      MAX_JOB_SECONDS: "1200"
+      MAX_JOB_PAGES: "600"
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [private]
+  web:
+    image: walmart-research:2.3.66
+    restart: unless-stopped
+    environment:
+      <<: *app-env
+      VOC_AI_BASE_URL: ${VOC_AI_BASE_URL:-}
+      VOC_AI_API_KEY: ${VOC_AI_API_KEY:-}
+      VOC_AI_MODEL: ${VOC_AI_MODEL:-}
+      VOC_MODEL_SECRET: ${VOC_MODEL_SECRET:-}
+      VOC_AI_WORKBUDDY_BASE_URL: ${VOC_AI_WORKBUDDY_BASE_URL:-}
+      AUTH_SMTP_HOST: ${AUTH_SMTP_HOST:-}
+      AUTH_SMTP_PORT: ${AUTH_SMTP_PORT:-}
+      AUTH_SMTP_SECURITY: ${AUTH_SMTP_SECURITY:-ssl}
+      AUTH_SMTP_USERNAME: ${AUTH_SMTP_USERNAME:-}
+      AUTH_SMTP_PASSWORD: ${AUTH_SMTP_PASSWORD:-}
+      AUTH_SMTP_FROM: ${AUTH_SMTP_FROM:-}
+    depends_on:
+      init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,urllib.request;u=os.environ['PUBLIC_URL'].split('//')[1];r=urllib.request.Request('http://127.0.0.1:8000/health',headers={'Host':u});urllib.request.urlopen(r,timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks: [private, outbound]
+  worker:
+    image: walmart-research:2.3.66
+    command: ["python", "-m", "service.worker"]
+    restart: unless-stopped
+    init: true
+    environment: *app-env
+    volumes:
+      - browser_data:/app/data/browser
+    depends_on:
+      init: {condition: service_completed_successfully}
+    networks: [private, outbound]
+    stop_grace_period: 60s
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls_data:/data
+      - tls_config:/config
+    depends_on: [web]
+    networks: [private, outbound]
+networks:
+  private:
+    internal: true
+  outbound: {}
+volumes:
+  sql_data: {}
+  browser_data: {}
+  tls_data: {}
+  tls_config: {}

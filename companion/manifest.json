@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "沃尔玛调研 · 服务器采集助手",
+  "version": "2.3.15",
+  "description": "通过当前浏览器采集 Walmart 关键词、TOP100 榜单与商品评论，保存到自己的调研工作台。",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "scripting",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://wmtnb.com/*",
+    "https://business.walmart.com/*",
+    "https://www.walmart.com/*",
+    "https://i5.walmartimages.com/*",
+    "https://i5.walmart.com/*"
+  ],
+  "externally_connectable": {
+    "matches": [
+      "https://wmtnb.com/*"
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "50": "icon.png"
+  },
+  "action": {
+    "default_title": "打开沃尔玛调研看板",
+    "default_icon": "icon.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAofjIgW40b0JkQlbeyjFQpMAgWEjj/vpsZsmYZk2/I/F/ARJhpzyK9sq1Z5Xa570t9Rodv6KRV4rGRMObeA2iGWz/mOhcloK67D9pcXHQa7SpZ5QSfKbLu5E/JtUjTF4aczVfjnyhppYlwwcZECOcpPqkeDvItKRpCDmEjhKOHSDov63+bKJzD8qiCFM5v9bRSJ586ZqPFJT1aqIHgtUcLyRDC8951ILl+YHW9mz8vDPFpVk909ZYVXsUIaEU+f/nCihzPUy1Vgyz9rsoSl/D2qQIOu8AAvZAvvCwtZursh9cOHK1bvRbPEy/rgqs5c5njcx8EwJ+HtvWbSOgB+YZMQIDAQAB",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  }
+}

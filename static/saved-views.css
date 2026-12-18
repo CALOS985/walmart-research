@@ -1,0 +1,49 @@
+.sv-bar {
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  padding:10px 18px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--muted);min-width:0;
+}
+.sv-bar label {display:flex;align-items:center;gap:9px;max-width:100%;min-width:0}
+.sv-bar label>span {font-weight:600;white-space:nowrap}
+.sv-bar select.input {width:184px;min-width:0;height:34px;padding:0 9px;font-size:13px}
+.sv-caption {margin-left:auto;max-width:100%;overflow-wrap:anywhere;color:#39706f}
+.sv-rank {display:block;font-size:11px;color:#126e69;white-space:nowrap;margin-top:3px}
+.sv-bar [hidden],#sv-editor [hidden] {display:none!important}
+#modal:has(#sv-editor) {width:min(580px,calc(100vw - 20px));max-height:94vh;max-height:94dvh;overflow:auto;scroll-padding-bottom:64px}
+#modal:has(#sv-editor) .modal-head {margin-bottom:15px}
+#sv-editor {display:grid;gap:14px}
+#sv-editor .field {margin:0;min-width:0}
+#sv-editor .input {width:100%;min-width:0}
+#sv-editor .sv-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#sv-editor fieldset {border:1px solid var(--line);border-radius:10px;padding:7px 12px 10px;min-width:0;margin:0}
+#sv-editor legend {font-size:12px;font-weight:600;padding:0 5px}
+#sv-editor .sv-columns {display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px}
+#sv-editor .sv-columns label {display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-size:13px;min-height:25px}
+#sv-editor .sv-help {font-size:12px;line-height:1.65;margin:0;color:var(--muted)}
+#sv-editor .form-actions {margin:0;flex-wrap:wrap;gap:8px}
+#sv-editor .sv-delete {color:#b33232;margin-right:auto}
+#sv-remove p {overflow-wrap:anywhere;font-size:15px}
+@media(max-width:660px){
+  #main #product-table[data-sv-hidden] .data-table tr>td:nth-child(4) {padding-inline:35px 25px}
+  #main .feature-footer #focus-product {display:flex;justify-content:center;align-items:center}
+  .sv-bar {padding:10px 12px;gap:6px}
+  .sv-bar label {width:100%}
+  .sv-bar select.input {flex:1}
+  .sv-caption {margin-left:0;width:100%}
+  .sv-rank {font-size:10px;white-space:normal;max-width:30px}
+  #sv-editor .form-actions {gap:5px}
+  #sv-editor .btn.small {min-height:34px;padding:6px 8px}
+  #sv-editor .input {font-size:13px;padding-inline:7px}
+  #sv-editor .sv-fields {gap:10px 8px}
+}
+@media(max-width:375px){#sv-editor .sv-fields {grid-template-columns:1fr}}
+/* Keep column indices stable for the existing mobile card layout. */
+:is(#product-table,#top100-results)[data-sv-hidden~="2"] .data-table tr > :nth-child(2),
+:is(#product-table,#top100-results)[data-sv-hidden~="3"] .data-table tr > :nth-child(3),
+:is(#product-table,#top100-results)[data-sv-hidden~="4"] .data-table tr > :nth-child(4),
+:is(#product-table,#top100-results)[data-sv-hidden~="5"] .data-table tr > :nth-child(5),
+:is(#product-table,#top100-results)[data-sv-hidden~="6"] .data-table tr > :nth-child(6),
+:is(#product-table,#top100-results)[data-sv-hidden~="7"] .data-table tr > :nth-child(7),
+:is(#product-table,#top100-results)[data-sv-hidden~="8"] .data-table tr > :nth-child(8),
+:is(#product-table,#top100-results)[data-sv-hidden~="9"] .data-table tr > :nth-child(9),
+:is(#product-table,#top100-results)[data-sv-hidden~="10"] .data-table tr > :nth-child(10) {display:none!important}

@@ -1,0 +1,159 @@
+/* Changes always compare complete runs from the same region. The trend panel
+   below is the multi-region view, intentionally kept distinct. */
+#rank-comparison {
+  margin: 0 0 var(--space);
+  scroll-margin-top: 72px;
+  overflow: hidden;
+}
+.overview-trend, #main[data-active-view="overview"] .table-panel { scroll-margin-top: 72px; }
+#rank-comparison .panel-head { padding: 16px 18px 12px; }
+#rank-comparison .panel-head p { margin-top: 3px; }
+#rank-comparison .table-tools { gap: 8px; }
+#comparison-rank, #comparison-filter { width: auto; font-size: 12px; padding: 7px 9px; }
+#comparison-filter { margin-right: 8px; padding-block: 5px; }
+#rank-comparison .table-foot { align-items: center; padding: 11px 17px; }
+#rank-comparison .table-foot span { line-height: 1.5; }
+#rank-comparison .table-foot button:disabled { color: var(--muted); }
+.comparison-empty {
+  display: flex;
+  align-items: baseline;
+  gap: 5px 14px;
+  flex-wrap: wrap;
+  padding: 12px 17px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.comparison-empty strong { color: var(--ink); }
+.change-filters {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  padding: 0 18px 16px;
+  gap: 10px;
+}
+.change-filters button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px;
+  min-width: 0;
+  padding: 12px;
+  background: #f7f9fb;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: #456072;
+  font-size: 12px;
+  line-height: 1.25;
+}
+.change-filters button b { color: var(--ink); font-size: 21px; font-weight: 650; }
+.change-filters button:hover { background: #f2faf9; border-color: #95bfb9; }
+.change-filters button[aria-pressed="true"] {
+  background: #e9f8f5;
+  color: #086961;
+  box-shadow: inset 0 0 0 1px var(--teal);
+  border-color: var(--teal);
+  font-weight: 600;
+}
+.change-filters button[aria-pressed="true"] b, .change-up, .change-new { color: var(--teal); }
+.change-down, .change-out { color: var(--red); }
+#rank-comparison .data-table :is(td,th) { padding: 10px 12px; }
+#rank-comparison .data-table :is(td,th):first-child { padding-left: 18px; }
+#rank-comparison .comparison-image { width: 74px; }
+#rank-comparison .product-cell { min-width: 170px; overflow-wrap: anywhere; }
+#rank-comparison .inventory-cell { line-height: 1.4; }
+#rank-comparison .inventory-cell :is(.inventory-delta, .table-date-zone) { margin-top: 1px; }
+#rank-comparison .inventory-cell small.table-date-zone { display: inline; margin-left: 6px; }
+#rank-comparison .inventory-delta { padding: 2px 4px; }
+.rank-sparkline {
+  color: var(--teal);
+  fill: currentColor;
+  width: 88px;
+  height: 30px;
+  display: block;
+}
+#product-table .rank-sparkline { width: 66px; height: 22px; margin-top: 5px; }
+#product-table .product-actions button { display: block; }
+#product-table .product-cell { overflow-wrap: anywhere; }
+@media (min-width: 661px) and (max-width: 1420px) {
+  #product-table .data-table :is(th,td) { padding: 11px 8px; }
+  #product-table .product-cell { min-width: 180px; gap: 7px; }
+  #product-table .product-actions { position: sticky; right: 0; background: white; box-shadow: -1px 0 var(--line); }
+  #product-table tr:has(:checked) .product-actions { background: #f7fbfb; }
+}
+@media (min-width: 801px) {
+  .overview-kpis .kpi { padding: 12px 15px; }
+  .overview-kpis .kpi-value { font-size: 22px; margin: 4px 0; }
+}
+@media (max-width: 1150px) {
+  #rank-comparison .data-table :is(td,th) { padding-inline: 7px; }
+  #rank-comparison .comparison-image { width: 62px; }
+  #rank-comparison .table-tools { flex: none; }
+  #rank-comparison .product-cell { min-width: 135px; }
+  .change-filters { gap: 7px; }
+  .change-filters button { padding: 10px 8px; }
+  .change-filters button b { font-size: 18px; }
+}
+@media (max-width: 960px) {
+  .change-filters { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .change-filters button { padding: 10px 13px; }
+  #rank-comparison .table-tools { flex: auto; }
+  #rank-comparison .table-foot { padding: 10px 13px; }
+}
+@media (max-width: 940px) {
+  #rank-comparison .panel-head { padding: 13px; }
+  #rank-comparison .table-tools { gap: 6px; }
+  .change-filters { padding: 0 12px 12px; }
+  .change-filters button { padding: 10px; }
+  #rank-comparison .data-table { display: block; white-space: normal; }
+  #rank-comparison thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  #rank-comparison tbody { display: block; }
+  #rank-comparison tbody tr {
+    display: grid;
+    grid-template-columns: 40px .65fr 1fr 1.3fr;
+    border-top: 1px solid var(--line);
+    padding: 12px;
+    gap: 4px 6px;
+    align-items: start;
+  }
+  #rank-comparison .data-table td:nth-child(n) { padding: 0; border: 0; min-width: 0; overflow-wrap: anywhere; }
+  #rank-comparison td[colspan] { grid-column: 1 / -1; }
+  #rank-comparison .comparison-image { width: 40px; height: auto; white-space: normal; align-self: center; }
+  #rank-comparison .comparison-image img { width: 36px; height: 41px; }
+  #rank-comparison td:nth-child(2) { grid-column: 2 / 4; grid-row: 1; margin-bottom: 5px; }
+  #rank-comparison .product-cell { min-width: 0; }
+  #rank-comparison td:nth-child(3) { grid-column: 1 / 3; grid-row: 2; }
+  #rank-comparison td:nth-child(4) { grid-column: 1 / 3; grid-row: 3; }
+  #rank-comparison td:nth-child(5) { grid-column: 3; grid-row: 2 / 4; }
+  #rank-comparison .with-inventory td:nth-child(6) { grid-column: 4; grid-row: 2 / 4; }
+  #rank-comparison td:last-child:not([colspan]) { grid-column: 4; grid-row: 1; justify-self: end; align-self: center; }
+  #rank-comparison td:last-child .row-action { padding-inline: 0; }
+  #rank-comparison td::before { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  #rank-comparison td:nth-child(3)::before { content: "上次 → 本次" / ""; }
+  #rank-comparison td:nth-child(5)::before { content: "价格 / USD" / ""; }
+  #rank-comparison .with-inventory td:nth-child(6)::before { content: "库存参考" / ""; }
+  #rank-comparison .inventory-cell small.table-date-zone { display: block; margin-left: 0; }
+  #product-table .product-actions button { display: inline-block; }
+}
+@media (max-width: 660px) {
+  #product-table .rank-sparkline { display: none; }
+  .change-filters button { padding: 10px 7px; font-size: 11px; }
+  #rank-comparison .table-tools { justify-content: space-between; gap: 4px; }
+  #rank-comparison .table-tools button, #comparison-rank { padding: 7px 5px; font-size: 11px; }
+  #rank-comparison .table-foot { justify-content: center; }
+  #rank-comparison .rank-sparkline { width: 74px; max-width: 100%; height: 24px; }
+  #rank-comparison .table-date-zone { line-height: 1.5; }
+  #rank-comparison .inventory-delta { white-space: normal; }
+}
+@media (max-width: 370px) {
+  #main[data-active-view="overview"] .heading-actions .btn { font-size: 11px; padding-inline: 8px; }
+  .change-filters button { justify-content: center; flex-direction: column; }
+  #rank-comparison tbody tr { grid-template-columns: 31px .6fr 1fr 1.5fr; padding: 10px; }
+  #rank-comparison td:last-child .row-action { font-size: 11px; }
+  #rank-comparison .comparison-image img { width: 29px; }
+}

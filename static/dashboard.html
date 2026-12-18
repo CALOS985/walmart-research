@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>沃尔玛调研 · Market Observatory</title><meta name="description" content="Walmart 关键词 Best Seller 排名、商品价格与评论趋势调研看板"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/server.css?v=2.3.66"><link rel="stylesheet" href="/assets/voc-view.css?v=2.3.66"><link rel="stylesheet" href="/assets/wfs-view.css?v=2.3.66"><link rel="stylesheet" href="/assets/campaign-scenario.css?v=2.3.66"><link rel="stylesheet" href="/assets/workspace.css?v=2.3.66"><link rel="stylesheet" href="/assets/overview-changes.css?v=2.3.66"><link rel="stylesheet" href="/assets/research-desk.css?v=2.3.66"><meta name="walmart-dashboard-version" content="2.3.66"><link rel="icon" type="image/png" sizes="50x50" href="/assets/favicon.png?v=d8b2bac489e5"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=d8b2bac489e5"><link rel="stylesheet" href="/assets/top100-inventory.css?v=2.3.66"><link rel="stylesheet" href="/assets/saved-views.css?v=2.3.66"><link rel="stylesheet" href="/assets/product-timeline.css?v=2.3.66"><link rel="stylesheet" href="/assets/agent.css?v=2.3.66"><link rel="stylesheet" href="/assets/agent-channels.css?v=2.3.66"><link rel="stylesheet" href="/assets/agent-tools.css?v=2.3.66"><link rel="stylesheet" href="/assets/market.css?v=2.3.66"><link rel="stylesheet" href="/assets/compare.css?v=2.3.66"><link rel="stylesheet" href="/assets/briefing.css?v=2.3.66"><link rel="stylesheet" href="/assets/voc-compare.css?v=2.3.66"><link rel="stylesheet" href="/assets/brief-mail.css?v=2.3.66"><link rel="stylesheet" href="/assets/lookup.css?v=2.3.66"><link rel="stylesheet" href="/assets/table-tools.css?v=2.3.66"><link rel="stylesheet" href="/assets/report-export.css?v=2.3.66"><link rel="stylesheet" href="/assets/reports.css?v=2.3.66"></head>
+<body>
+<aside class="sidebar dashboard-sidebar">
+  <a href="/overview" class="brand"><span class="brand-mark">✳</span><span>沃尔玛调研<small>MARKET OBSERVATORY</small></span></a>
+  <div class="workspace-label">RESEARCH WORKSPACE <span>US</span></div>
+  <nav aria-label="主要导航">
+    <a href="/overview" class="nav-item active" data-view="overview" aria-label="关键词总览" title="关键词总览" aria-current="page">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/sidebar-icons.svg#keyword-overview"></use></svg>
+      <span class="nav-label">关键词总览</span>
+    </a>
+    <a href="/briefing" class="nav-item" data-view="briefing" aria-label="经营简报" title="经营简报">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/sidebar-icons.svg?v=2.3.66#daily-report"></use></svg>
+      <span class="nav-label">经营简报</span>
+    </a>
+    <a href="/agent" class="nav-item" data-view="agent" aria-label="AI 助手" title="AI 助手">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/sidebar-icons.svg?v=2.3.66#research-agent"></use></svg>
+      <span class="nav-label">AI 助手</span>
+    </a>
+    <a href="/reports" class="nav-item" data-view="reports" aria-label="报告中心" title="报告中心">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/sidebar-icons.svg?v=2.3.66#research-reports"></use></svg>
+      <span class="nav-label">报告中心</span>
+    </a>
+    <a href="/product" class="nav-item" data-view="product" aria-label="产品追踪" title="产品追踪">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/sidebar-icons.svg#product-tracking"></use></svg>
+      <span class="nav-label">产品追踪</span>
+    </a>
+    <a href="/compare" class="nav-item" data-view="compare" aria-label="竞品对比" title="竞品对比">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/sidebar-icons.svg?v=2.3.66#compare-items"></use></svg>
+      <span class="nav-label">竞品对比</span>
+    </a>
+    <a href="/opportunities" class="nav-item" data-view="opportunities" aria-label="智能选品" title="智能选品">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/sidebar-icons.svg?v=2.3.66#opportunity-radar"></use></svg>
+      <span class="nav-label">智能选品</span>
+    </a>
+    <a href="/top100" class="nav-item" data-view="top100" aria-label="TOP100 榜单" title="TOP100 榜单">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/sidebar-icons.svg#top100"></use></svg>
+      <span class="nav-label">TOP100 榜单</span>
+    </a>
+    <a href="/voc" class="nav-item" data-view="voc" aria-label="商品评论 VOC" title="商品评论 VOC">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/sidebar-icons.svg#product-reviews"></use></svg>
+      <span class="nav-label">商品评论 VOC</span>
+    </a>
+    <a href="/voc-compare" class="nav-item" data-view="voc-compare" aria-label="多竞品 VOC" title="多竞品 VOC">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/sidebar-icons.svg?v=2.3.66#review-compare"></use></svg>
+      <span class="nav-label">多竞品 VOC</span>
+    </a>
+    <a href="/ads" class="nav-item" data-view="ads" aria-label="广告情景测算" title="广告情景测算">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/sidebar-icons.svg#ad-scenario"></use></svg>
+      <span class="nav-label">广告情景测算</span>
+    </a>
+    <a href="/wfs" class="nav-item" data-view="wfs" aria-label="WFS 费用计算器" title="WFS 费用计算器">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/sidebar-icons.svg#wfs-calculator"></use></svg>
+      <span class="nav-label">WFS 费用计算器</span>
+    </a>
+    <div class="nav-caption">管理</div>
+    <a href="/keywords" class="nav-item" data-view="keywords" aria-label="关键词与定时任务" title="关键词与定时任务">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/sidebar-icons.svg#scheduled-tasks"></use></svg>
+      <span class="nav-label">关键词与定时任务</span>
+    </a>
+    <a href="/jobs" class="nav-item" data-view="jobs" aria-label="采集记录" title="采集记录">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/sidebar-icons.svg#collection-records"></use></svg>
+      <span class="nav-label">采集记录</span><span id="active-count" class="count"></span>
+    </a>
+    <a href="/settings" class="nav-item" data-view="settings" aria-label="采集设置" title="采集设置">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/sidebar-icons.svg#collection-settings"></use></svg>
+      <span class="nav-label">采集设置</span>
+    </a>
+  </nav>
+  <div class="sidebar-bottom"><div class="side-note"><span class="live-dot"></span>持续积累真实快照<p>每一次观察，都是下一次决策的依据。</p></div><a href="/help" class="nav-item" data-view="help" aria-label="使用与统计口径" title="使用与统计口径">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/sidebar-icons.svg#guide"></use></svg>
+      <span class="nav-label">使用与统计口径</span>
+    </a><div class="side-footer dashboard-version"><span>v2.3.66</span></div></div>
+</aside>
+<div class="workspace">
+  <header class="topbar"><div class="breadcrumb">调研工作台 <span>/</span> <strong id="breadcrumb">关键词总览</strong></div><div class="top-right"><span class="region"><span class="live-dot"></span> Walmart US · <span id="ranking-mode">Best Seller</span></span><button class="btn small" id="account-open">账号</button><a class="btn small" id="admin-link" href="/admin" hidden>管理后台</a><button class="btn small" id="logout">退出</button></div></header>
+  <main id="main">
+    <div class="page-heading"><div><div class="eyebrow">MARKET INTELLIGENCE</div><h1 id="page-title">让市场变化，看得更清楚。</h1><p id="page-subtitle">跟踪前三页产品排名，发现价格、口碑与竞争格局的变化。</p></div><div class="heading-actions"><button class="btn" id="import-open">↥ 导入数据</button><button class="btn primary" id="collect-all">采集全部启用词</button></div></div>
+    <div id="verification-banner" class="verification-banner" role="status" hidden></div>
+    <section id="keyword-progress" class="panel" hidden></section>
+    <div id="view-content" aria-live="polite"></div>
+    <footer class="footer"><span>数据来自公开页面及已保存快照 · 金额单位 USD</span><span>时区 Asia/Shanghai · <span id="postal-footer">90060</span> · <span id="site-footer">商业站</span></span></footer>
+  </main>
+</div>
+<dialog id="modal" aria-labelledby="modal-title" aria-describedby="modal-subtitle"><div class="modal-head"><div><h2 id="modal-title"></h2><p id="modal-subtitle"></p></div><button id="modal-close" class="icon-btn" aria-label="关闭">×</button></div><div id="modal-body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="/assets/vendor/fflate.js"></script><script src="/assets/vendor/xlsx.js"></script><script src="/assets/page-parser.js?v=2.3.66"></script><script src="/assets/routes.js?v=2.3.66"></script><script src="/assets/session-privacy.js?v=2.3.66"></script><script src="/assets/bridge.js?v=2.3.66"></script><script src="/assets/browser-collector.js?v=2.3.66"></script><script src="/assets/top100-xlsx.js?v=2.3.66"></script><script src="/assets/top100-export.js?v=2.3.66"></script><script src="/assets/top100-batch.js?v=2.3.66"></script><script src="/assets/top100.js?v=2.3.66"></script><script src="/assets/voc-view.js?v=2.3.66"></script><script src="/assets/wfs-fees.js?v=2.3.66"></script><script src="/assets/wfs-bulk.js?v=2.3.66"></script><script src="/assets/wfs-view.js?v=2.3.66"></script><script src="/assets/campaign-scenario-model.js?v=2.3.66"></script><script src="/assets/campaign-scenario-files.js?v=2.3.66"></script><script src="/assets/campaign-scenario-view.js?v=2.3.66"></script><script src="/assets/schedule.js?v=2.3.66"></script><script src="/assets/history-range.js?v=2.3.66"></script><script src="/assets/keyword-batch.js?v=2.3.66"></script><script src="/assets/watch-desk.js?v=2.3.66"></script><script src="/assets/saved-views.js?v=2.3.66"></script><script src="/assets/product-timeline.js?v=2.3.66"></script><script src="/assets/agent-channels.js?v=2.3.66"></script><script src="/assets/agent-tools.js?v=2.3.66"></script><script src="/assets/agent.js?v=2.3.66"></script><script src="/assets/market.js?v=2.3.66"></script><script src="/assets/compare.js?v=2.3.66"></script><script src="/assets/briefing.js?v=2.3.66"></script><script src="/assets/voc-compare.js?v=2.3.66"></script><script src="/assets/brief-mail.js?v=2.3.66"></script><script src="/assets/lookup.js?v=2.3.66"></script><script src="/assets/table-tools.js?v=2.3.66"></script><script src="/assets/report-export.js?v=2.3.66"></script><script src="/assets/reports.js?v=2.3.66"></script><script src="/assets/app.js?v=2.3.66"></script>
+<script src="/assets/account.js?v=2.3.66"></script><script src="/assets/release-notice.js?v=2.3.66"></script></body></html>

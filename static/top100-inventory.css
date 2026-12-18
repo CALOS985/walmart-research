@@ -1,0 +1,50 @@
+.top-stock-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 0 22px 16px;
+  padding: 12px 14px;
+  gap: 10px 20px;
+  background: #f5f9fb;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 12px;
+}
+.top-stock-toolbar[hidden], .top-stock-toolbar [hidden] {display: none;}
+.top-stock-controls, .top-stock-rank {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.top-stock-rank {gap: 8px; flex-wrap: nowrap;}
+.top-stock-rank .checkbox {margin: 0; flex-shrink: 0; cursor: pointer;}
+.top-stock-controls .inline-check {margin: 0; font-size: inherit; cursor: pointer;}
+.top-stock-controls .input {width: 78px; font-size: inherit; min-height: 32px; height: 32px; padding: 3px 7px;}
+.top-stock-help {flex: 1 1 100%; color: var(--muted); line-height: 1.65;}
+.top-stock-cell {font-variant-numeric: tabular-nums;}
+.top-stock-cell strong {font-weight: 650;}
+.top-stock-cell small {font-size: 11px; line-height: 1.35;}
+.top-stock-delta {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 650;
+  margin-left: 6px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  color: #485e72;
+  background: #edf1f6;
+}
+.top-stock-delta.rise {color: #006b62; background: #ddf4ec;}
+.top-stock-delta.fall {color: #b23524; background: #fff0ec;}
+.top-stock-warning, .top-stock-cell small.top-stock-warning {color: #995000;}
+@media (max-width: 850px) {
+  .top-stock-toolbar {margin-inline: 14px; padding: 10px;}
+  .top-stock-controls {gap: 7px;}
+}
+@media (max-width: 700px) {
+  .top-stock-rank {flex-direction: column-reverse; gap: 6px;}
+  .top-stock-cell small {overflow-wrap: anywhere;}
+  .top-stock-controls .input {width: 64px;}
+}

@@ -1,0 +1,52 @@
+# 放在 research.example.com 对应的 server {} 内，不是完整 nginx.conf。
+# 若已存在 location /，替换该网站已有的代理段，避免重复。
+# 本机端口默认 4200；如果修改 APP_BIND_PORT，这里的三处端口同步修改。
+# API 和资源单独设为 ^~，优先于宝塔站点中的 js/css 静态缓存正则。
+
+location ^~ /api/ {
+    client_max_body_size 20m;
+    proxy_pass http://127.0.0.1:4200;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header Connection "";
+    proxy_cache off;
+    proxy_no_cache 1;
+    proxy_cache_bypass 1;
+    proxy_read_timeout 90s;
+    proxy_send_timeout 90s;
+}
+
+location ^~ /assets/ {
+    client_max_body_size 20m;
+    proxy_pass http://127.0.0.1:4200;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header Connection "";
+    proxy_cache off;
+    proxy_no_cache 1;
+    proxy_cache_bypass 1;
+    proxy_read_timeout 90s;
+    proxy_send_timeout 90s;
+}
+
+location / {
+    client_max_body_size 20m;
+    proxy_pass http://127.0.0.1:4200;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header Connection "";
+    proxy_cache off;
+    proxy_no_cache 1;
+    proxy_cache_bypass 1;
+    proxy_read_timeout 90s;
+    proxy_send_timeout 90s;
+}

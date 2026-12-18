@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>登录 · 沃尔玛调研</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/server.css?v=2.3.66">
+  <link rel="stylesheet" href="/assets/auth-design.css?v=2.3.66">
+  <link rel="icon" type="image/png" sizes="50x50" href="/assets/favicon.png?v=d8b2bac489e5">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=d8b2bac489e5">
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="auth-story">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><span>沃尔玛调研<small>MARKET OBSERVATORY</small></span></div>
+      <div class="auth-intro">
+        <h1>让每一次观察，<br>成为下一次决策的依据。</h1>
+        <p>跟踪关键词排名、商品价格与用户口碑。</p>
+      </div>
+    </section>
+    <section class="auth-card">
+      <h1 id="auth-title">登录调研工作台</h1>
+      <p id="auth-hint" class="muted">可使用用户名或已绑定的邮箱登录。</p>
+      <form id="auth-form">
+        <label class="field" id="username-field"><span id="username-label">用户名或邮箱</span>
+          <input class="input" id="username" name="username" autocomplete="username" required minlength="3" maxlength="254" placeholder="输入用户名或邮箱">
+        </label>
+        <fieldset id="register-email-fields" aria-label="注册邮箱验证" hidden disabled></fieldset>
+        <fieldset id="reset-email-fields" aria-label="找回密码邮箱验证" hidden disabled></fieldset>
+        <div class="field">
+          <div class="password-heading">
+            <label for="password" id="password-label">密码</label>
+            <button type="button" class="row-action" id="forgot-password">忘记密码？</button>
+          </div>
+          <div class="password-control">
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="128" placeholder="至少 12 个字符">
+            <button type="button" id="password-toggle" aria-label="显示密码" aria-pressed="false" aria-controls="password">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="field" id="confirm-field" hidden>
+          <label for="confirm-password" id="confirm-label">确认密码</label>
+          <div class="password-control">
+            <input class="input" id="confirm-password" type="password" autocomplete="new-password" maxlength="128" placeholder="再次输入密码" disabled>
+            <button type="button" id="confirm-password-toggle" aria-label="显示确认密码" aria-pressed="false" aria-controls="confirm-password">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
+            </button>
+          </div>
+        </div>
+        <label class="inline-check" id="remember-field"><input class="checkbox" id="remember-device" type="checkbox">在此设备保持登录 30 天</label>
+        <p id="auth-message" role="status" hidden></p>
+        <button class="btn primary auth-submit" id="auth-submit" type="submit">登录</button>
+      </form>
+      <button class="row-action" id="switch-mode" hidden>还没有账号？申请注册 →</button>
+      <p class="auth-foot">新账号需管理员审批开通。遇到登录问题请联系管理员。</p>
+    </section>
+  </main>
+  <script src="/assets/routes.js?v=2.3.66"></script><script src="/assets/session-privacy.js?v=2.3.66"></script>
+  <script src="/assets/login.js?v=2.3.66"></script>
+</body>
+</html>

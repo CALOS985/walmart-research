@@ -1,0 +1,13 @@
+#brief-bell{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:33px;height:32px;padding:0;color:#31556b}
+#brief-bell b:not([hidden]){position:absolute;right:-6px;top:-6px;background:#c24036;color:white;min-width:17px;padding:0 4px;line-height:17px;border-radius:10px;font-size:10px;box-shadow:0 0 0 2px white}
+#brief-sub{display:grid;gap:18px;font-size:13px}
+#brief-sub .bm-banner{border-radius:9px;padding:14px 16px;color:#095c56;background:#eff9f7}
+#brief-sub .bm-banner div,.bm-options,.bm-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#brief-sub .bm-banner span{overflow-wrap:anywhere}
+#brief-sub p{line-height:1.7;margin:8px 0 0;color:#506678}
+#brief-sub .bm-options label:not([hidden]){display:grid;gap:6px;min-width:105px;flex:1;font-weight:600}
+#brief-sub .input{height:39px;width:100%;font-weight:400}
+#brief-sub .bm-actions{margin-top:22px;justify-content:flex-end;gap:8px}
+#bm-off{margin-right:auto;color:#a83634}
+@media(max-width:1100px){.top-right:has(#brief-bell)>.region{display:none}}
+@media(max-width:660px){.top-right:has(#brief-bell){flex-wrap:wrap;gap:6px}.top-right #account-name{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}

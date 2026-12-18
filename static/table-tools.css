@@ -1,0 +1,49 @@
+/* Keep the original mobile card markup. Desktop widths are measured from visible columns only. */
+.tt-bar,.tt-selected,.tt-controls{display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px}
+.tt-bar{border-top:1px solid #e3edf2;padding:6px 16px;color:#496777;font-size:12px;min-height:37px}
+.tt-bar:has(.tt-selected:not([hidden])){background:#f1faf8;border-top-color:#dceeea}
+.tt-selected[hidden]{display:none}
+.tt-selected strong{font-weight:600;color:#116960;overflow-wrap:anywhere}
+.tt-controls{margin-left:auto}
+.tt-bar .row-action{font-size:12px;padding:4px 5px;display:inline-flex;align-items:center;gap:4px;line-height:1.5}
+.tt-controls button[aria-pressed=false]{color:#496777}
+.tt-controls button[aria-pressed=true]{background:#e0f2ee;color:#116960;border-radius:5px}
+.tt-controls svg{width:14px;height:14px}
+.tt-bar button:disabled{opacity:.55;cursor:default}
+.tt-grip{display:none}
+@media (min-width:701px){
+  #main .tt-desktop{isolation:isolate;overflow:auto;max-height:clamp(264px,66vh,800px);scroll-padding:60px var(--tt-end) 8px var(--tt-start)}
+  #main .tt-desktop:focus-visible{outline:2px solid #0f8d82;outline-offset:-2px}
+  #main .tt-desktop .data-table{width:var(--tt-total);table-layout:fixed;border-collapse:separate;border-spacing:0}
+  #main .tt-desktop .data-table :is(th,td){max-width:none;min-width:0;white-space:normal;overflow-wrap:anywhere;padding:11px 9px}
+  #main .tt-desktop .data-table th{width:var(--tt-width);position:sticky;top:0;background:#f5f8fa;color:#4e6878;z-index:3;padding-right:12px}
+  #main .tt-desktop .data-table td.product-actions{position:static;box-shadow:none}
+  #main .tt-desktop .data-table :is(th,td).tt-left,
+  #main .tt-desktop .data-table :is(th,td).tt-right{position:sticky}
+  #main .tt-desktop .data-table :is(th,td).tt-left{left:var(--tt-left);box-shadow:1px 0 #e4edf2}
+  #main .tt-desktop .data-table :is(th,td).tt-right{right:0;box-shadow:-1px 0 #e4edf2}
+  #main .tt-desktop .data-table th:is(.tt-left,.tt-right){z-index:4}
+  #main .tt-desktop .data-table tbody tr{background:#fff}
+  #main .tt-desktop .data-table tbody tr:hover{background:#f3faf9}
+  #main .tt-desktop .data-table tbody tr:has(.checkbox:checked){background:#f2faf8}
+  #main .tt-desktop .data-table td:is(.tt-left,.tt-right){z-index:2;background:inherit}
+  #main .tt-desktop .product-cell{min-width:0;max-width:none;gap:8px}
+  #main .tt-desktop .product-cell>div{min-width:0}
+  #main .tt-desktop .product-cell img{flex:none}
+  #main .tt-desktop .rank-sparkline{max-width:100%}
+  #main .tt-desktop .keyword-actions{flex-wrap:wrap}
+  #main .tt-desktop .task-row td:last-child .btn{margin:3px 0 3px 4px}
+  #main .tt-desktop .task-row td:last-child button,
+  #main .tt-desktop .data-table :is(.badge,.row-action,.top100-count){max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .tt-grip{display:flex;align-items:center;justify-content:center;position:absolute;right:0;top:0;bottom:0;width:10px;cursor:col-resize;touch-action:none;user-select:none}
+  .tt-grip::after{content:"";width:1px;height:16px;border-radius:3px;background:#ccdae2}
+  .tt-grip:is(:hover,:focus-visible,:active)::after{height:70%;width:3px;background:#007e76}
+  .tt-grip:focus-visible{outline:2px solid #0b8880;outline-offset:-2px}
+  .tt-dragging,.tt-dragging *{cursor:col-resize!important;user-select:none}
+}
+@media (max-width:700px){
+  .tt-controls,.tt-bar:not(:has(.tt-selected:not([hidden]))){display:none}
+  .tt-bar{padding:7px 10px}
+  .tt-selected{gap:3px 5px}
+  .tt-bar .row-action{min-height:32px;padding:4px 3px}
+}
