@@ -6,12 +6,12 @@
 
 A self-hosted research dashboard for Walmart US sellers, analysts, and product teams.
 
-[![Version](https://img.shields.io/badge/version-2.3.66-086f68)](https://github.com/CALOS985/walmart-research/releases)
+[![Version](https://img.shields.io/badge/version-2.3.66-086f68)](docs/release-notes.md)
 [![Python](https://img.shields.io/badge/Python-3.12-35648d)](docs/self-hosting.md)
 [![License](https://img.shields.io/badge/license-MIT-23845e)](LICENSE)
 [![Interface](https://img.shields.io/badge/UI-Simplified_Chinese-193b4a)](#try-the-demo)
 
-[中文版](README.md) · [Run the demo](#try-the-demo) · [See the workflow](#follow-the-evidence) · [Hosted dashboard](https://wmtnb.com/) · [Contact](#contact)
+[中文版](README.md) · [Run the demo](#try-the-demo) · [Workflow](#follow-the-evidence) · [Feature guide (中文)](docs/features.md) · [Hosted dashboard](https://wmtnb.com/) · [Contact](#contact)
 
 </div>
 
@@ -22,6 +22,14 @@ Follow the green line. By day 10, the sofa was already at #4. Switch from rank (
 ![Keyword overview with five sofas tracked over 14 days and a detail panel showing the selected listing's price and inventory signal](docs/images/overview.png)
 
 These screenshots show the actual dashboard with fictional data. The [sample dataset](examples/demo_seed.py) includes 14 daily snapshots of the `sofa` search results, 36 listings per snapshot, and 432 simulated reviews across three products.
+
+**See what you can take to a meeting.** These files were exported from the local demo. The sample products and reviews are fictional. The exported labels are in Chinese.
+
+| Download | What to look for |
+| --- | --- |
+| [Competitor workbook](docs/samples/comparison.xlsx?raw=true) | Follow Aster (100001) through the comparison, historical observations, and methodology sheets. |
+| [Opportunity workbook](docs/samples/opportunities.xlsx?raw=true) | Trace each candidate’s score to its components, past observations, and sample size. |
+| [Interactive offline review report](docs/samples/cedar-reviews.html?raw=true) | Download the HTML file and open it in a browser to filter 144 simulated Cedar reviews and read the original comments. |
 
 ## Try the demo
 
@@ -80,21 +88,49 @@ Select a cell to read the underlying comments. Across all three sofas, 17 negati
 
 ![Voice of the customer analysis with review sample sizes, negative review trends, and improvement priorities](docs/images/voc-analysis.png)
 
-### 4. Take the findings to your weekly meeting
+For a closer look, use **商品评论 VOC**. Filter by product variant, inspect complaints in four- and five-star feedback, and distinguish newly collected comments from newly published ones. Check whether each label came from a local rule or a configured model. Export filtered rows as CSV or JSON, save a searchable offline HTML report, or download the word cloud as a PNG.
+
+![Single-item review dashboard with issue priorities and the supporting comments](docs/images/single-voc.png)
+
+### 4. Test the cost of a higher bid
+
+Open **广告情景测算** and select **试用示例**. This independent Sponsored Products example has $1,440 in ad spend, 2,400 clicks and 180 direct orders. That works out to $0.60 per click and $8 per order. Check the attribution window and include purchasing, inbound freight, fulfillment, commission and return costs before interpreting profit.
+
+Switch from **实际核算** (actuals) to **情景测算** (planning). Hold budget utilization, conversion and cost assumptions steady. When average CPC rises from $0.60 to $0.72, the example’s projected contribution profit falls from **$447.66 to $123.05**. Compare this with the break-even CPC before changing a bid. You can export the assumptions as a CSV or JSON backup. The calculator does not place bids.
+
+![US ad calculator showing spend, attributed sales, ROAS, orders and contribution profit](docs/images/ads.png)
+
+### 5. Check fulfillment costs across a catalog
+
+In **WFS 费用计算器**, select **填写示例**. The example shows $7.75 in fulfillment fees and $4.50 in commission on an item priced at $29.99. The $12.25 subtotal excludes the separate monthly storage estimate. Review billable weight, dimensions, category and prep options before comparing packages.
+
+![WFS single-item estimator with a separate storage breakdown](docs/images/wfs.png)
+
+For a batch, [download the Excel template](static/wfs-cost-template.xlsx?raw=true), fill in the original columns, select **批量估算**, and check flagged rows before exporting. Use either inches and pounds or centimeters and kilograms. Verify current contract terms and rates before quoting a price.
+
+### 6. Take the findings to your weekly meeting
 
 Use [经营简报](docs/images/briefing.png) to revisit changes and follow alerts back to the original records. In a full installation, you can [preview the data](docs/images/ai-preview.png) before asking the [AI assistant](docs/images/assistant.png) for a second opinion. Export reports to Word or Excel, or print to PDF.
 
 > Compare the first and last 15-day review windows for all three sofas. Show negative review counts and total rated reviews for each. Separate product changes from listing improvements. Cite the comments behind each recommendation and flag gaps in the evidence.
 
+**报告中心** includes market selection, competitor reviews, customer feedback, weekly briefs and custom topics. Save a conversation as a report with its source summaries, or assemble a new report after reviewing the material. [See the report center](docs/images/reports.png).
+
 ## Working with your own data
 
-| Task | Where to start |
+| Task | How it works |
 | --- | --- |
-| Import existing research | Load keyword spreadsheets, saved pages, or compatible JSON backups. |
-| Schedule keyword checks | In **关键词与定时任务**, select multiple keywords and choose weekdays, specific dates, daily runs, or intervals. |
-| Track one product | In **产品追踪**, enter an Item ID or product URL to review changes over time. |
-| Compare bestseller lists | Save personal list URLs in **TOP100 榜单**, export Excel files with images, and refresh inventory signals separately. |
-| Estimate fulfillment costs | Use **WFS 费用计算器** for individual items or a batch template. |
+| Import research | Upload keyword lists (XLSX, CSV, TSV or TXT), saved pages (HTML or ZIP), review files (HTML, JSON or CSV), or a compatible keyword history backup. |
+| Monitor a search term | **关键词总览** compares complete snapshots. Filter rank gains, drops, entrants, exits or price changes. Save filters, columns and sort order for the next snapshot. |
+| Track an item across keywords | In **产品追踪**, enter an Item ID or link. Compare observed positions, postal codes and dates, then [annotate the timeline](docs/images/product-timeline.png) with ad, price, image or promotion changes. |
+| Review bestseller lists | **TOP100 榜单** includes [20 presets and personal lists](docs/images/top100.png). Queue exports with images, resume a batch, and refresh missing, selected or stale inventory readings. Download Excel, CSV, JSON or product images as a ZIP. |
+| Schedule repeat checks | **关键词与定时任务** lets you [schedule a group](docs/images/schedule.png) by weekday, month, specific dates or intervals. Preview upcoming runs in Beijing time. Check **采集记录** for progress or failed jobs. |
+| Triage changes | Group watched items as your own, competitors or candidates. [Set thresholds](docs/images/alert-rules.png) for falling organic rank, discounts, inventory declines, negative reviews and high rank with few reviews. Open the underlying observations or export a daily or weekly brief. |
+| Find past work | **Ctrl+K** opens [search, favorites and recent items](docs/images/search.png). Saved table views and watchlists serve different purposes. Watching an item does not initiate collection. |
+| Ask a model | **AI 助手** supports personal providers, reusable prompts, streaming and up to five source summaries per question. Reopen the cited observations and charts before acting on an answer. |
+| Run a team workspace | Accounts have separate data. Administrators approve sign-ups, enable or disable access and review management logs. With mail configured, verified users can reset passwords and subscribe to briefs. |
+
+[Full illustrated guide (Chinese)](docs/features.md) · [Deployment](docs/self-hosting.md) · [Version notes](docs/release-notes.md) · [Contributing and tests](CONTRIBUTING.md)
 
 **Collection.** Download the Chrome or Edge extension from your own installation. It reads pages in your local browser. Scheduled collection requires a running browser and a signed-in account. Complete any site verification yourself. Only process content you have permission to access and use under the relevant platform's terms.
 
@@ -106,7 +142,7 @@ Use [经营简报](docs/images/briefing.png) to revisit changes and follow alert
 
 The dashboard uses FastAPI, SQLAlchemy, and vanilla JavaScript. You can run it locally with SQLite or deploy it with PostgreSQL and Docker Compose. The companion extension uses Manifest V3.
 
-Have a better way to spot a rising product? [Open an issue](https://github.com/CALOS985/walmart-research/issues/new) with the change you observed, the metric you'd compare, and the decision it would affect. Please use synthetic data or redacted screenshots. If this saves you a weekly spreadsheet exercise, consider starring the repository.
+Have a better way to spot a rising product? [Open an issue](https://github.com/CALOS985/walmart-research/issues/new) with the change you observed, the metric you'd compare, and the decision it would affect. Please use synthetic data or redacted screenshots. If this saves you a weekly spreadsheet exercise, consider giving [Walmart Research](https://github.com/CALOS985/walmart-research) a **Star** so you can find it again.
 
 ## Contact
 

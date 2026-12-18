@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>沃尔玛 VOC 离线报告</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #142c33;
+  --muted: #51676f;
+  --line: #d9e5e4;
+  --paper: #ffffff;
+  --wash: #f0f5f4;
+  --teal: #00675e;
+  --teal-wash: #e5f3ee;
+  --negative: #963b28;
+  --negative-wash: #faede7;
+  --amber: #775312;
+  --radius: 16px;
+  font: 400 15px/1.55 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); background: var(--wash); }
+a { color: inherit; }
+button, input, select { font: inherit; }
+button { color: inherit; cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+:focus-visible { outline: 2px solid #008777; outline-offset: 3px; }
+h1, h2, h3, p, dl, blockquote { margin: 0; }
+h2 { font-size: 1.23rem; line-height: 1.35; }
+h3 { font-size: 1rem; }
+.wrap { width: min(1220px, calc(100% - 80px)); margin-inline: auto; }
+.masthead { background: linear-gradient(112deg, #102c34 0%, #104348 73%, #165851 100%); color: #fff; }
+.topline, .report-name, nav { display: flex; align-items: center; }
+.topline { justify-content: space-between; gap: 16px; padding: 17px 0; border-bottom: 1px solid #ffffff30; }
+.report-name { gap: 12px; color: #c4dedb; font-size: .82rem; white-space: nowrap; }
+.brand { font-weight: 750; color: #fff; font-size: 1rem; letter-spacing: .02em; }
+.report-name > span + span { padding-left: 12px; border-left: 1px solid #ffffff35; }
+nav { gap: 22px; font-size: .87rem; }
+nav a { color: #d2ebe6; text-decoration: none; white-space: nowrap; }
+nav a:hover { color: #fff; text-decoration: underline; }
+.masthead :focus-visible { outline-color: #b1f4dc; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: clamp(26px, 5vw, 72px); align-items: center; padding: clamp(30px, 3.3vw, 48px) 0; }
+.item { color: #a8d9ce; font-size: .86rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+h1 { margin-top: 9px; max-width: 39ch; font-size: clamp(1.65rem, 3vw, 2.6rem); font-weight: 730; letter-spacing: -.028em; line-height: 1.17; overflow-wrap: anywhere; }
+.sample { margin-top: 18px; color: #cde8e3; font-size: .91rem; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; margin-top: 10px; padding: 3px 8px; color: #d6f3e9; background: #ffffff1a; border-radius: 5px; font-size: .79rem; }
+.score { align-self: center; display: grid; gap: 5px; padding: 22px 25px; border: 1px solid #b0e9dd5c; border-radius: var(--radius); background: #d2fff111; color: #d1ede5; font-size: .88rem; }
+.score-main { display: flex; align-items: baseline; gap: 8px; }
+.score-main strong { color: #fff; font-size: clamp(2.4rem, 4vw, 3.75rem); font-weight: 740; letter-spacing: -.05em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.overview { padding-top: 24px; }
+.metrics, .charts, .reasons { display: grid; gap: 16px; }
+.metrics, .reasons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.charts { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); margin-top: 16px; }
+.metric, .panel, .support { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+.metric { padding: 16px 20px; display: grid; gap: 4px; }
+.metric > span { color: var(--muted); font-size: .87rem; }
+.metric > strong { font-size: 1.75rem; line-height: 1.25; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.metric.negative > strong { color: var(--negative); }
+.metric.positive > strong { color: var(--teal); }
+.panel { padding: 21px; min-width: 0; }
+.panel-head, .review-count, .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.panel-head { min-height: 36px; margin-bottom: 12px; }
+.panel-head h2 { overflow-wrap: anywhere; }
+.stars { display: grid; gap: 5px; margin-top: 16px; }
+.star-row, .reason-row, .word {
+  border: 0; background: transparent; text-align: left; border-radius: 7px;
+}
+.star-row { display: grid; grid-template-columns: 43px minmax(0, 1fr) 46px; gap: 10px; align-items: center; width: 100%; padding: 5px 2px; }
+.star-row > strong { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+.star-row:not(:disabled):hover, .reason-row:hover { background: var(--wash); }
+.track { display: block; height: 8px; border-radius: 99px; background: #e9efee; overflow: hidden; }
+.track > span { display: block; width: var(--fill); height: 100%; border-radius: inherit; background: #288377; }
+.star-row.low .track > span { background: #bf624a; }
+.star-row.mid .track > span { background: #b28a40; }
+.trend { max-height: 220px; overflow-y: auto; }
+.trend table { width: 100%; border-collapse: collapse; font-size: .86rem; text-align: right; font-variant-numeric: tabular-nums; }
+.trend th, .trend td { padding: 6px 5px; border-bottom: 1px solid #edf2f1; }
+.trend th:first-child, .trend td:first-child { text-align: left; }
+.trend th { color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--paper); }
+.trend tbody tr:last-child td { border-bottom: 0; }
+.trend .volume { width: 44%; }
+.trend .volume > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.trend .track { height: 5px; }
+.support { margin-top: 12px; }
+.support summary { padding: 12px 18px; color: var(--teal); font-weight: 640; cursor: pointer; }
+.support-content { border-top: 1px solid var(--line); padding: 14px 18px; }
+.support-content ul, .product-list { margin: 0; padding-left: 1.25em; }
+.support-content li + li, .product-list li + li { margin-top: 5px; }
+.section { margin-top: 32px; }
+.section-title { margin-bottom: 12px; font-size: 1.5rem; font-weight: 730; letter-spacing: -.02em; }
+.reason { border-top: 3px solid #a56b1f; }
+.reason.negative { border-top-color: #b15842; }
+.reason.positive { border-top-color: #228477; }
+.reason .denominator { margin: 5px 0 12px; color: var(--muted); font-size: .86rem; }
+.reason-list { display: grid; gap: 2px; }
+.reason-row { display: flex; gap: 8px; justify-content: space-between; align-items: baseline; width: 100%; padding: 6px 3px; }
+.reason-row strong { color: var(--teal); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: .83rem; }
+.reason blockquote { margin-top: 12px; padding: 8px 10px; border-left: 2px solid var(--line); color: var(--muted); font-size: .88rem; overflow-wrap: anywhere; }
+.reason .evidence-link { padding: 0; margin-top: 6px; }
+.more-reasons { margin-top: 11px; border-top: 1px solid var(--line); }
+.more-reasons summary { padding-top: 9px; color: var(--teal); cursor: pointer; font-size: .86rem; font-weight: 640; }
+.more-reasons .reason-list { margin-top: 4px; }
+.empty, .muted { color: var(--muted); }
+.empty { padding: 12px 0; }
+.dimensions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.dimensions h3 { margin-bottom: 5px; }
+.words { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 5px 10px; }
+.word { color: var(--teal); background: var(--teal-wash); padding: 2px 8px; font-weight: 650; line-height: 1.4; overflow-wrap: anywhere; }
+.word:hover { background: #cfebe3; }
+.filters { display: grid; grid-template-columns: minmax(160px, 2fr) repeat(4, minmax(0, 1fr)); gap: 10px; }
+.filters label { min-width: 0; display: grid; gap: 4px; color: var(--muted); font-size: .83rem; font-weight: 630; }
+input, select, .secondary { border: 1px solid #cbdad8; border-radius: 7px; min-height: 36px; background: var(--paper); color: var(--ink); padding: 6px 9px; font-size: .87rem; }
+input, .filters select { width: 100%; min-width: 0; }
+.secondary:not(:disabled):hover { background: var(--wash); border-color: #91b9b0; }
+.review-count { margin-top: 14px; min-height: 27px; color: var(--muted); font-size: .87rem; }
+.text-button { background: transparent; border: 0; padding: 3px 0; color: var(--teal); font-weight: 660; font-size: .88rem; text-decoration: underline; text-underline-offset: 3px; }
+.review-entry { display: grid; grid-template-columns: 98px minmax(0, 1fr) minmax(107px, .23fr) auto; align-items: start; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.rating { color: var(--amber); font-weight: 700; font-variant-numeric: tabular-nums; }
+.review-entry small { display: block; }
+.review-title { font-weight: 700; }
+.excerpt { margin-top: 3px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.review-author { color: var(--muted); }
+.review-entry .text-button { white-space: nowrap; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.tag { display: inline-block; padding: 2px 7px; border-radius: 5px; background: var(--wash); color: var(--muted); font-size: .78rem; }
+.tag.negative { color: var(--negative); background: var(--negative-wash); }
+.tag.positive { color: var(--teal); background: var(--teal-wash); }
+.pagination { display: flex; align-items: center; justify-content: center; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+#product-details > * + * { margin-top: 12px; }
+.facts { display: grid; grid-template-columns: minmax(90px, auto) minmax(0, 1fr); gap: 5px 14px; overflow-wrap: anywhere; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.footer { margin-block: 25px 18px; padding: 13px 0; border-top: 1px solid var(--line); font-size: .82rem; color: var(--muted); text-align: right; }
+dialog { width: min(690px, calc(100% - 28px)); max-height: 86vh; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); }
+dialog::backdrop { background: #092329a0; }
+.dialog-head { position: sticky; top: 0; padding: 12px 18px; background: var(--paper); border-bottom: 1px solid var(--line); z-index: 1; }
+#review-detail { padding: 16px 18px 22px; overflow-wrap: anywhere; }
+#review-detail > * + * { margin-top: 8px; }
+#review-detail .full-text { margin: 16px 0 21px; white-space: pre-wrap; }
+#review-detail blockquote { margin-top: 4px; color: var(--muted); }
+@media (max-width: 880px) {
+  .wrap { width: calc(100% - 44px); }
+  .charts { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .filters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .filters .query { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+  .wrap { width: calc(100% - 28px); }
+  .topline { flex-wrap: wrap; gap: 8px 12px; }
+  nav { gap: 12px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 25px; }
+  .score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 13px; padding: 10px 14px; }
+  .score-main strong { font-size: 2rem; }
+  .overview { padding-top: 14px; }
+  .metrics { gap: 6px; }
+  .metric { padding: 9px 8px; border-radius: 10px; }
+  .metric > strong { font-size: 1.27rem; }
+  .metric > span { font-size: .73rem; }
+  .charts, .reasons { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .panel { padding: 14px; }
+  .dimensions, .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .review-entry { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
+  .review-entry > .review-body { grid-column: 1 / -1; grid-row: 2; }
+  .review-entry > .text-button { grid-column: 2; justify-self: end; }
+}
+@media print {
+  body, .masthead, .metric, .panel, .support, .score { background: #fff; color: #142c33; }
+  .wrap { width: 100%; }
+  .masthead :is(.item, .sample, .report-name, .brand, .score strong, .badge) { color: #142c33; }
+  .hero { padding: 18px 0; }
+  .score { border-color: var(--line); }
+  nav, .filters, .pagination, .text-button, .panel-head select, .secondary, dialog { display: none; }
+  .metrics, .charts, .reasons { break-inside: avoid; }
+  .trend { max-height: none; }
+  .track { print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="topline">
+      <div class="report-name"><span class="brand">沃尔玛 VOC</span><span>离线报告</span></div>
+      <nav aria-label="报告导航"><a href="#overview">评分</a><a href="#feedback">反馈</a><a href="#reviews">评论</a><a href="#product" id="product-nav" hidden>商品</a></nav>
+    </div>
+    <div class="hero">
+      <div>
+        <div class="item" id="item"></div>
+        <h1 id="title">商品评论</h1>
+        <p class="sample" id="sample"></p>
+        <span class="badge" id="sample-badge" hidden></span>
+      </div>
+      <section class="score" aria-label="平均评分">
+        <span>平均评分</span>
+        <div class="score-main"><strong id="average">—</strong><span>/ 5</span></div>
+        <span id="score-base"></span>
+      </section>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="overview" id="overview" aria-label="评分概览">
+    <div class="metrics" id="metrics"></div>
+    <div class="charts">
+      <section class="panel"><h2>星级分布</h2><div class="stars" id="stars"></div></section>
+      <section class="panel">
+        <div class="panel-head"><h2>月度趋势</h2>
+          <select id="trend-range" aria-label="月份范围"><option value="12">近 12 个月</option><option value="24">近 24 个月</option><option value="all">全部月份</option></select>
+        </div>
+        <div id="trend" class="trend"></div>
+      </section>
+    </div>
+    <details class="support" id="method" hidden><summary>样本与统计说明</summary><div class="support-content" id="method-content"></div></details>
+  </section>
+
+  <section id="feedback" class="section">
+    <h2 class="section-title">主要反馈</h2>
+    <div class="reasons" id="reasons"></div>
+    <details class="support" id="topics" hidden><summary>主题标签</summary><div class="support-content dimensions" id="dimensions"></div></details>
+    <details class="support" id="word-section" hidden>
+      <summary>词频</summary>
+      <div class="support-content">
+        <div class="panel-head">
+          <select id="word-scope" aria-label="词频范围"><option value="all">全部评论</option><option value="negative">差评</option><option value="positive">好评</option><option value="phrases">常见短语</option></select>
+          <button type="button" class="secondary" id="word-download">下载 PNG</button>
+        </div>
+        <div class="words" id="words"></div>
+      </div>
+    </details>
+  </section>
+
+  <section id="reviews" class="section">
+    <h2 class="section-title">评论明细</h2>
+    <div class="panel review-panel">
+      <div class="filters" aria-label="筛选评论">
+        <label class="query">搜索<input type="search" id="review-search" placeholder="评论、标签或 Item ID"></label>
+        <label>评分<select id="rating-filter">
+          <option value="">全部评分</option><option value="bad">1–2 星</option><option value="good">4–5 星</option>
+          <option value="5">5 星</option><option value="4">4 星</option><option value="3">3 星</option><option value="2">2 星</option><option value="1">1 星</option>
+        </select></label>
+        <label>购买验证<select id="verified-filter"><option value="">全部</option><option value="yes">已验证</option><option value="no">无验证徽章</option><option value="unknown">未知</option></select></label>
+        <label>起始日期<input id="date-from" type="date"></label>
+        <label>结束日期<input id="date-to" type="date"></label>
+      </div>
+      <div class="review-count">
+        <span id="filtered-count" role="status"></span>
+        <button type="button" class="text-button" id="clear-filters" hidden>清除筛选</button>
+      </div>
+      <div class="review-list" id="review-rows"></div>
+      <div class="pagination" id="pagination" hidden>
+        <button type="button" class="secondary" id="prev-page">上一页</button><span id="table-page" aria-live="polite"></span><button type="button" class="secondary" id="next-page">下一页</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="product" class="section" hidden>
+    <h2 class="section-title">商品资料</h2>
+    <div class="panel" id="product-details"></div>
+  </section>
+</main>
+<footer class="wrap footer" id="as-of"></footer>
+<dialog id="review-dialog" aria-labelledby="detail-title">
+  <div class="dialog-head"><strong>评论原文</strong><button type="button" class="secondary" id="close-dialog">关闭</button></div>
+  <div id="review-detail"></div>
+</dialog>
+<script type="application/json" id="report-data">{"item_id": "100002", "host": "www.walmart.com", "source": "import", "mode": "browser", "completion": "sample", "filtered_sample": false, "variant_scope": "all", "total_text": null, "total_rating": null, "count": 144, "analysis": {"metrics": {"count": 144, "rated": 144, "invalid_rating": 0, "average": 4.05, "bad": 31, "good": 113, "neutral": 0, "bad_rate": 21.5, "good_rate": 78.5, "recent_count": 48, "recent_bad_rate": 31.2, "verified": 0, "verified_known": 0, "verified_rate": null, "media": 0, "media_known": 0, "media_rate": null, "date_start": "2026-09-21", "date_end": "2026-12-16", "missing_dates": 0, "as_of": "2026-12-19", "ai_count": 0}, "stars": [{"star": 5, "count": 86, "percent": 59.7}, {"star": 4, "count": 27, "percent": 18.8}, {"star": 3, "count": 0, "percent": 0.0}, {"star": 2, "count": 14, "percent": 9.7}, {"star": 1, "count": 17, "percent": 11.8}], "trend": [{"month": "2026-09", "count": 20, "average": 4.2, "bad_rate": 15.0}, {"month": "2026-10", "count": 50, "average": 4.3, "bad_rate": 14.0}, {"month": "2026-11", "count": 48, "average": 3.88, "bad_rate": 27.1}, {"month": "2026-12", "count": 26, "average": 3.77, "bad_rate": 30.8}], "negative": {"items": [{"label": "易用 / 清洁", "count": 8, "percent": 25.8, "examples": [{"review_id": "100002-0-1", "text": "The instructions were difficult to follow", "rating": 2}, {"review_id": "100002-1-1", "text": "The instructions were difficult to follow", "rating": 2}, {"review_id": "100002-2-1", "text": "The instructions were difficult to follow", "rating": 2}]}, {"label": "质量 / 耐用性", "count": 6, "percent": 19.4, "examples": [{"review_id": "100002-0-0", "text": "The leg broke in the first month", "rating": 1}, {"review_id": "100002-1-0", "text": "The leg broke in the first month", "rating": 1}, {"review_id": "100002-2-0", "text": "The leg broke in the first month", "rating": 1}]}, {"label": "噪音 / 气味 / 触感", "count": 3, "percent": 9.7, "examples": [{"review_id": "100002-3-3", "text": "The cushions were not soft enough", "rating": 2}, {"review_id": "100002-4-3", "text": "The cushions were not soft enough", "rating": 2}, {"review_id": "100002-5-3", "text": "The cushions were not soft enough", "rating": 2}]}], "denominator": 31, "unmatched": 14}, "positive": {"items": [{"label": "易用 / 清洁", "count": 26, "percent": 23.0, "examples": [{"review_id": "100002-0-3", "text": "Easy to assemble", "rating": 5}, {"review_id": "100002-0-8", "text": "Easy to assemble", "rating": 4}, {"review_id": "100002-0-13", "text": "Easy to assemble", "rating": 5}]}, {"label": "外观 / 设计", "count": 22, "percent": 19.5, "examples": [{"review_id": "100002-0-6", "text": "Love the color", "rating": 5}, {"review_id": "100002-0-11", "text": "Love the color", "rating": 5}, {"review_id": "100002-0-16", "text": "Love the color", "rating": 4}]}, {"label": "推荐 / 品牌", "count": 22, "percent": 19.5, "examples": [{"review_id": "100002-0-6", "text": "Love the color", "rating": 5}, {"review_id": "100002-0-11", "text": "Love the color", "rating": 5}, {"review_id": "100002-0-16", "text": "Love the color", "rating": 4}]}, {"label": "价格 / 性价比", "count": 21, "percent": 18.6, "examples": [{"review_id": "100002-0-4", "text": "Good value for the money", "rating": 4}, {"review_id": "100002-0-9", "text": "Good value for the money", "rating": 5}, {"review_id": "100002-0-14", "text": "Good value for the money", "rating": 5}]}], "denominator": 113, "unmatched": 44}, "high_star_complaints": {"items": [], "denominator": 113, "unmatched": 113, "count": 0}, "dimensions": [{"dimension": "人群与场景", "items": [{"label": "未满足需求 / 改进建议", "count": 3}]}, {"dimension": "功能价值", "items": [{"label": "外观 / 设计", "count": 43}, {"label": "易用 / 清洁", "count": 38}, {"label": "尺寸 / 规格", "count": 26}, {"label": "质量 / 耐用性", "count": 6}]}, {"dimension": "保障价值", "items": [{"label": "物流 / 包装", "count": 7}]}, {"dimension": "体验价值", "items": [{"label": "推荐 / 品牌", "count": 22}, {"label": "价格 / 性价比", "count": 21}, {"label": "噪音 / 气味 / 触感", "count": 3}]}], "words": {"all": [{"word": "easy", "count": 26}, {"word": "assemble", "count": 26}, {"word": "fits", "count": 23}, {"word": "apartment", "count": 23}, {"word": "color", "count": 22}, {"word": "value", "count": 21}, {"word": "money", "count": 21}, {"word": "stylish", "count": 21}, {"word": "comfortable", "count": 21}, {"word": "instructions", "count": 8}, {"word": "difficult", "count": 8}, {"word": "follow", "count": 8}, {"word": "box", "count": 7}, {"word": "arrived", "count": 7}, {"word": "pieces", "count": 7}, {"word": "leg", "count": 6}, {"word": "broke", "count": 6}, {"word": "first", "count": 6}, {"word": "month", "count": 6}, {"word": "fabric", "count": 4}, {"word": "hard", "count": 4}, {"word": "clean", "count": 4}, {"word": "cushions", "count": 3}, {"word": "soft", "count": 3}, {"word": "enough", "count": 3}, {"word": "seat", "count": 3}, {"word": "depth", "count": 3}, {"word": "smaller", "count": 3}, {"word": "expected", "count": 3}], "negative": [{"word": "instructions", "count": 8}, {"word": "difficult", "count": 8}, {"word": "follow", "count": 8}, {"word": "box", "count": 7}, {"word": "arrived", "count": 7}, {"word": "pieces", "count": 7}, {"word": "leg", "count": 6}, {"word": "broke", "count": 6}, {"word": "first", "count": 6}, {"word": "month", "count": 6}, {"word": "fabric", "count": 4}, {"word": "hard", "count": 4}, {"word": "clean", "count": 4}, {"word": "cushions", "count": 3}, {"word": "soft", "count": 3}, {"word": "enough", "count": 3}, {"word": "seat", "count": 3}, {"word": "depth", "count": 3}, {"word": "smaller", "count": 3}, {"word": "expected", "count": 3}], "positive": [{"word": "easy", "count": 26}, {"word": "assemble", "count": 26}, {"word": "fits", "count": 23}, {"word": "apartment", "count": 23}, {"word": "color", "count": 22}, {"word": "value", "count": 21}, {"word": "money", "count": 21}, {"word": "stylish", "count": 21}, {"word": "comfortable", "count": 21}], "phrases": [{"word": "box arrived", "count": 7}, {"word": "leg broke", "count": 6}, {"word": "first month", "count": 6}, {"word": "soft enough", "count": 3}, {"word": "seat depth", "count": 3}]}, "risks": [{"level": "info", "text": "当前为部分采集或导入样本，所有分析仅代表已保存评论。"}, {"level": "warning", "text": "近 30 天差评率 31.2%，高于整体 21.5%。"}, {"level": "warning", "text": "样本差评率达到 21.5%，建议优先复核负面反馈。"}, {"level": "warning", "text": "差评主要涉及“易用 / 清洁”：8 条，占差评样本 25.8%；请结合证据原文判断。"}]}, "reviews": [{"id": "100002-0-0", "title": "", "text": "The leg broke in the first month.", "rating": 1, "date": "2026-09-21", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "质量 / 耐用性", "dimension": "功能价值", "sentiment": "negative", "evidence": "The leg broke in the first month", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-1", "title": "", "text": "The instructions were difficult to follow.", "rating": 2, "date": "2026-09-22", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "negative", "evidence": "The instructions were difficult to follow", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-2", "title": "", "text": "The box arrived in two pieces.", "rating": 1, "date": "2026-09-23", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "物流 / 包装", "dimension": "保障价值", "sentiment": "neutral", "evidence": "The box arrived in two pieces", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-3", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-09-24", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-4", "title": "", "text": "Good value for the money.", "rating": 4, "date": "2026-09-25", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-5", "title": "", "text": "Stylish and comfortable.", "rating": 5, "date": "2026-09-26", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-6", "title": "", "text": "Love the color.", "rating": 5, "date": "2026-09-27", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-7", "title": "", "text": "Fits our apartment.", "rating": 5, "date": "2026-09-28", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-8", "title": "", "text": "Easy to assemble.", "rating": 4, "date": "2026-09-29", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-9", "title": "", "text": "Good value for the money.", "rating": 5, "date": "2026-09-30", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-10", "title": "", "text": "Stylish and comfortable.", "rating": 5, "date": "2026-10-01", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-11", "title": "", "text": "Love the color.", "rating": 5, "date": "2026-10-02", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-12", "title": "", "text": "Fits our apartment.", "rating": 4, "date": "2026-09-21", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-13", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-09-22", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-14", "title": "", "text": "Good value for the money.", "rating": 5, "date": "2026-09-23", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-15", "title": "", "text": "Stylish and comfortable.", "rating": 5, "date": "2026-09-24", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-16", "title": "", "text": "Love the color.", "rating": 4, "date": "2026-09-25", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-17", "title": "", "text": "Fits our apartment.", "rating": 5, "date": "2026-09-26", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-18", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-09-27", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-19", "title": "", "text": "Good value for the money.", "rating": 5, "date": "2026-09-28", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-20", "title": "", "text": "Stylish and comfortable.", "rating": 4, "date": "2026-09-29", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-21", "title": "", "text": "Love the color.", "rating": 5, "date": "2026-09-30", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-22", "title": "", "text": "Fits our apartment.", "rating": 5, "date": "2026-10-01", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-0-23", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-10-02", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-0", "title": "", "text": "The leg broke in the first month.", "rating": 1, "date": "2026-10-06", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "质量 / 耐用性", "dimension": "功能价值", "sentiment": "negative", "evidence": "The leg broke in the first month", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-1", "title": "", "text": "The instructions were difficult to follow.", "rating": 2, "date": "2026-10-07", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "negative", "evidence": "The instructions were difficult to follow", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-2", "title": "", "text": "The box arrived in two pieces.", "rating": 1, "date": "2026-10-08", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "物流 / 包装", "dimension": "保障价值", "sentiment": "neutral", "evidence": "The box arrived in two pieces", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-3", "title": "", "text": "The fabric is hard to clean.", "rating": 2, "date": "2026-10-09", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "neutral", "evidence": "The fabric is hard to clean", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-4", "title": "", "text": "Good value for the money.", "rating": 4, "date": "2026-10-10", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-5", "title": "", "text": "Stylish and comfortable.", "rating": 5, "date": "2026-10-11", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-6", "title": "", "text": "Love the color.", "rating": 5, "date": "2026-10-12", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-7", "title": "", "text": "Fits our apartment.", "rating": 5, "date": "2026-10-13", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-8", "title": "", "text": "Easy to assemble.", "rating": 4, "date": "2026-10-14", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-9", "title": "", "text": "Good value for the money.", "rating": 5, "date": "2026-10-15", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-10", "title": "", "text": "Stylish and comfortable.", "rating": 5, "date": "2026-10-16", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-11", "title": "", "text": "Love the color.", "rating": 5, "date": "2026-10-17", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-12", "title": "", "text": "Fits our apartment.", "rating": 4, "date": "2026-10-06", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-13", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-10-07", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-14", "title": "", "text": "Good value for the money.", "rating": 5, "date": "2026-10-08", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-15", "title": "", "text": "Stylish and comfortable.", "rating": 5, "date": "2026-10-09", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-16", "title": "", "text": "Love the color.", "rating": 4, "date": "2026-10-10", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-17", "title": "", "text": "Fits our apartment.", "rating": 5, "date": "2026-10-11", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-18", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-10-12", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-19", "title": "", "text": "Good value for the money.", "rating": 5, "date": "2026-10-13", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-20", "title": "", "text": "Stylish and comfortable.", "rating": 4, "date": "2026-10-14", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-21", "title": "", "text": "Love the color.", "rating": 5, "date": "2026-10-15", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-22", "title": "", "text": "Fits our apartment.", "rating": 5, "date": "2026-10-16", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-1-23", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-10-17", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-0", "title": "", "text": "The leg broke in the first month.", "rating": 1, "date": "2026-10-21", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "质量 / 耐用性", "dimension": "功能价值", "sentiment": "negative", "evidence": "The leg broke in the first month", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-1", "title": "", "text": "The instructions were difficult to follow.", "rating": 2, "date": "2026-10-22", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "negative", "evidence": "The instructions were difficult to follow", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-2", "title": "", "text": "The box arrived in two pieces.", "rating": 1, "date": "2026-10-23", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "物流 / 包装", "dimension": "保障价值", "sentiment": "neutral", "evidence": "The box arrived in two pieces", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-3", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-10-24", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-4", "title": "", "text": "Good value for the money.", "rating": 4, "date": "2026-10-25", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-5", "title": "", "text": "Stylish and comfortable.", "rating": 5, "date": "2026-10-26", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-6", "title": "", "text": "Love the color.", "rating": 5, "date": "2026-10-27", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-7", "title": "", "text": "Fits our apartment.", "rating": 5, "date": "2026-10-28", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-8", "title": "", "text": "Easy to assemble.", "rating": 4, "date": "2026-10-29", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-9", "title": "", "text": "Good value for the money.", "rating": 5, "date": "2026-10-30", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-10", "title": "", "text": "Stylish and comfortable.", "rating": 5, "date": "2026-10-31", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-11", "title": "", "text": "Love the color.", "rating": 5, "date": "2026-11-01", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-12", "title": "", "text": "Fits our apartment.", "rating": 4, "date": "2026-10-21", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-13", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-10-22", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-14", "title": "", "text": "Good value for the money.", "rating": 5, "date": "2026-10-23", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-15", "title": "", "text": "Stylish and comfortable.", "rating": 5, "date": "2026-10-24", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-16", "title": "", "text": "Love the color.", "rating": 4, "date": "2026-10-25", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-17", "title": "", "text": "Fits our apartment.", "rating": 5, "date": "2026-10-26", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-18", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-10-27", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-19", "title": "", "text": "Good value for the money.", "rating": 5, "date": "2026-10-28", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-20", "title": "", "text": "Stylish and comfortable.", "rating": 4, "date": "2026-10-29", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-21", "title": "", "text": "Love the color.", "rating": 5, "date": "2026-10-30", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-22", "title": "", "text": "Fits our apartment.", "rating": 5, "date": "2026-10-31", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-2-23", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-11-01", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-0", "title": "", "text": "The instructions were difficult to follow.", "rating": 1, "date": "2026-11-05", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "negative", "evidence": "The instructions were difficult to follow", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-1", "title": "", "text": "The box arrived in two pieces.", "rating": 2, "date": "2026-11-06", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "物流 / 包装", "dimension": "保障价值", "sentiment": "neutral", "evidence": "The box arrived in two pieces", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-2", "title": "", "text": "The fabric is hard to clean.", "rating": 1, "date": "2026-11-07", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "neutral", "evidence": "The fabric is hard to clean", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-3", "title": "", "text": "The cushions were not soft enough.", "rating": 2, "date": "2026-11-08", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "噪音 / 气味 / 触感", "dimension": "体验价值", "sentiment": "negative", "evidence": "The cushions were not soft enough", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-4", "title": "", "text": "The seat depth is smaller than expected.", "rating": 1, "date": "2026-11-09", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "The seat depth is smaller than expected", "method": "rule"}, {"label": "未满足需求 / 改进建议", "dimension": "人群与场景", "sentiment": "neutral", "evidence": "The seat depth is smaller than expected", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-5", "title": "", "text": "The leg broke in the first month.", "rating": 2, "date": "2026-11-10", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "质量 / 耐用性", "dimension": "功能价值", "sentiment": "negative", "evidence": "The leg broke in the first month", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-6", "title": "", "text": "Love the color.", "rating": 5, "date": "2026-11-11", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-7", "title": "", "text": "Fits our apartment.", "rating": 5, "date": "2026-11-12", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-8", "title": "", "text": "Easy to assemble.", "rating": 4, "date": "2026-11-13", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-9", "title": "", "text": "Good value for the money.", "rating": 5, "date": "2026-11-14", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-10", "title": "", "text": "Stylish and comfortable.", "rating": 5, "date": "2026-11-15", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-11", "title": "", "text": "Love the color.", "rating": 5, "date": "2026-11-16", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-12", "title": "", "text": "Fits our apartment.", "rating": 4, "date": "2026-11-05", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-13", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-11-06", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-14", "title": "", "text": "Good value for the money.", "rating": 5, "date": "2026-11-07", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-15", "title": "", "text": "Stylish and comfortable.", "rating": 5, "date": "2026-11-08", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-16", "title": "", "text": "Love the color.", "rating": 4, "date": "2026-11-09", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-17", "title": "", "text": "Fits our apartment.", "rating": 5, "date": "2026-11-10", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-18", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-11-11", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-19", "title": "", "text": "Good value for the money.", "rating": 5, "date": "2026-11-12", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-20", "title": "", "text": "Stylish and comfortable.", "rating": 4, "date": "2026-11-13", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-21", "title": "", "text": "Love the color.", "rating": 5, "date": "2026-11-14", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-22", "title": "", "text": "Fits our apartment.", "rating": 5, "date": "2026-11-15", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-3-23", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-11-16", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-0", "title": "", "text": "The instructions were difficult to follow.", "rating": 1, "date": "2026-11-20", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "negative", "evidence": "The instructions were difficult to follow", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-1", "title": "", "text": "The box arrived in two pieces.", "rating": 2, "date": "2026-11-21", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "物流 / 包装", "dimension": "保障价值", "sentiment": "neutral", "evidence": "The box arrived in two pieces", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-2", "title": "", "text": "The fabric is hard to clean.", "rating": 1, "date": "2026-11-22", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "neutral", "evidence": "The fabric is hard to clean", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-3", "title": "", "text": "The cushions were not soft enough.", "rating": 2, "date": "2026-11-23", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "噪音 / 气味 / 触感", "dimension": "体验价值", "sentiment": "negative", "evidence": "The cushions were not soft enough", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-4", "title": "", "text": "The seat depth is smaller than expected.", "rating": 1, "date": "2026-11-24", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "The seat depth is smaller than expected", "method": "rule"}, {"label": "未满足需求 / 改进建议", "dimension": "人群与场景", "sentiment": "neutral", "evidence": "The seat depth is smaller than expected", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-5", "title": "", "text": "The leg broke in the first month.", "rating": 2, "date": "2026-11-25", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "质量 / 耐用性", "dimension": "功能价值", "sentiment": "negative", "evidence": "The leg broke in the first month", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-6", "title": "", "text": "The instructions were difficult to follow.", "rating": 1, "date": "2026-11-26", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "negative", "evidence": "The instructions were difficult to follow", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-7", "title": "", "text": "Fits our apartment.", "rating": 5, "date": "2026-11-27", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-8", "title": "", "text": "Easy to assemble.", "rating": 4, "date": "2026-11-28", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-9", "title": "", "text": "Good value for the money.", "rating": 5, "date": "2026-11-29", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-10", "title": "", "text": "Stylish and comfortable.", "rating": 5, "date": "2026-11-30", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-11", "title": "", "text": "Love the color.", "rating": 5, "date": "2026-12-01", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-12", "title": "", "text": "Fits our apartment.", "rating": 4, "date": "2026-11-20", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-13", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-11-21", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-14", "title": "", "text": "Good value for the money.", "rating": 5, "date": "2026-11-22", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-15", "title": "", "text": "Stylish and comfortable.", "rating": 5, "date": "2026-11-23", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-16", "title": "", "text": "Love the color.", "rating": 4, "date": "2026-11-24", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-17", "title": "", "text": "Fits our apartment.", "rating": 5, "date": "2026-11-25", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-18", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-11-26", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-19", "title": "", "text": "Good value for the money.", "rating": 5, "date": "2026-11-27", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-20", "title": "", "text": "Stylish and comfortable.", "rating": 4, "date": "2026-11-28", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-21", "title": "", "text": "Love the color.", "rating": 5, "date": "2026-11-29", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-22", "title": "", "text": "Fits our apartment.", "rating": 5, "date": "2026-11-30", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-4-23", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-12-01", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-0", "title": "", "text": "The instructions were difficult to follow.", "rating": 1, "date": "2026-12-05", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "negative", "evidence": "The instructions were difficult to follow", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-1", "title": "", "text": "The box arrived in two pieces.", "rating": 2, "date": "2026-12-06", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "物流 / 包装", "dimension": "保障价值", "sentiment": "neutral", "evidence": "The box arrived in two pieces", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-2", "title": "", "text": "The fabric is hard to clean.", "rating": 1, "date": "2026-12-07", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "neutral", "evidence": "The fabric is hard to clean", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-3", "title": "", "text": "The cushions were not soft enough.", "rating": 2, "date": "2026-12-08", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "噪音 / 气味 / 触感", "dimension": "体验价值", "sentiment": "negative", "evidence": "The cushions were not soft enough", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-4", "title": "", "text": "The seat depth is smaller than expected.", "rating": 1, "date": "2026-12-09", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "The seat depth is smaller than expected", "method": "rule"}, {"label": "未满足需求 / 改进建议", "dimension": "人群与场景", "sentiment": "neutral", "evidence": "The seat depth is smaller than expected", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-5", "title": "", "text": "The leg broke in the first month.", "rating": 2, "date": "2026-12-10", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "质量 / 耐用性", "dimension": "功能价值", "sentiment": "negative", "evidence": "The leg broke in the first month", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-6", "title": "", "text": "The instructions were difficult to follow.", "rating": 1, "date": "2026-12-11", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "negative", "evidence": "The instructions were difficult to follow", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-7", "title": "", "text": "The box arrived in two pieces.", "rating": 2, "date": "2026-12-12", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "物流 / 包装", "dimension": "保障价值", "sentiment": "neutral", "evidence": "The box arrived in two pieces", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-8", "title": "", "text": "Easy to assemble.", "rating": 4, "date": "2026-12-13", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-9", "title": "", "text": "Good value for the money.", "rating": 5, "date": "2026-12-14", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-10", "title": "", "text": "Stylish and comfortable.", "rating": 5, "date": "2026-12-15", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-11", "title": "", "text": "Love the color.", "rating": 5, "date": "2026-12-16", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-12", "title": "", "text": "Fits our apartment.", "rating": 4, "date": "2026-12-05", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-13", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-12-06", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-14", "title": "", "text": "Good value for the money.", "rating": 5, "date": "2026-12-07", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-15", "title": "", "text": "Stylish and comfortable.", "rating": 5, "date": "2026-12-08", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-16", "title": "", "text": "Love the color.", "rating": 4, "date": "2026-12-09", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-17", "title": "", "text": "Fits our apartment.", "rating": 5, "date": "2026-12-10", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-18", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-12-11", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-19", "title": "", "text": "Good value for the money.", "rating": 5, "date": "2026-12-12", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "价格 / 性价比", "dimension": "体验价值", "sentiment": "positive", "evidence": "Good value for the money", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-20", "title": "", "text": "Stylish and comfortable.", "rating": 4, "date": "2026-12-13", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Stylish and comfortable", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-21", "title": "", "text": "Love the color.", "rating": 5, "date": "2026-12-14", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "外观 / 设计", "dimension": "功能价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}, {"label": "推荐 / 品牌", "dimension": "体验价值", "sentiment": "positive", "evidence": "Love the color", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-22", "title": "", "text": "Fits our apartment.", "rating": 5, "date": "2026-12-15", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "尺寸 / 规格", "dimension": "功能价值", "sentiment": "neutral", "evidence": "Fits our apartment", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}, {"id": "100002-5-23", "title": "", "text": "Easy to assemble.", "rating": 5, "date": "2026-12-16", "author": "", "verified": null, "has_media": null, "helpful": 0, "variant": [], "item_id": "100002", "item_id_source": "reported", "source_page": 0, "analysis": {"tags": [{"label": "易用 / 清洁", "dimension": "功能价值", "sentiment": "positive", "evidence": "Easy to assemble", "method": "rule"}], "method": "rule", "rule_version": 2}, "observed_at": "2026-12-18T17:09:10.941Z"}], "product": {"item_id": "100002", "name": "Cedar Compact Loveseat · 2-Seat Sofa, Honey"}}</script>
+<script>(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const state = JSON.parse($("report-data").textContent);
+  const {analysis, reviews} = state;
+  const {metrics} = analysis;
+  const number = new Intl.NumberFormat("zh-CN");
+  const count = value => number.format(value);
+  const pct = value => value == null ? "—" : count(value) + "%";
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[ch]);
+  const track = value => `<span class="track" aria-hidden="true"><span style="--fill:${Math.max(0, Math.min(100, Number(value) || 0))}%"></span></span>`;
+  const join = parts => parts.filter(Boolean).join(" · ");
+  const empty = text => `<p class="empty">${text}</p>`;
+
+  const scope = {current: "当前变体", other: "其他变体", unknown: "归属未知"};
+  const product = state.product || {};
+  $("title").textContent = product.name || "商品评论";
+  document.title = `沃尔玛 VOC · ${product.name || state.item_id}`;
+  $("item").textContent = `Item ${state.item_id}`;
+  const dateRange = metrics.date_start === metrics.date_end ? metrics.date_start :
+    `${metrics.date_start} 至 ${metrics.date_end}`;
+  $("sample").textContent = join([`${count(reviews.length)} 条评论`, scope[state.variant_scope], dateRange]);
+  const sampleBadge = state.filtered_sample ? "导出筛选样本" :
+    state.source === "import" ? "导入样本" : state.completion !== "all_pages" ? "部分采集" : "";
+  $("sample-badge").textContent = sampleBadge;
+  $("sample-badge").hidden = !sampleBadge;
+  $("average").textContent = metrics.average == null ? "—" : metrics.average.toFixed(2);
+  $("score-base").textContent = `${count(metrics.rated)} 条有效评分`;
+  $("as-of").textContent = `统计日期 ${metrics.as_of}`;
+
+  const cards = [
+    ["好评率", pct(metrics.good_rate), `${count(metrics.good)} 条 · 4–5 星`, "positive"],
+    ["差评率", pct(metrics.bad_rate), `${count(metrics.bad)} 条 · 1–2 星`, "negative"],
+    ["近 30 天", `${count(metrics.recent_count)} 条`,
+      metrics.recent_bad_rate == null ? "按评论日期" : `差评率 ${pct(metrics.recent_bad_rate)}`, ""]
+  ];
+  $("metrics").innerHTML = cards.map(([label, value, note, tone]) =>
+    `<div class="metric ${tone}"><span>${label}</span><strong>${value}</strong><span>${note}</span></div>`).join("");
+  $("stars").innerHTML = metrics.rated ? analysis.stars.map(star => `
+    <button type="button" class="star-row ${star.star <= 2 ? "low" : star.star === 3 ? "mid" : ""}"
+      data-star="${star.star}" aria-label="${star.star} 星，${count(star.count)} 条" ${star.count ? "" : "disabled"}>
+      <span>${star.star} 星</span>${track(star.percent)}<strong>${count(star.count)}</strong>
+    </button>`).join("") : empty("暂无有效评分");
+
+  function renderTrend() {
+    const range = $("trend-range").value;
+    const months = analysis.trend;
+    let selection = months;
+    if (range !== "all" && months.length) {
+      const [year, month] = months.at(-1).month.split("-").map(Number);
+      const cutoff = new Date(Date.UTC(year, month - Number(range), 1)).toISOString().slice(0, 7);
+      selection = months.filter(row => row.month >= cutoff);
+    }
+    if (!selection.length) {
+      $("trend").innerHTML = empty("暂无带日期的有效评分");
+      return;
+    }
+    const max = Math.max(...selection.map(row => row.count));
+    $("trend").innerHTML = `<table><thead><tr><th scope="col">月份</th><th scope="col">评论数</th><th scope="col">均分</th><th scope="col">差评率</th></tr></thead>
+      <tbody>${selection.slice().reverse().map(row => `<tr>
+        <td>${esc(row.month)}</td><td class="volume"><div>${track(row.count * 100 / max)}<strong>${count(row.count)}</strong></div></td>
+        <td>${count(row.average)}</td><td>${pct(row.bad_rate)}</td></tr>`).join("")}</tbody></table>`;
+  }
+  $("trend-range").disabled = !analysis.trend.length;
+  $("trend-range").addEventListener("change", renderTrend);
+  renderTrend();
+
+  const sampleNotes = [
+    metrics.verified_known && `验证购买 ${pct(metrics.verified_rate)}（${count(metrics.verified_known)} 条状态已知）`,
+    metrics.media_known && `含图或视频 ${pct(metrics.media_rate)}（${count(metrics.media_known)} 条状态已知）`,
+    state.total_text != null && `网站文字评论 ${count(state.total_text)} 条`,
+    state.total_rating != null && `网站全部评分 ${count(state.total_rating)} 条`,
+    state.shared_variant_reviews && "Walmart 多变体共用评论",
+    metrics.missing_dates && `${count(metrics.missing_dates)} 条日期未知，未纳入月度趋势`,
+    reviews.length && metrics.rated < 30 && "有效评分少于 30 条",
+    metrics.recent_count > 0 && metrics.recent_count < 10 && "近 30 天有效评分少于 10 条",
+    !state.filtered_sample && state.completion === "all_pages" && state.total_text > 0 &&
+      state.total_text !== reviews.length && "去重后的评论数与网站文字评论数有差异"
+  ].filter(Boolean);
+  $("method").hidden = !sampleNotes.length;
+  $("method-content").innerHTML = `<ul>${sampleNotes.map(note => `<li>${esc(note)}</li>`).join("")}</ul>`;
+
+  const reasonGroups = [
+    ["negative", "差评原因", "bad", "negative"],
+    ["positive", "好评原因", "good", "positive"],
+    ["high_star_complaints", "高星中的抱怨", "good", "negative"]
+  ];
+  const reasonList = (items, key) => `<div class="reason-list">${items.map(reason => `
+    <button type="button" class="reason-row" data-group="${key}" data-tag="${esc(reason.label)}">
+      <span>${esc(reason.label)}</span><strong>${count(reason.count)} 条 · ${pct(reason.percent)}</strong>
+    </button>`).join("")}</div>`;
+  $("reasons").innerHTML = reasonGroups.map(([key, label]) => {
+    const group = analysis[key];
+    const note = key === "high_star_complaints" ?
+      `${count(group.count)} / ${count(group.denominator)} 条好评提到问题` :
+      `基于 ${count(group.denominator)} 条${key === "negative" ? "差评" : "好评"}`;
+    const example = group.items[0]?.examples[0];
+    const leading = group.items.slice(0, 4), remaining = group.items.slice(4);
+    return `<section class="panel reason ${key}"><h2>${label}</h2><p class="denominator">${note}</p>
+      ${leading.length ? reasonList(leading, key) : empty("暂无明确反馈")}
+      ${example?.text ? `<blockquote>${esc(example.text)}</blockquote>
+        <button type="button" class="text-button evidence-link" data-review="${esc(example.review_id)}">查看原文</button>` : ""}
+      ${remaining.length ? `<details class="more-reasons"><summary>其余 ${count(remaining.length)} 项</summary>
+        ${reasonList(remaining, key)}</details>` : ""}
+    </section>`;
+  }).join("");
+
+  const dimensions = analysis.dimensions.filter(group => group.items.length);
+  $("topics").hidden = !dimensions.length;
+  $("dimensions").innerHTML = dimensions.map(group => `<section><h3>${esc(group.dimension)}</h3><ul>
+    ${group.items.map(item => `<li>${esc(item.label)} · ${count(item.count)} 条</li>`).join("")}</ul></section>`).join("");
+
+  function renderWords() {
+    const list = analysis.words[$("word-scope").value];
+    const largest = list[0]?.count || 1;
+    $("word-download").disabled = !list.length;
+    $("words").innerHTML = list.length ? list.map(word => {
+      const size = 13 + 15 * Math.sqrt(word.count / largest);
+      return `<button type="button" class="word" data-word="${esc(word.word)}" style="font-size:${size.toFixed(2)}px"
+        title="${count(word.count)} 次">${esc(word.word)}</button>`;
+    }).join("") : empty("暂无词频");
+  }
+  $("word-section").hidden = !Object.values(analysis.words).some(list => list.length);
+  $("word-scope").addEventListener("change", renderWords);
+  $("word-download").addEventListener("click", () => {
+    const bounds = $("words").getBoundingClientRect();
+    const pad = 18, scale = Math.max(1, window.devicePixelRatio || 1);
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.ceil((bounds.width + pad * 2) * scale);
+    canvas.height = Math.ceil((bounds.height + pad * 2) * scale);
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width / scale, canvas.height / scale);
+    for (const button of $("words").querySelectorAll(".word")) {
+      const box = button.getBoundingClientRect();
+      const style = getComputedStyle(button);
+      const x = box.x - bounds.x + pad;
+      const y = box.y - bounds.y + pad;
+      ctx.fillStyle = style.backgroundColor;
+      ctx.beginPath();
+      ctx.roundRect(x, y, box.width, box.height, 7);
+      ctx.fill();
+      ctx.fillStyle = style.color;
+      ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(button.textContent, x + box.width / 2, y + box.height / 2, box.width - 12);
+    }
+    const link = document.createElement("a");
+    link.download = `walmart-${state.item_id}-${$("word-scope").value}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+  renderWords();
+
+  const filters = {
+    search: $("review-search"), star: $("rating-filter"), verified: $("verified-filter"),
+    from: $("date-from"), to: $("date-to")
+  };
+  const ratings = {bad: [1, 2], good: [4, 5], 1: [1], 2: [2], 3: [3], 4: [4], 5: [5]};
+  const verification = {yes: true, no: false, unknown: null};
+  const verifiedLabel = {true: "已验证购买", false: "无验证徽章"};
+  const tagTone = tag => tag.sentiment === "positive" || tag.sentiment === "negative" ? tag.sentiment : "";
+  const tags = review => review.analysis?.tags || [];
+  const sortedReviews = reviews.slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  const pageSize = 20;
+  let page = 1, selectedReason = null, selectedWord = null;
+
+  function clearFilters() {
+    for (const field of Object.values(filters)) field.value = "";
+    selectedReason = null;
+    selectedWord = null;
+    page = 1;
+  }
+
+  function renderReviews() {
+    const {search, star, verified, from, to} = filters;
+    const query = search.value.trim().toLowerCase();
+    const results = sortedReviews.filter(review =>
+      (!star.value || ratings[star.value].includes(review.rating)) &&
+      (!verified.value || review.verified === verification[verified.value]) &&
+      (!from.value || review.date && review.date >= from.value) &&
+      (!to.value || review.date && review.date <= to.value) &&
+      (!selectedReason || tags(review).some(tag => tag.dimension !== "人群与场景" &&
+        tag.label === selectedReason.tag && tag.sentiment === selectedReason.sentiment)) &&
+      (!selectedWord || review.text.toLowerCase().includes(selectedWord)) &&
+      (!query || [review.title, review.text, review.author, review.item_id, ...tags(review).map(tag => tag.label)]
+        .join(" ").toLowerCase().includes(query))
+    );
+    const totalPages = Math.max(1, Math.ceil(results.length / pageSize));
+    page = Math.min(page, totalPages);
+    const offset = (page - 1) * pageSize;
+    $("filtered-count").textContent = join([
+      `${count(results.length)} / ${count(reviews.length)} 条`, selectedReason?.tag
+    ]);
+    $("clear-filters").hidden = !selectedReason && !selectedWord && !Object.values(filters).some(field => field.value);
+    $("review-rows").innerHTML = results.length ? results.slice(offset, offset + pageSize).map(review => `
+      <article class="review-entry">
+        <div><span class="rating">${review.rating ? `${review.rating} ★` : "—"}</span>
+          ${review.date ? `<small class="muted">${esc(review.date)}</small>` : ""}</div>
+        <div class="review-body">
+          ${review.title ? `<p class="review-title">${esc(review.title)}</p>` : ""}
+          <p class="excerpt">${esc(review.text || "仅评分")}</p>
+          ${tags(review).length ? `<div class="tags">${tags(review).slice(0, 3).map(tag =>
+            `<span class="tag ${tagTone(tag)}">${esc(tag.label)}</span>`).join("")}</div>` : ""}
+        </div>
+        <div class="review-author">${esc(review.author || "匿名")}${review.verified === true ? "<small>已验证购买</small>" : ""}
+          ${review.has_media ? "<small>含图或视频</small>" : ""}</div>
+        <button type="button" class="text-button" data-review="${esc(review.id)}">查看原文</button>
+      </article>`).join("") : empty(reviews.length ? "没有匹配的评论" : "此报告没有评论");
+    $("pagination").hidden = totalPages <= 1;
+    $("table-page").textContent = `${page} / ${totalPages}`;
+    $("prev-page").disabled = page === 1;
+    $("next-page").disabled = page === totalPages;
+  }
+
+  const dialog = $("review-dialog");
+  function openReview(id) {
+    const review = reviews.find(row => row.id === id);
+    if (!review) return;
+    const context = join([review.author || "匿名", review.date, verifiedLabel[review.verified] || "验证状态未知",
+      review.has_media && "含图或视频", review.item_id ? "Item " + review.item_id : "归属未知"]);
+    const variant = Array.isArray(review.variant) ? join(review.variant) : review.variant;
+    $("review-detail").innerHTML = `
+      ${review.rating ? `<div class="rating">${review.rating} ★</div>` : ""}
+      <h2 id="detail-title">${esc(review.title || "评论原文")}</h2>
+      <p class="muted">${esc(context)}</p>
+      ${variant ? `<p class="muted">${esc(variant)}</p>` : ""}
+      <p class="full-text">${esc(review.text || "仅评分")}</p>
+      ${tags(review).length ? `<h3>标签与证据</h3>${tags(review).map(tag => `<div>
+        <span class="tag ${tagTone(tag)}">${esc(join([tag.dimension, tag.label]))}</span>
+        ${tag.evidence ? `<blockquote>${esc(tag.evidence)}</blockquote>` : ""}
+      </div>`).join("")}` : ""}
+    `;
+    dialog.showModal();
+  }
+
+  for (const [key, field] of Object.entries(filters)) {
+    field.addEventListener(key === "search" ? "input" : "change", () => {
+      if (key === "search" || key === "star") selectedWord = null;
+      if (key === "star") selectedReason = null;
+      page = 1;
+      renderReviews();
+    });
+  }
+  $("clear-filters").addEventListener("click", () => { clearFilters(); renderReviews(); });
+  for (const [id, step] of [["prev-page", -1], ["next-page", 1]]) {
+    $(id).addEventListener("click", () => {
+      page += step;
+      renderReviews();
+      $("review-rows").scrollIntoView({block: "start"});
+    });
+  }
+  $("close-dialog").addEventListener("click", () => dialog.close());
+  document.addEventListener("click", event => {
+    const button = event.target.closest("button[data-review], button[data-star], button[data-group], button[data-word]");
+    if (!button) return;
+    const {review, star, tag, group, word} = button.dataset;
+    if (review !== undefined) {
+      openReview(review);
+      return;
+    }
+    clearFilters();
+    if (star) filters.star.value = star;
+    if (group) {
+      const [, , rating, sentiment] = reasonGroups.find(([key]) => key === group);
+      filters.star.value = rating;
+      selectedReason = {tag, sentiment};
+    }
+    if (word) {
+      const scope = $("word-scope").value;
+      filters.star.value = scope === "negative" ? "bad" : scope === "positive" ? "good" : "";
+      filters.search.value = word;
+      selectedWord = word;
+    }
+    renderReviews();
+    $("reviews").scrollIntoView({block: "start"});
+  });
+  renderReviews();
+
+  const price = product.price != null && product.price !== "" ? join([product.currency, product.price]) : "";
+  const facts = [
+    ["品牌", product.brand], ["卖家", product.seller], ["采集时价格", price],
+    ["库存", {IN_STOCK: "有库存", OUT_OF_STOCK: "缺货"}[product.stock] || product.stock],
+    ["网站评分", product.site_average], ["商品页评分数", product.site_rating_count]
+  ].filter(([, value]) => value != null && value !== "");
+  const factList = entries => `<dl class="facts">${entries.map(([key, value]) =>
+    `<dt>${esc(key)}</dt><dd>${esc(value)}</dd>`).join("")}</dl>`;
+  const points = product.selling_points || [];
+  const highlights = product.highlights || [];
+  const specs = product.specifications || [];
+  $("product").hidden = !(facts.length || points.length || highlights.length || specs.length || product.description);
+  $("product-nav").hidden = $("product").hidden;
+  $("product-details").innerHTML = [
+    facts.length ? factList(facts) : "",
+    product.description ? `<p>${esc(product.description)}</p>` : "",
+    points.length ? `<h3>卖点</h3><ul class="product-list">${points.map(point => `<li>${esc(point)}</li>`).join("")}</ul>` : "",
+    highlights.length ? `<h3>商品亮点</h3>${factList(highlights.map(part => [part.name, part.value]))}` : "",
+    specs.length ? `<h3>规格</h3>${factList(specs.map(spec => [spec.name, spec.value]))}` : ""
+  ].join("");
+})();
+</script>
+</body>
+</html>
