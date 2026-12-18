@@ -84,13 +84,13 @@
 
 **84 分说明值得复查。** 本例只出现 3/14 次，可信度低。高可信度至少需要 5 次且覆盖率达到 80%，中可信度至少 3 次且达到 50%。首次出现只相对于所选历史。榜单的评分人数可能包含无文字评分，不能拿它代替文字评论数。
 
-[查看评分代码](../service/opportunities.py) · [下载四张工作表的选品报告](samples/opportunities.xlsx?raw=true) · [查看选品截图](images/opportunities.png)
+[查看评分代码](../service/opportunities.py) · [下载四张工作表的选品报告](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/opportunities.xlsx) · [查看选品截图](images/opportunities.png)
 
 ## 竞品对比
 
 在同一来源选 2–5 件商品，标出自家款式，给组合起一个能说明规格的名字，例如“三座布艺沙发 · 300 美元档”。保存后再打开，可复用商品组合。每个账号最多保存 50 组。
 
-先看价格、自然排名和展示排名，再看评分、评论与库存参考。用趋势图图例隐藏暂时无关的曲线，左右方向键逐次查看。关键词与榜单提供的指标不同，请按当前页面的字段解释。将[竞品对比 Excel](samples/comparison.xlsx?raw=true)发给同事时，保留「历史趋势」和「数据说明」两张表。
+先看价格、自然排名和展示排名，再看评分、评论与库存参考。用趋势图图例隐藏暂时无关的曲线，左右方向键逐次查看。关键词与榜单提供的指标不同，请按当前页面的字段解释。将[竞品对比 Excel](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/comparison.xlsx)发给同事时，保留「历史趋势」和「数据说明」两张表。
 
 ![竞品对比矩阵突出自家款和关键差异](images/comparison.png)
 
@@ -103,7 +103,7 @@ VOC 指买家反馈。选择一份报告，先看实际覆盖的评论数、星�
 1. **查原文。** 从原因榜、优先复核项或评论明细进入具体评价。检查 4–5 星里的负面反馈，区分商品质量、说明缺失和运输破损。
 2. **看标签覆盖。** 本地规则可直接使用。接入模型后可以按 AI 标签或本地规则筛选。标记已复核后，相关证据更新时会重新提示。
 3. **找新增问题。** 同一商品再次采集或导入后，打开「看新增问题」。新采到的评论可能早已发表，检查最近发生的变化时请另看新发布的评论。
-4. **交给同事。** 按当前筛选条件导出 CSV、JSON 或[可离线检索的 HTML 报告](samples/cedar-reviews.html?raw=true)，词云可单独下载 PNG。分享真实报告前先复核原文中的个人信息。
+4. **交给同事。** 按当前筛选条件导出 CSV、JSON 或[可离线检索的 HTML 报告（样例包需解压）](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/walmart-research-samples.zip)，词云可单独下载 PNG。分享真实报告前先复核原文中的个人信息。
 
 ## 多竞品 VOC
 
@@ -139,7 +139,7 @@ VOC 指买家反馈。选择一份报告，先看实际覆盖的评论数、星�
 
 ![单件费用和按月仓储分栏显示](images/wfs.png)
 
-**多款一起核价**　下载 [XLSX 模板](../static/wfs-cost-template.xlsx?raw=true)，保留表头与单位列。导入后筛选未识别类目、单位错误和尺寸异常，修正后再导出 Excel。将结果带入广告测算时，配送与预处理按件填，仓储按预计存放时间分摊，已计入的佣金避免重复扣减。
+**多款一起核价**　下载 [XLSX 模板](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/static/wfs-cost-template.xlsx)，保留表头与单位列。导入后筛选未识别类目、单位错误和尺寸异常，修正后再导出 Excel。将结果带入广告测算时，配送与预处理按件填，仓储按预计存放时间分摊，已计入的佣金避免重复扣减。
 
 ## 经营简报
 

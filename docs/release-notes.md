@@ -8,9 +8,9 @@
 
 | 打开什么 | 去哪里看 | 应当看到什么 |
 | --- | --- | --- |
-| [竞品对比表](samples/comparison.xlsx?raw=true) | 「历史趋势」中的 Aster，Item ID `100001` | 展示排名升到第 4 时仍售 329.99 美元，下一次观测才降至 299.99 美元 |
-| [选品清单](samples/opportunities.xlsx?raw=true) | 「评分依据」中的 Studio Haven，Item ID `100037` | 五项分数加总为 84，但 14 次快照只出现 3 次，可信度低 |
-| [离线评论报告](samples/cedar-reviews.html?raw=true) | 下载到本地，用浏览器打开 Cedar 的 144 条模拟评论 | 31 条为 1–2 星，可以从主题回查具体反馈 |
+| [竞品对比表](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/comparison.xlsx) | 「历史趋势」中的 Aster，Item ID `100001` | 展示排名升到第 4 时仍售 329.99 美元，下一次观测才降至 299.99 美元 |
+| [选品清单](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/opportunities.xlsx) | 「评分依据」中的 Studio Haven，Item ID `100037` | 五项分数加总为 84，但 14 次快照只出现 3 次，可信度低 |
+| [离线评论报告（ZIP）](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/walmart-research-samples.zip) | 解压样例包，用浏览器打开 `cedar-reviews.html`，查看 144 条模拟评论 | 31 条为 1–2 星，可以从主题回查具体反馈 |
 
 这些文件来自虚构的沙发调研样本。用[本地演示](../README.md#本地演示)可重新生成相同案例，日期会随启动时间移动。更多操作见[五步图文导览](tour.md)。
 

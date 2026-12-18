@@ -21,13 +21,13 @@
 
 > 图中是工作台实拍，商品和评论均为虚构。内置的 `sofa` 案例包含 **14 次快照，每次 36 件商品，另有 432 条模拟评论**。下面的测算工具使用各自独立的示例。
 
-**不用安装，先看能交付什么。** 这三份文件直接从演示工作台导出。
+**[下载完整样例包（ZIP）](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/walmart-research-samples.zip)**　无需安装工作台。解压后用浏览器打开 `cedar-reviews.html`，或用表格软件查看两份 Excel。
 
 | 下载样例 | 打开后可以核对什么 |
 | --- | --- |
-| [五款沙发竞品对比.xlsx](docs/samples/comparison.xlsx?raw=true) | 三张表并排看商品指标、历史趋势和数据说明，核对哪天开始降价 |
-| [选品机会清单.xlsx](docs/samples/opportunities.xlsx?raw=true) | 从候选商品追溯到每一项评分、观测历史和样本口径 |
-| [Cedar 评论报告.html](docs/samples/cedar-reviews.html?raw=true) | 下载后用浏览器离线打开，筛选 144 条模拟评论，查看差评原文 |
+| [五款沙发竞品对比.xlsx](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/comparison.xlsx) | 三张表并排看商品指标、历史趋势和数据说明，核对哪天开始降价 |
+| [选品机会清单.xlsx](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/opportunities.xlsx) | 从候选商品追溯到每一项评分、观测历史和样本口径 |
+| [含 Cedar 离线报告的样例包.zip](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/walmart-research-samples.zip) | 解压后用浏览器离线打开，筛选 144 条模拟评论，查看差评原文 |
 
 ## 从你的工作开始
 
@@ -115,7 +115,7 @@ Studio Haven 只有 28 条文字评论，自然排名从第 14 到第 11，再�
 
 ![WFS 单件估算区分配送、预处理、佣金和不同库龄的月仓储费](docs/images/wfs.png)
 
-整批报价时，可[下载原版 Excel 模板](static/wfs-cost-template.xlsx?raw=true)，填好包装尺寸、重量、售价和类目后回到「批量估算」，筛出异常行，导出明细。费率以适用合同和最新平台规则为准。
+整批报价时，可[下载原版 Excel 模板](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/static/wfs-cost-template.xlsx)，填好包装尺寸、重量、售价和类目后回到「批量估算」，筛出异常行，导出明细。费率以适用合同和最新平台规则为准。
 
 ### 06　把下周要追的问题交给提醒和报告
 

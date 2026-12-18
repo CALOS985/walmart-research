@@ -31,7 +31,7 @@
 
 ![竞品对比中五款商品的价格、自然排名、展示排名与库存时间](images/comparison.png)
 
-[下载这组商品的 Excel](samples/comparison.xlsx?raw=true)，读表时先看三行。
+[下载这组商品的 Excel](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/comparison.xlsx)，读表时先看三行。
 
 - **自然排名变化**。Aster 提升了 9 位，展示排名则提升了 10 位。推广位置会改变用户在页面上实际看到的顺序。
 - **售价**。最低价 Meadow 为 $234.99，与 Aster 相差 $65。核实座位数、尺寸和面料后，再决定是否将它当成同档产品。
@@ -43,7 +43,7 @@
 
 ![智能选品中的 Studio Haven、Nord 和 Willow，分别展示机会评分、可信度及样本数](images/opportunities.png)
 
-它的 84 分可以直接复算，也可以下载[选品清单和评分明细](samples/opportunities.xlsx?raw=true)。
+它的 84 分可以直接复算，也可以下载[选品清单和评分明细](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/opportunities.xlsx)。
 
 | 依据 | 本例表现 | 得分 |
 | --- | --- | ---: |
@@ -61,7 +61,7 @@
 
 ![多竞品 VOC 的报告选择与样本范围](images/voc-comparison.png)
 
-先看 Cedar。想逐条核对时，可以下载 [Cedar 离线报告](samples/cedar-reviews.html?raw=true)，在浏览器中打开。它的总体样本差评率为 21.5%，最后一个时间段升到 33.3%。同段 Aster 为 4.2%。点击 Cedar 末列的 `8/24` 查看原文，检查抱怨是否集中在同一个使用环节。有 24 条有效评分时，仅多出一条差评就能让比例变化约 4.2 个百分点。
+先看 Cedar。想逐条核对时，可以下载 [Cedar 离线报告样例包](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/walmart-research-samples.zip)，解压后在浏览器中打开 `cedar-reviews.html`。它的总体样本差评率为 21.5%，最后一个时间段升到 33.3%。同段 Aster 为 4.2%。点击 Cedar 末列的 `8/24` 查看原文，检查抱怨是否集中在同一个使用环节。有 24 条有效评分时，仅多出一条差评就能让比例变化约 4.2 个百分点。
 
 ![按时间和商品拆开的差评趋势、共同痛点和建议](images/voc-analysis.png)
 

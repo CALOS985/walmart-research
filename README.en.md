@@ -23,13 +23,13 @@ Follow the green line. By day 10, the sofa was already at #4. Switch from rank (
 
 These screenshots show the actual dashboard with fictional data. The [sample dataset](examples/demo_seed.py) includes 14 daily snapshots of the `sofa` search results, 36 listings per snapshot, and 432 simulated reviews across three products.
 
-**See what you can take to a meeting.** These files were exported from the local demo. The sample products and reviews are fictional. The exported labels are in Chinese.
+**[Download all three examples (ZIP)](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/walmart-research-samples.zip)** and extract the files. These exports come from the local demo. The sample products and reviews are fictional. The exported labels are in Chinese.
 
 | Download | What to look for |
 | --- | --- |
-| [Competitor workbook](docs/samples/comparison.xlsx?raw=true) | Follow Aster (100001) through the comparison, historical observations, and methodology sheets. |
-| [Opportunity workbook](docs/samples/opportunities.xlsx?raw=true) | Trace each candidate’s score to its components, past observations, and sample size. |
-| [Interactive offline review report](docs/samples/cedar-reviews.html?raw=true) | Download the HTML file and open it in a browser to filter 144 simulated Cedar reviews and read the original comments. |
+| [Competitor workbook](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/comparison.xlsx) | Follow Aster (100001) through the comparison, historical observations, and methodology sheets. |
+| [Opportunity workbook](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/opportunities.xlsx) | Trace each candidate’s score to its components, past observations, and sample size. |
+| [Offline review report (in ZIP)](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/walmart-research-samples.zip) | Open `cedar-reviews.html` in a browser to filter 144 simulated Cedar reviews and read the original comments. |
 
 ## Try the demo
 
@@ -106,7 +106,7 @@ In **WFS 费用计算器**, select **填写示例**. The example shows $7.75 in 
 
 ![WFS single-item estimator with a separate storage breakdown](docs/images/wfs.png)
 
-For a batch, [download the Excel template](static/wfs-cost-template.xlsx?raw=true), fill in the original columns, select **批量估算**, and check flagged rows before exporting. Use either inches and pounds or centimeters and kilograms. Verify current contract terms and rates before quoting a price.
+For a batch, [download the Excel template](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/static/wfs-cost-template.xlsx), fill in the original columns, select **批量估算**, and check flagged rows before exporting. Use either inches and pounds or centimeters and kilograms. Verify current contract terms and rates before quoting a price.
 
 ### 6. Take the findings to your weekly meeting
 
