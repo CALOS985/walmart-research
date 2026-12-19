@@ -25,6 +25,12 @@
 - **AI 与报告**　选择个人模型，预览引用，检查来源和图表，保存回答与报告，导出 Word、Excel 或打印为 PDF。
 - **团队使用**　按账号隔离数据。支持管理员开通与停用、邮箱验证、自助重置密码和管理操作记录。
 
+## 在线配套服务
+
+[**Sorftime 工作台 v1.0.21**](sorftime.md) 使用 wmtnb.com 主看板账号登录，入口在「WFS 费用计算器」下方。支持类目和商品调研、竞品反查词、批量查询、专利初筛、市场报告和主看板联动。Walmart 数据使用「AI 智能分析」，本版新增的「AI 助手」用于 Amazon 商品和类目。
+
+该服务单独部署和版本管理，未打包进主看板源码或本地演示。可先[下载完整样本](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sorftime-sofa-all.xlsx)与[售价筛选报告](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sorftime-sofa-max-300.xlsx)，无需登录。
+
 ## 选择运行方式
 
 | 场景 | 如何开始 | 使用条件 |

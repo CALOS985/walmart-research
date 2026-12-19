@@ -11,7 +11,7 @@
 [![MIT](https://img.shields.io/badge/license-MIT-23845e)](LICENSE)
 [![界面](https://img.shields.io/badge/UI-简体中文-193b4a)](docs/tour.md)
 
-[五页产品指南（PDF）](docs/Walmart-Research-Guide.pdf) · [本地演示](#本地演示) · [完整功能指南](docs/features.md) · [图文案例](docs/tour.md) · [在线工作台](https://wmtnb.com/) · [部署指南](docs/self-hosting.md) · [English](README.en.md) · [联系作者](#联系作者)
+[五页产品指南（PDF）](docs/Walmart-Research-Guide.pdf) · [本地演示](#本地演示) · [完整功能指南](docs/features.md) · [图文案例](docs/tour.md) · [在线主看板](https://wmtnb.com/) · [Sorftime 工作台](#sorftime-工作台) · [部署指南](docs/self-hosting.md) · [English](README.en.md) · [联系作者](#联系作者)
 
 </div>
 
@@ -36,6 +36,7 @@
 | 你正在做什么 | 工作台能帮你完成什么 |
 | --- | --- |
 | **选品** | [看 TOP100 榜单](docs/features.md#top100-榜单)，对照关键词趋势，筛出新晋上榜、低评论高排名和高价稳位的候选款 |
+| **查市场和流量词** | 在 [Sorftime 工作台](docs/sorftime.md)按价位筛选商品，反查竞品曝光词，把值得追踪的商品和搜索词带回主看板 |
 | **估算上架时间与销量** | 用[最早已见评论和留评率](docs/features.md#上架时间与销量估算)做测算，对照不同假设，再决定哪些商品值得继续查证 |
 | **盯竞品** | [追踪一个 Item ID](docs/features.md#产品追踪)，同时看它在哪些搜索词下出现、何时改价、库存信号怎样变化 |
 | **改产品和 Listing** | [分析单品与多竞品评论](docs/features.md#商品评论-voc)，按变体拆开反馈，查高星评价中的抱怨，把问题分给产品或运营 |
@@ -137,6 +138,20 @@ Studio Haven 只有 28 条文字评论，自然排名从第 14 到第 11，再�
 > 对比三款沙发首末两个 15 天的差评数和有效评分数。分别写出能先改详情页的问题、需要打样验证的问题，以及下周要复查的指标。每条建议列出依据。摘要里没有买家原话时，请标出需要回查的评论。
 
 [查看发送前预览](docs/images/ai-preview.png) · [查看提问草稿](docs/images/assistant.png) · [阅读全部功能与导出说明](docs/features.md)
+
+## Sorftime 工作台
+
+**售价不超过 300 美元，哪款双人沙发值得先研究？** 在 [wmtnb.com](https://wmtnb.com/) 登录，点击左栏「WFS 费用计算器」下方的 [Sorftime 工作台](https://wmtnb.com/sorftime/)，打开「选品机会」并点「查看沙发示例」。
+
+这组独立的 8 件虚构样品中，2 件符合初筛条件。把最高售价设为 300 美元，再点「生成筛选报告」，4 件商品里只剩 **229 美元的小户型双人沙发**值得优先复核。它的预估月销量为 810 件，高于组内中位数 685 件，评论只有 46 条。这个结果用来安排调研顺序，实际订单还需另行核对。
+
+[![Sorftime 的市场报告，8 件演示商品的售价、预估月销量和评论数中位数，以及价格带与品牌分布](docs/images/sorftime-report.png)](docs/sorftime.md)
+
+面对真实商品，可以先查**类目热销榜、商品趋势、子体日销量和竞品反查词**，分清流量来自自然位还是广告位。再用「主看板联动」加入关键词监控或商品关注，回看排名和评论证据。需要开会时，可给报告加备注，导出 Excel 或打印为 PDF。
+
+[图文指南与 AI 入口说明](docs/sorftime.md) · [完整样本.xlsx](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sorftime-sofa-all.xlsx) · [筛选报告.xlsx](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sorftime-sofa-max-300.xlsx) · [打开工作台](https://wmtnb.com/sorftime/)
+
+> **在线版说明**　Sorftime 工作台 v1.0.21 单独部署，与主看板共用登录。仓库的主看板源码和本地演示不包含该服务。查看示例不扣积分，正式查询需自己的 Sorftime Account-SK，可能消耗积分。
 
 ## 换成自己的数据
 

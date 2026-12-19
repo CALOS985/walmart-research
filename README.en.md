@@ -11,7 +11,7 @@ A self-hosted research dashboard for Walmart US sellers, analysts, and product t
 [![License](https://img.shields.io/badge/license-MIT-23845e)](LICENSE)
 [![Interface](https://img.shields.io/badge/UI-Simplified_Chinese-193b4a)](#try-the-demo)
 
-[中文版](README.md) · [Product guide (PDF, 中文)](docs/Walmart-Research-Guide.pdf) · [Run the demo](#try-the-demo) · [Workflow](#follow-the-evidence) · [Feature guide (中文)](docs/features.md) · [Hosted dashboard](https://wmtnb.com/) · [Contact](#contact)
+[中文版](README.md) · [Product guide (PDF, 中文)](docs/Walmart-Research-Guide.pdf) · [Run the demo](#try-the-demo) · [Workflow](#follow-the-evidence) · [Feature guide (中文)](docs/features.md) · [Hosted dashboard](https://wmtnb.com/) · [Sorftime](#sorftime-workspace) · [Contact](#contact)
 
 </div>
 
@@ -119,6 +119,20 @@ Use [经营简报](docs/images/briefing.png) to revisit changes and follow alert
 > Compare the first and last 15-day review windows for all three sofas. Show negative review counts and total rated reviews for each. Separate product changes from listing improvements. Cite the comments behind each recommendation and flag gaps in the evidence.
 
 **报告中心** includes market selection, competitor reviews, customer feedback, weekly briefs and custom topics. Save a conversation as a report with its source summaries, or assemble a new report after reviewing the material. [See the report center](docs/images/reports.png).
+
+## Sorftime workspace
+
+**Which two-seater would you research first at $300 or less?** Sign in to [wmtnb.com](https://wmtnb.com/) and open [Sorftime 工作台](https://wmtnb.com/sorftime/) below the WFS calculator. Select **选品机会** (opportunities), then **查看沙发示例** (sofa sample). You can also download both workbooks below without an account.
+
+Two of the eight fictional listings pass the initial screen. Set the maximum price to $300 and click **生成筛选报告** to recalculate the benchmarks for the four remaining listings. Only the $229 compact two-seater qualifies. Its estimated monthly volume of 810 exceeds the new median of 685, and its 46 reviews fall below the median of 121.5. These estimates help prioritize research. Actual sales require separate evidence.
+
+[![Sorftime market report with the eight-item sample, medians, price bands and brand mix](docs/images/sorftime-report.png)](docs/sorftime.md)
+
+With your own data, compare up to ten products, inspect variant sales estimates and see which keywords drive organic or sponsored exposure. **主看板联动** connects candidates to the dashboard’s watchlists, search snapshots and review reports. Use **AI 智能分析** for Walmart data. The separate **AI Agent** takes Amazon ASINs or category node IDs.
+
+[Illustrated guide (中文)](docs/sorftime.md) · [All eight listings.xlsx](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sorftime-sofa-all.xlsx) · [Filtered report.xlsx](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sorftime-sofa-max-300.xlsx)
+
+> Sorftime v1.0.21 is a separately deployed service that shares the hosted dashboard login. The repository and local demo do not include the service. The built-in sample costs no credits. Live queries require your own Sorftime Account-SK and may cost credits.
 
 ## Working with your own data
 
