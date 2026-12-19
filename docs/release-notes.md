@@ -29,7 +29,13 @@
 
 [**Sorftime 工作台 v1.0.21**](sorftime.md) 使用 wmtnb.com 主看板账号登录，入口在「WFS 费用计算器」下方。支持类目和商品调研、竞品反查词、批量查询、专利初筛、市场报告和主看板联动。Walmart 数据使用「AI 智能分析」，本版新增的「AI 助手」用于 Amazon 商品和类目。
 
-该服务单独部署和版本管理，未打包进主看板源码或本地演示。可先[下载完整样本](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sorftime-sofa-all.xlsx)与[售价筛选报告](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sorftime-sofa-max-300.xlsx)，无需登录。
+本次补充了 [Sorftime 重点功能图解](sorftime.md#先选一个调研问题)和 [8 份演示表格（ZIP）](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sorftime-examples.zip)。解压后可以直接核对以下案例。
+
+- **选品**　对比 02 和 03，查看售价上限设为 300 美元后，样本中位数和候选名单如何改变。
+- **竞品**　打开 05，按指标筛选同款充电宝的[预估月销量与两个类目的排名](sorftime.md#竞品销量与类目排名)。
+- **关键词**　打开 07，核对同一个词的[广告位与自然位](sorftime.md#沿着商品找到流量词)，再看 08 的搜索量和首页竞争情况。
+
+示例均为虚构数据，下载无需登录。Sorftime 服务单独部署和版本管理，未打包进主看板源码或本地演示。
 
 ## 选择运行方式
 

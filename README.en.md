@@ -11,7 +11,7 @@ A self-hosted research dashboard for Walmart US sellers, analysts, and product t
 [![License](https://img.shields.io/badge/license-MIT-23845e)](LICENSE)
 [![Interface](https://img.shields.io/badge/UI-Simplified_Chinese-193b4a)](#try-the-demo)
 
-[中文版](README.md) · [Product guide (PDF, 中文)](docs/Walmart-Research-Guide.pdf) · [Run the demo](#try-the-demo) · [Workflow](#follow-the-evidence) · [Feature guide (中文)](docs/features.md) · [Hosted dashboard](https://wmtnb.com/) · [Sorftime](#sorftime-workspace) · [Contact](#contact)
+[中文版](README.md) · [Product guide (PDF, 中文)](docs/Walmart-Research-Guide.pdf) · [Run the demo](#try-the-demo) · [Workflow](#follow-the-evidence) · [Feature guide (中文)](docs/features.md) · [Hosted dashboard](https://wmtnb.com/) · [Sorftime highlights](#sorftime-workspace) · [Contact](#contact)
 
 </div>
 
@@ -25,13 +25,35 @@ These screenshots show the actual dashboard with fictional data. The [sample dat
 
 **[Download the five-page PDF in Chinese](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/Walmart-Research-Guide.pdf)** for a team review. Page 2 compares prices and ranks, page 3 traces negative reviews, and page 4 tests the impact of a higher bid. Open the downloaded PDF to follow the chart links.
 
-**[Download all three examples (ZIP)](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/walmart-research-samples.zip)** and extract the files. These exports come from the local demo. The sample products and reviews are fictional. The exported labels are in Chinese.
+**[Download the three dashboard examples (ZIP)](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/walmart-research-samples.zip)** and extract the files. These exports come from the local demo. The sample products and reviews are fictional. The exported labels are in Chinese.
 
 | Download | What to look for |
 | --- | --- |
 | [Competitor workbook](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/comparison.xlsx) | Follow Aster (100001) through the comparison, historical observations, and methodology sheets. |
 | [Opportunity workbook](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/opportunities.xlsx) | Trace each candidate’s score to its components, past observations, and sample size. |
 | [Offline review report (in ZIP)](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/walmart-research-samples.zip) | Open `cedar-reviews.html` in a browser to filter 144 simulated Cedar reviews and read the original comments. |
+
+## Sorftime workspace
+
+Use Sorftime on the hosted site to explore category bestsellers, sales estimates and traffic keywords. Take the strongest candidates back to the dashboard to track positions and review buyer feedback.
+
+**Estimated sales grew by 160 units. Did the listing gain ground in your category?** In this fictional example, a power bank held its price at $25.99 while monthly volume rose from 1,680 to 1,840 units. From October to November, it climbed from #21 to #14 in Power Banks and slipped from #48 to #53 in Portable Chargers. Open **商品趋势 → 类目排名** and check the category you actually sell in.
+
+[![Two category rankings for one power bank, up seven places in one category and down five in the other](docs/images/sorftime-rank.png)](docs/sorftime.md#竞品销量与类目排名)
+
+| Feature | What to try |
+| --- | --- |
+| [Category research and shortlisting](docs/sorftime.md#类目热销榜与价格带) | Compare price bands and brand mix. Set a $300 ceiling in the [eight-sofa exercise](docs/sorftime.md#不用积分先做一次选品) and see why the $229 two-seater makes the shortlist. |
+| [Competitors and variant sales](docs/sorftime.md#竞品销量与类目排名) | Compare up to 10 listings. Line up price, monthly sales estimates, reviews and category ranks, then inspect daily estimates for one variant. |
+| [Traffic keywords](docs/sorftime.md#沿着商品找到流量词) | Look up an Item ID, separate organic from sponsored positions, and check the competing listings and 30-day search volume for each term. |
+| [Patent search](docs/sorftime.md#用图片和关键词查专利) | Start with a product image, keyword or applicant. Use a publication number to review jurisdiction, patent type and status. |
+| [Reports and AI](docs/sorftime.md#先选平台再选-ai-入口) | Export to Excel or print to PDF. Choose from seven Walmart analysis templates. The separate Amazon AI Agent covers products and subcategories in nine marketplaces. |
+| [Dashboard integration](docs/sorftime.md#把真实候选带回主看板) | Monitor terms, group products on a watchlist and check the search snapshots and customer reviews behind a decision. |
+| [Batch queries and budgets](docs/sorftime.md#批量专利与费用控制) | Check up to 20 inputs per batch. Reuse saved results and preview credit costs before refreshing. |
+
+**[Illustrated guide (中文)](docs/sorftime.md)** · **[Download eight Excel examples (ZIP)](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sorftime-examples.zip)** · **[Open the workspace](https://wmtnb.com/sorftime/)**
+
+> Sign in to [wmtnb.com](https://wmtnb.com/) and select **Sorftime 工作台** below the WFS calculator. Sorftime v1.0.21 shares the dashboard login and is deployed separately. The repository and local demo do not include the service. The free examples use fictional data. Live queries require your own Sorftime Account-SK and may cost credits. Sales and revenue figures are estimates.
 
 ## Try the demo
 
@@ -119,20 +141,6 @@ Use [经营简报](docs/images/briefing.png) to revisit changes and follow alert
 > Compare the first and last 15-day review windows for all three sofas. Show negative review counts and total rated reviews for each. Separate product changes from listing improvements. Cite the comments behind each recommendation and flag gaps in the evidence.
 
 **报告中心** includes market selection, competitor reviews, customer feedback, weekly briefs and custom topics. Save a conversation as a report with its source summaries, or assemble a new report after reviewing the material. [See the report center](docs/images/reports.png).
-
-## Sorftime workspace
-
-**Which two-seater would you research first at $300 or less?** Sign in to [wmtnb.com](https://wmtnb.com/) and open [Sorftime 工作台](https://wmtnb.com/sorftime/) below the WFS calculator. Select **选品机会** (opportunities), then **查看沙发示例** (sofa sample). You can also download both workbooks below without an account.
-
-Two of the eight fictional listings pass the initial screen. Set the maximum price to $300 and click **生成筛选报告** to recalculate the benchmarks for the four remaining listings. Only the $229 compact two-seater qualifies. Its estimated monthly volume of 810 exceeds the new median of 685, and its 46 reviews fall below the median of 121.5. These estimates help prioritize research. Actual sales require separate evidence.
-
-[![Sorftime market report with the eight-item sample, medians, price bands and brand mix](docs/images/sorftime-report.png)](docs/sorftime.md)
-
-With your own data, compare up to ten products, inspect variant sales estimates and see which keywords drive organic or sponsored exposure. **主看板联动** connects candidates to the dashboard’s watchlists, search snapshots and review reports. Use **AI 智能分析** for Walmart data. The separate **AI Agent** takes Amazon ASINs or category node IDs.
-
-[Illustrated guide (中文)](docs/sorftime.md) · [All eight listings.xlsx](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sorftime-sofa-all.xlsx) · [Filtered report.xlsx](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sorftime-sofa-max-300.xlsx)
-
-> Sorftime v1.0.21 is a separately deployed service that shares the hosted dashboard login. The repository and local demo do not include the service. The built-in sample costs no credits. Live queries require your own Sorftime Account-SK and may cost credits.
 
 ## Working with your own data
 
