@@ -1,0 +1,36 @@
+name: Chromium extension checks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/extension-checks.yml
+
+permissions:
+  contents: read
+
+jobs:
+  extension:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m playwright install --with-deps --no-shell chromium
+      - name: Test extension workflows with local fixtures
+        run: |
+          python -m pytest -v --tb=short \
+            'tests/test_ads_scenario_ui.py::test_walmart_ads_scenario_and_backups[content-filter]' \
+            tests/test_companion_install.py \
+            tests/test_companion_ui.py \
+            tests/test_local_schedule.py::test_browser_alarm_runs_on_local_device_after_dashboard_closes \
+            tests/test_top100_ui.py \
+            tests/test_voc_ui.py
