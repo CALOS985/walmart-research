@@ -1,70 +1,56 @@
 <div align="center">
 
-# Walmart Research · 沃尔玛调研工作台
+# Walmart Research
 
-**竞品降了 30 美元，排名从第 11 升到第 1。你的商品也该降价吗？**
+**沃尔玛美国站开源选品工具** · 追踪搜索排名、读买家评论、算履约成本，判断一款商品值不值得打样。
 
-把 Walmart 美国站的搜索排名、竞品价格、买家评论和投放成本放在一起，决定下周跟哪款、改什么、出价多少。
+[**下载案例**](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sofa-lab.zip) · [本地演示](#本地演示) · [在线版](https://wmtnb.com/) · [Sorftime](#sorftime-工作台) · [English](README.en.md)
+
+[![卡洛研究所 · 我做了一个沃尔玛选品网站。点击阅读从竞品调查到打样报价的完整案例](docs/images/walmart-research.jpg)](docs/sofa-case.md)
 
 [![版本](https://img.shields.io/badge/version-2.3.66-086f68)](docs/release-notes.md)
 [![Python](https://img.shields.io/badge/Python-3.12-35648d)](docs/self-hosting.md)
 [![MIT](https://img.shields.io/badge/license-MIT-23845e)](LICENSE)
 [![界面](https://img.shields.io/badge/UI-简体中文-193b4a)](docs/tour.md)
 
-[五页产品指南（PDF）](docs/Walmart-Research-Guide.pdf) · [本地演示](#本地演示) · [完整功能指南](docs/features.md) · [图文案例](docs/tour.md) · [在线主看板](https://wmtnb.com/) · [Sorftime 重点功能](#sorftime-工作台) · [部署指南](docs/self-hosting.md) · [English](README.en.md) · [联系作者](#联系作者)
-
 </div>
 
-看绿色曲线。第 10 次观察时，Aster 仍卖 329.99 美元，展示排名已经升到第 4。第 11 次才观察到降价，排名反而回落一位。**这 14 次记录里，前 7 位的提升发生在降价之前。** 如果你只看首尾两天，很可能跟着对手白白让出利润。
+## 50 张沙发，今天订不订？
 
-![关键词总览中五款沙发的展示排名走势，Aster 从第 11 名升到第 1 名](docs/images/overview.png)
+工厂催你定颜色，选品会上又有人发来一条竞品链接。模拟样本里的 Studio Haven 只有 **28 条文字评论**，自然排名从第 14 升到第 6。工作台给了 **84 分**。打开[评分依据](docs/images/sofa-score.png)才发现，14 次快照里只见过它 3 次。我会先询价，再看它能不能留在前十。
 
-> 图中是工作台实拍，商品和评论均为虚构。内置的 `sofa` 案例包含 **14 次快照，每次 36 件商品，另有 432 条模拟评论**。下面的测算工具使用各自独立的示例。
+[![智能选品同时显示机会分、样本可信度与首次观测记录](docs/images/opportunities.png)](docs/sofa-case.md)
 
-**[下载五页产品指南（PDF）](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/Walmart-Research-Guide.pdf)**　适合带到选品会。第 2 页查排名与价格的先后，第 3 页看差评，第 4 页比较广告出价。下载后可直接点图表查原图或打开配套文件。
+再拿一款定价 229 美元的沙发算笔账。同样重 65 磅，把包装箱做矮 2 英寸，预估配送费从每张 74.75 美元降到 50.55 美元。**50 张相差 1,210 美元。** 如果工厂每张再收 8 美元改包装，差额还剩多少？
 
-**[下载主看板样例包（ZIP）](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/walmart-research-samples.zip)**　无需安装工作台。解压后用浏览器打开 `cedar-reviews.html`，或用表格软件查看两份 Excel。
+**[下载免安装案例包（ZIP），自己改报价](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sofa-lab.zip)**　解压后打开 `sofa-lab.html`，点「试试每张加 8 美元」，就能看到整批差额变成 **810 美元**。附 6 份 Excel 和 1 份可搜索的评论报告，无需安装或登录。
 
-| 下载样例 | 打开后可以核对什么 |
+> 案例使用独立的模拟数据。试算只比较两套包装的配送费和改包装加价，未计仓储、损耗与退货。真实报价请按实测尺寸和适用费率复核。
+
+**[阅读全文 · 我做了一个沃尔玛选品网站，终于不用拿着亚马逊的工具研究沃尔玛了](docs/sofa-case.md)**
+
+## 选一种方式开始
+
+| 你想先看什么 | 从这里进入 |
 | --- | --- |
-| [五款沙发竞品对比.xlsx](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/comparison.xlsx) | 三张表并排看商品指标、历史趋势和数据说明，核对哪天开始降价 |
-| [选品机会清单.xlsx](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/opportunities.xlsx) | 从候选商品追溯到每一项评分、观测历史和样本口径 |
-| [含 Cedar 离线报告的样例包.zip](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/walmart-research-samples.zip) | 解压后用浏览器离线打开，筛选 144 条模拟评论，查看差评原文 |
+| 带一份材料去选品会 | [五页图文指南 PDF](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/Walmart-Research-Guide.pdf) · [跟做沙发案例](docs/tour.md) |
+| 在自己电脑上点开看板 | [本地演示](#本地演示) · Python 3.12，内置 `sofa` 的 14 次快照，每次 36 件商品，另有 432 条模拟评论 |
+| 研究类目、竞品销量和流量词 | [Sorftime 图文实操](docs/sorftime.md) · [下载 8 份演示表格](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sorftime-examples.zip)，无需积分 |
+| 跟踪自己的商品 | [自托管指南](docs/self-hosting.md) · [在线版](https://wmtnb.com/)需登录，新账号由管理员审批 |
 
-## 从你的工作开始
+<details>
+<summary><strong>只想下载某一份表格或评论报告？</strong></summary>
 
-| 你正在做什么 | 工作台能帮你完成什么 |
+| 文件 | 打开后先看哪里 |
 | --- | --- |
-| **选品** | [看 TOP100 榜单](docs/features.md#top100-榜单)，对照关键词趋势，筛出新晋上榜、低评论高排名和高价稳位的候选款 |
-| **查市场和流量词** | 在 [Sorftime 工作台](docs/sorftime.md)按价位筛选商品，反查竞品曝光词，把值得追踪的商品和搜索词带回主看板 |
-| **估算上架时间与销量** | 用[最早已见评论和留评率](docs/features.md#上架时间与销量估算)做测算，对照不同假设，再决定哪些商品值得继续查证 |
-| **盯竞品** | [追踪一个 Item ID](docs/features.md#产品追踪)，同时看它在哪些搜索词下出现、何时改价、库存信号怎样变化 |
-| **改产品和 Listing** | [分析单品与多竞品评论](docs/features.md#商品评论-voc)，按变体拆开反馈，查高星评价中的抱怨，把问题分给产品或运营 |
-| **算利润** | [复盘广告投入](docs/features.md#广告情景测算)，比较不同 CPC 和转化假设，再[批量估算 WFS 费用](docs/features.md#wfs-费用计算器) |
-| **做日常运营** | [批量安排关键词采集](docs/features.md#关键词与定时任务)，保存筛选视图，按关注组设置五类预警，订阅日报或周报 |
-| **交付调研** | [预览 AI 引用](docs/features.md#ai-助手)，保存问题、回答与来源，导出 Word、Excel 或打印为 PDF |
+| [竞品对比.xlsx](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/comparison.xlsx) | 「历史趋势」里找 Aster（100001），对照第 10 和第 11 次的价格与展示排名 |
+| [选品清单.xlsx](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/opportunities.xlsx) | 「评分依据」和「历史趋势」里找 Studio Haven（100037），核对 84 分和 3 次出现记录 |
+| [主看板样例 ZIP](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/walmart-research-samples.zip) | 含以上两张表。解压打开 `cedar-reviews.html`，在 144 条模拟评论里搜索 `seat depth` |
+| [两套包装输入.xlsx](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/wfs-sofa-input.xlsx) · [批量估算结果.xlsx](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/wfs-sofa-result.xlsx) | 把输入表导入「WFS 费用计算器 → 批量估算」，逐列核对计费重、附加费和配送费 |
 
-## Sorftime 工作台
+</details>
 
-还没确定跟哪个对手？用在线版的 Sorftime 查类目热销榜、预估销量和竞品流量词。选好商品和词，再回到主看板跟踪排名变化和买家反馈。
-
-**竞品的预估月销量多了 160 件，为什么排名反而下降了？** 在「商品趋势」里切换到「类目排名」。同一款充电宝，10 月到 11 月售价保持 $25.99，预估月销量从 1,680 件增至 1,840 件。它在 Power Banks 从第 21 升到第 14，在 Portable Chargers 却从第 48 降到第 53。选定你要进入的类目，再看那里的对手和流量词。
-
-[![Sorftime 商品趋势演示，同一件商品在两个类目分别上升 7 位和下降 5 位](docs/images/sorftime-rank.png)](docs/sorftime.md#竞品销量与类目排名)
-
-| 重点功能 | 卖家可以用它做什么 |
-| --- | --- |
-| [类目热销榜与选品机会](docs/sorftime.md#类目热销榜与价格带) | 看品牌和价格带分布，按售价、销量、评分和评论数筛选。在 [8 款沙发示例](docs/sorftime.md#不用积分先做一次选品)里，把售价上限设为 300 美元，看看为什么优先选中 229 美元那款。 |
-| [竞品对比与子体日销量](docs/sorftime.md#竞品销量与类目排名) | 最多并排对比 10 件商品，按月看价格、预估销量、评论和类目排名，再查具体变体哪天卖得多。 |
-| [竞品反查词与关键词研究](docs/sorftime.md#沿着商品找到流量词) | 从 Item ID 找流量词，分开看自然位与广告位。再从词查相关商品、近 30 天搜索量和竞品数量，挑出值得跟踪的词。 |
-| [专利初筛](docs/sorftime.md#用图片和关键词查专利) | 用商品图找相似外观，按关键词或申请人查专利，带着公开号回查类型、地区和状态。 |
-| [市场报告与 AI 解读](docs/sorftime.md#先选平台再选-ai-入口) | 导出 Excel 或打印为 PDF。Walmart 提供 7 种分析模板，Amazon AI Agent 支持 9 个站点的商品与子类目解读。 |
-| [主看板联动](docs/sorftime.md#把真实候选带回主看板) | 把候选词加入监控，按组关注商品，回看快照和买家原话，验证调研时的判断。 |
-| [批量查询与预算](docs/sorftime.md#批量专利与费用控制) | 每批最多 20 项，先复用历史结果、预览积分，再决定哪些数据需要更新。 |
-
-**[看 Sorftime 图文实操](docs/sorftime.md)** · **[下载 8 份 Excel 示例（ZIP）](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sorftime-examples.zip)** · **[打开在线工作台](https://wmtnb.com/sorftime/)**
-
-> 在 [wmtnb.com](https://wmtnb.com/) 登录后，点击左栏「WFS 费用计算器」下方的「Sorftime 工作台」。Sorftime v1.0.21 单独部署，本仓库的本地演示不包含该服务。图表和下载包使用虚构数据，可免费查看。正式查询需自备 Sorftime Account-SK，可能消耗积分。销量与销售额均为估算值。
+[完整功能指南](docs/features.md) · [版本说明](docs/release-notes.md) · [开发与测试](CONTRIBUTING.md) · [联系作者](#联系作者)
 
 ## 本地演示
 
@@ -91,9 +77,56 @@ python3.12 -m venv .venv
 .venv/bin/python demo.py
 ```
 
-打开终端打印的**一次性本机链接**，请勿转发。若 4210 端口被占用，在启动命令末尾加 `--port 0`。演示关闭了在线采集、发信和模型调用，按 `Ctrl+C` 退出后会清除临时数据库。要长期保存数据，请用[自托管版](docs/self-hosting.md)或[在线工作台](https://wmtnb.com/)，在线新账号需管理员审批。
+打开终端打印的**一次性本机链接**，请勿转发。进入「关键词总览」，选 `sofa`，勾选 Aster，切换「排名」和「价格」。[跟着 14 次记录看第一次降价](docs/tour.md#第一步确认排名变化发生的先后顺序)。
+
+若 4210 端口被占用，在启动命令末尾加 `--port 0`。演示关闭了在线采集、发信和模型调用，按 `Ctrl+C` 退出后会清除临时数据库。要长期保存数据，请用[自托管版](docs/self-hosting.md)或[在线工作台](https://wmtnb.com/)，在线新账号需管理员审批。
+
+## Sorftime 工作台
+
+想做一款 300 美元以内的双人沙发，先研究哪一款？在「选品机会」里载入沙发示例，把售价上限设为 300 美元，8 件样品会剩 4 件。点 **生成筛选报告**，让中位数也按这 4 件重算。
+
+[![售价不超过 300 美元的 4 件样品，售价 229 美元那一款标为值得复核](docs/images/sofa-shortlist.png)](docs/sorftime.md#不用积分先做一次选品)
+
+**为什么先看 229 美元那款？** 它的预估月销量为 810 件，高于这组的中位数 685 件，46 条评论也低于中位数 121.5 条。249 美元那款的预估月销量同样过线，却有 138 条评论。两张[筛选前后的表格](docs/sorftime.md#不用积分先做一次选品)可以直接复核。
+
+**竞品排第 2，是自然位还是广告位？** 换一个充电宝示例。用 Item ID 反查，`portable charger` 的广告位是第 2，自然位是第 8。换成 `power bank`，自然位才是第 2。把两个词分开监控，下次就能判断变化发生在哪个位置。
+
+[![Sorftime 竞品反查词，左侧看流量占比，右侧区分自然曝光位和广告曝光位](docs/images/sorftime-positions.png)](docs/sorftime.md#沿着商品找到流量词)
+
+| 重点功能 | 卖家可以用它做什么 |
+| --- | --- |
+| [类目热销榜与选品机会](docs/sorftime.md#类目热销榜与价格带) | 在热销榜里比较品牌与价格分布，再按售价、预估销量、评分和评论数缩小范围。 |
+| [竞品对比与子体日销量](docs/sorftime.md#竞品销量与类目排名) | 最多对比 10 件商品，查看变体日销量。[同款充电宝的预估月销量增长 160 件](docs/images/sorftime-rank.png)，两个类目的排名却一升一降。 |
+| [竞品反查词与关键词研究](docs/sorftime.md#沿着商品找到流量词) | 从 Item ID 找流量词，分开看自然位与广告位。再从词查相关商品、近 30 天搜索量和竞品数量，挑出值得跟踪的词。 |
+| [专利初筛](docs/sorftime.md#用图片和关键词查专利) | 用商品图找相似外观，按关键词或申请人查专利，带着公开号回查类型、地区和状态。 |
+| [市场报告与 AI 解读](docs/sorftime.md#先选平台再选-ai-入口) | 导出 Excel 或打印为 PDF。Walmart 提供 7 种分析模板，Amazon AI Agent 支持 9 个站点的商品与子类目解读。 |
+| [主看板联动](docs/sorftime.md#把真实候选带回主看板) | 把候选词加入监控，按组关注商品，回看快照和买家原话，验证调研时的判断。 |
+| [批量查询与预算](docs/sorftime.md#批量专利与费用控制) | 每批最多 20 项，先复用历史结果、预览积分，再决定哪些数据需要更新。 |
+
+**[看 Sorftime 图文实操](docs/sorftime.md)** · **[下载 8 份 Excel 示例（ZIP）](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sorftime-examples.zip)** · **[打开在线工作台](https://wmtnb.com/sorftime/)**
+
+> 在 [wmtnb.com](https://wmtnb.com/) 登录后，点击左栏「WFS 费用计算器」下方的「Sorftime 工作台」。Sorftime v1.0.21 单独部署，本仓库的本地演示不包含该服务。图表和下载包使用虚构数据，可免费查看。正式查询需自备 Sorftime Account-SK，可能消耗积分。销量与销售额均为估算值。
+
+## 从你的工作开始
+
+| 你正在做什么 | 工作台能帮你完成什么 |
+| --- | --- |
+| **选品** | [看 TOP100 榜单](docs/features.md#top100-榜单)，对照关键词趋势，筛出新晋上榜、低评论高排名和高价稳位的候选款 |
+| **查市场和流量词** | 在 [Sorftime 工作台](docs/sorftime.md)按价位筛选商品，反查竞品曝光词，把值得追踪的商品和搜索词带回主看板 |
+| **估算上架时间与销量** | 用[最早已见评论和留评率](docs/features.md#上架时间与销量估算)做测算，对照不同假设，再决定哪些商品值得继续查证 |
+| **盯竞品** | [追踪一个 Item ID](docs/features.md#产品追踪)，同时看它在哪些搜索词下出现、何时改价、库存信号怎样变化 |
+| **改产品和 Listing** | [分析单品与多竞品评论](docs/features.md#商品评论-voc)，按变体拆开反馈，查高星评价中的抱怨，把问题分给产品或运营 |
+| **算利润** | [复盘广告投入](docs/features.md#广告情景测算)，比较不同 CPC 和转化假设，再[批量估算 WFS 费用](docs/features.md#wfs-费用计算器) |
+| **做日常运营** | [批量安排关键词采集](docs/features.md#关键词与定时任务)，保存筛选视图，按关注组设置五类预警，订阅日报或周报 |
+| **交付调研** | [预览 AI 引用](docs/features.md#ai-助手)，保存问题、回答与来源，导出 Word、Excel 或打印为 PDF |
 
 ## 跟着一组商品走完一次调研
+
+**竞品降了 30 美元，展示排名从第 11 升到第 1。你的商品也该降价吗？**
+
+看绿色曲线。第 10 次观察时，Aster 仍卖 329.99 美元，展示排名已经升到第 4。第 11 次才观察到降价，排名反而回落一位。**这 14 次记录里，前 7 位的提升发生在降价之前。** 若销量相同，跟降 30 美元，卖 50 张就会少收 1,500 美元。先确认对手和你争的是同一批买家。[查看四次关键记录](docs/tour.md#第一步确认排名变化发生的先后顺序)
+
+![关键词总览中五款沙发的展示排名走势，Aster 从第 11 名升到第 1 名](docs/images/overview.png)
 
 ### 01　竞品更便宜，先确认它和你卖的是不是同一种产品
 
@@ -107,13 +140,11 @@ python3.12 -m venv .venv
 
 ![用最早已见评论估算上架日期，并按文字评论与留评率推算销量，两项均为模型值](docs/images/listing-estimates.png)
 
-### 02　84 分的新品，为什么只值得先关注
+### 02　84 分的候选款，为什么只值得先关注
 
 「智能选品」可以从关键词或 TOP100 快照开始。点「查看依据」，分别核对当前位次、排名动量、低评高排、新晋上榜和高价稳位。
 
 Studio Haven 只有 28 条文字评论，自然排名从第 14 到第 11，再到第 6。它得到 **84 分**，但只在 14 次快照中出现过 3 次，可信度仍低。把它加入候选组，下周复查能否留在前十。[逐项复算这 84 分](docs/tour.md#第三步决定下一周多看哪一款)
-
-![智能选品同时显示机会分、样本可信度与首次观测记录](docs/images/opportunities.png)
 
 想扩大候选池，可以从 [TOP100 的 20 个预设榜单](docs/images/top100.png)多选，或保存个人榜单地址。支持批量保存带主图的 Excel、按需补采库存、筛选缺失项和恢复队列。页面角标保留原始文字，实际销量需另找依据。
 
@@ -139,13 +170,24 @@ Studio Haven 只有 28 条文字评论，自然排名从第 14 到第 11，再�
 
 切到「情景测算」，保持预算使用率、转化和成本假设不变。**平均 CPC 从 0.60 升到 0.72 美元时，预计贡献利润从 447.66 降到 123.05 美元。** 先把采购、头程、佣金、履约和退货等成本填全，再拿保本 CPC 去评估投放空间。[看三档 CPC 与利润明细](docs/images/ads-profit.png)
 
-### 05　一批 SKU 的履约成本，先把仓储费单列
+### 05　用两种包装核对 WFS 报价
+
+[下载两套包装输入表](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/wfs-sofa-input.xlsx)，在「WFS 费用计算器 → 批量估算」选择文件。核对 [Excel 导出明细](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/wfs-sofa-result.xlsx)，再把第 5 行的箱高从 14 改回 16 英寸重新导入。两行的配送费应该都变成 74.75 美元。
+
+[![两种包装的 WFS 批量估算结果，计费重量从 144 磅降到 126 磅](docs/images/wfs-sofa.png)](docs/sofa-case.md#五装箱少两英寸差额有多大)
+
+**为什么只差两英寸，费用会变这么多？** 计费重量从 144 磅降到 126 磅，基础配送费少了 7.20 美元。尺寸档位也变了，附加费又少了 17 美元。[查看完整拆分](docs/sofa-case.md#五装箱少两英寸差额有多大)
+
+<details>
+<summary>查看单件样例、月仓储与空白模板</summary>
 
 「WFS 费用计算器」支持英寸 / 磅和厘米 / 千克。点「填写示例」，售价 29.99 美元的商品，配送费为 7.75 美元，佣金为 4.50 美元，预处理费为 0，合计 12.25 美元。仓储按件、按月另列，售价扣完这几项后的余额还要覆盖采购和投放等成本。
 
 ![WFS 单件估算区分配送、预处理、佣金和不同库龄的月仓储费](docs/images/wfs.png)
 
 整批报价时，可[下载原版 Excel 模板](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/static/wfs-cost-template.xlsx)，填好包装尺寸、重量、售价和类目后回到「批量估算」，筛出异常行，导出明细。费率以适用合同和最新平台规则为准。
+
+</details>
 
 ### 06　把下周要追的问题交给提醒和报告
 
@@ -180,7 +222,9 @@ Python 3.12、FastAPI、SQLAlchemy、原生 JavaScript 和 Manifest V3 浏览器
 
 [版本说明](docs/release-notes.md) · [系统结构与测试](CONTRIBUTING.md) · [自托管与账号设置](docs/self-hosting.md) · [提交问题或建议](https://github.com/CALOS985/walmart-research/issues/new)
 
-如果你想给选品评分加一个信号，欢迎带上**观察到的变化、需要的指标、它会影响的决定**来讨论。请用模拟数据或脱敏截图。如果这套工作台帮你少整理了一张周报，欢迎在页面右上角点 **Star**，下次调研时也方便找回来。
+**下次询价，你会让工厂多报一套包装尺寸吗？** 如果这个案例对你有用，欢迎在仓库右上角点 **Star**，下次选品时方便找回来。
+
+也欢迎[告诉我你选品时最想核实的一个数](https://github.com/CALOS985/walmart-research/issues/new)。写下你看到的变化、希望补充的指标，以及它会影响哪项决定。请用模拟数据或脱敏截图。
 
 ## 联系作者
 
@@ -192,6 +236,6 @@ Python 3.12、FastAPI、SQLAlchemy、原生 JavaScript 和 Manifest V3 浏览器
 
 ## 许可与说明
 
-本项目由第三方独立开发，与 Walmart 无官方隶属或背书关系。请仅处理你有权访问、且平台允许使用的内容。测算与模型建议供调研参考。
+本项目独立开发，与 Walmart、Amazon 均无官方隶属或背书关系。请仅处理你有权访问、且平台允许使用的内容。测算与模型建议供调研参考。
 
 自有代码采用 [MIT 许可证](LICENSE)。商务联系卡及其中的人物形象、标识和二维码由作者保留权利。第三方组件保留各自的[许可与署名](NOTICE.md)。

@@ -153,6 +153,8 @@ VOC 指买家反馈。选择一份报告，先看实际覆盖的评论数、星�
 
 ![单件费用和按月仓储分栏显示](images/wfs.png)
 
+**跟着案例做一次**　[对比两种装箱方式](sofa-case.md#五装箱少两英寸差额有多大)。在「批量估算」导入[包装输入表](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/wfs-sofa-input.xlsx)。按[演示结果](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/wfs-sofa-result.xlsx)，同样 65 磅，箱高从 16 英寸改为 14 英寸，计费重下降 18 磅，超尺寸附加费也会变化。
+
 **多款一起核价**　下载 [XLSX 模板](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/static/wfs-cost-template.xlsx)，保留表头与单位列。导入后筛选未识别类目、单位错误和尺寸异常，修正后再导出 Excel。将结果带入广告测算时，配送与预处理按件填，仓储按预计存放时间分摊，已计入的佣金避免重复扣减。
 
 ## Sorftime 工作台

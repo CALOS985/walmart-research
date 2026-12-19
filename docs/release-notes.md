@@ -2,9 +2,17 @@
 
 [项目首页](../README.md) · [English](../README.en.md) · [五页产品指南（PDF）](Walmart-Research-Guide.pdf) · [完整功能指南](features.md) · [下载当前源码](https://github.com/CALOS985/walmart-research/archive/refs/heads/main.zip)
 
-**本次更新补全了公开版产品说明、界面截图和可下载样例。** 应用版本仍为 v2.3.66，已有部署无需迁移数据库或更换助手。以下是这个版本可以使用的功能。
+**本次更新集中在产品导览和演示资料。** 主看板仍为 v2.3.66。现有部署无需迁移数据、升级服务或更换浏览器助手。
 
-## 先试三个可以复核的结果
+## 新增免安装选品案例
+
+**[50 张沙发，今天订不订？](sofa-case.md)**　从 84 分的候选款出发，查排名、价格和评价，用 Sorftime 缩小价格范围，再试算两套包装。主看板、Sorftime 和包装部分使用独立的模拟样本。
+
+1. [下载案例包](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sofa-lab.zip)，完整解压后用浏览器打开 `sofa-lab.html`。可切换中英文，附 6 份表格和一份可离线搜索的 Cedar 评论报告。
+2. 默认数量 50 张，包装加价为零，两套方案预估配送费相差 1,210 美元。每张加价改成 8 美元后，差额为 810 美元。小工具只比较两套既定配送费和改包装加价。
+3. 需要改尺寸时，在[本地演示](../README.md#本地演示)打开「WFS 费用计算器 → 批量估算」，导入[包装输入表](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/wfs-sofa-input.xlsx)，与[导出结果](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/wfs-sofa-result.xlsx)核对。实际核价请复测外箱并确认适用费率。
+
+## 复核主看板的三个结果
 
 | 打开什么 | 去哪里看 | 应当看到什么 |
 | --- | --- | --- |

@@ -2,58 +2,51 @@
 
 # Walmart Research
 
-**Track search rankings, compare competing listings, and turn customer reviews into product decisions.**
+**Open-source product research for Walmart US sellers. Check organic rankings, competitor prices, reviews and fulfillment costs before you place a purchase order.**
 
-A self-hosted research dashboard for Walmart US sellers, analysts, and product teams.
+[**Download the offline case**](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sofa-lab.zip) · [Try the demo](#try-the-demo) · [Hosted dashboard](https://wmtnb.com/) · [Sorftime](#sorftime-workspace) · [中文](README.md)
 
 [![Version](https://img.shields.io/badge/version-2.3.66-086f68)](docs/release-notes.md)
 [![Python](https://img.shields.io/badge/Python-3.12-35648d)](docs/self-hosting.md)
 [![License](https://img.shields.io/badge/license-MIT-23845e)](LICENSE)
 [![Interface](https://img.shields.io/badge/UI-Simplified_Chinese-193b4a)](#try-the-demo)
 
-[中文版](README.md) · [Product guide (PDF, 中文)](docs/Walmart-Research-Guide.pdf) · [Run the demo](#try-the-demo) · [Workflow](#follow-the-evidence) · [Feature guide (中文)](docs/features.md) · [Hosted dashboard](https://wmtnb.com/) · [Sorftime highlights](#sorftime-workspace) · [Contact](#contact)
-
 </div>
 
-**A competing sofa climbed from #11 to #1 and dropped $30 in price. Would you match the discount?**
+## Would you order 50 sofas today?
 
-Follow the green line. By day 10, the sofa was already at #4. Switch from rank (排名) to price (价格) and you'll see the first discount on day 11, when it actually slipped to #5. Comparing only the first and last snapshots would hide that sequence.
+In the sample data, a competitor has just **28 written reviews**, but its organic rank jumped from 14th to 6th. The opportunity score is **84/100**. Open the evidence and you’ll see that the listing appeared in just **3 of 14 snapshots**. That’s enough to ask for a quote. Before committing to inventory, check whether the listing stays in the top ten.
 
-![Keyword overview with five sofas tracked over 14 days and a detail panel showing the selected listing's price and inventory signal](docs/images/overview.png)
+[![Walmart Research dashboard showing 14 search snapshots for five competing sofas](docs/images/overview.png)](docs/sofa-case.md)
 
-These screenshots show the actual dashboard with fictional data. The [sample dataset](examples/demo_seed.py) includes 14 daily snapshots of the `sofa` search results, 36 listings per snapshot, and 432 simulated reviews across three products.
+**Now compare two cartons for a different, $229 sofa.** Both weigh 65 lb. Reducing carton height by two inches changes the estimated fulfillment fee from $74.75 to $50.55. That’s **$1,210 across 50 units**. If the supplier charges $8 extra per unit to repack, the difference falls to **$810**.
 
-**[Download the five-page PDF in Chinese](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/Walmart-Research-Guide.pdf)** for a team review. Page 2 compares prices and ranks, page 3 traces negative reviews, and page 4 tests the impact of a higher bid. Open the downloaded PDF to follow the chart links.
+**[Download the offline case (ZIP)](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sofa-lab.zip)**, extract the entire folder and open `sofa-lab.html`. Select **English** and change the quantity or packing charge. Six spreadsheets and a searchable review report are included. No account, installation or API key is required.
 
-**[Download the three dashboard examples (ZIP)](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/walmart-research-samples.zip)** and extract the files. These exports come from the local demo. The sample products and reviews are fictional. The exported labels are in Chinese.
+> The case uses separate fictional datasets. The calculator compares two fixed fulfillment estimates and the repacking surcharge only. Storage, damage and returns are excluded. Check actual dimensions and applicable rates before quoting.
+
+## Choose a starting point
+
+| Goal | Where to start |
+| --- | --- |
+| Review the case with your team | [Illustrated case study (中文)](docs/sofa-case.md) · [Five-page PDF (中文)](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/Walmart-Research-Guide.pdf) |
+| Explore the dashboard locally | [Run the demo](#try-the-demo) with 14 snapshots for `sofa`, 36 listings per snapshot and 432 simulated reviews |
+| Explore sales and traffic keywords | [Sorftime walkthrough (中文)](docs/sorftime.md) · [Eight sample exports](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sorftime-examples.zip) |
+| Track your own products | [Self-hosting guide (中文)](docs/self-hosting.md) · [Hosted dashboard](https://wmtnb.com/) with approval for new accounts |
+
+<details>
+<summary><strong>Download individual examples</strong></summary>
 
 | Download | What to look for |
 | --- | --- |
 | [Competitor workbook](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/comparison.xlsx) | Follow Aster (100001) through the comparison, historical observations, and methodology sheets. |
 | [Opportunity workbook](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/opportunities.xlsx) | Trace each candidate’s score to its components, past observations, and sample size. |
 | [Offline review report (in ZIP)](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/walmart-research-samples.zip) | Open `cedar-reviews.html` in a browser to filter 144 simulated Cedar reviews and read the original comments. |
+| [Carton inputs](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/wfs-sofa-input.xlsx) · [WFS results](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/wfs-sofa-result.xlsx) | Import the inputs in the local demo and compare billable weight, surcharges and fulfillment fees. |
 
-## Sorftime workspace
+</details>
 
-Use Sorftime on the hosted site to explore category bestsellers, sales estimates and traffic keywords. Take the strongest candidates back to the dashboard to track positions and review buyer feedback.
-
-**Estimated sales grew by 160 units. Did the listing gain ground in your category?** In this fictional example, a power bank held its price at $25.99 while monthly volume rose from 1,680 to 1,840 units. From October to November, it climbed from #21 to #14 in Power Banks and slipped from #48 to #53 in Portable Chargers. Open **商品趋势 → 类目排名** and check the category you actually sell in.
-
-[![Two category rankings for one power bank, up seven places in one category and down five in the other](docs/images/sorftime-rank.png)](docs/sorftime.md#竞品销量与类目排名)
-
-| Feature | What to try |
-| --- | --- |
-| [Category research and shortlisting](docs/sorftime.md#类目热销榜与价格带) | Compare price bands and brand mix. Set a $300 ceiling in the [eight-sofa exercise](docs/sorftime.md#不用积分先做一次选品) and see why the $229 two-seater makes the shortlist. |
-| [Competitors and variant sales](docs/sorftime.md#竞品销量与类目排名) | Compare up to 10 listings. Line up price, monthly sales estimates, reviews and category ranks, then inspect daily estimates for one variant. |
-| [Traffic keywords](docs/sorftime.md#沿着商品找到流量词) | Look up an Item ID, separate organic from sponsored positions, and check the competing listings and 30-day search volume for each term. |
-| [Patent search](docs/sorftime.md#用图片和关键词查专利) | Start with a product image, keyword or applicant. Use a publication number to review jurisdiction, patent type and status. |
-| [Reports and AI](docs/sorftime.md#先选平台再选-ai-入口) | Export to Excel or print to PDF. Choose from seven Walmart analysis templates. The separate Amazon AI Agent covers products and subcategories in nine marketplaces. |
-| [Dashboard integration](docs/sorftime.md#把真实候选带回主看板) | Monitor terms, group products on a watchlist and check the search snapshots and customer reviews behind a decision. |
-| [Batch queries and budgets](docs/sorftime.md#批量专利与费用控制) | Check up to 20 inputs per batch. Reuse saved results and preview credit costs before refreshing. |
-
-**[Illustrated guide (中文)](docs/sorftime.md)** · **[Download eight Excel examples (ZIP)](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sorftime-examples.zip)** · **[Open the workspace](https://wmtnb.com/sorftime/)**
-
-> Sign in to [wmtnb.com](https://wmtnb.com/) and select **Sorftime 工作台** below the WFS calculator. Sorftime v1.0.21 shares the dashboard login and is deployed separately. The repository and local demo do not include the service. The free examples use fictional data. Live queries require your own Sorftime Account-SK and may cost credits. Sales and revenue figures are estimates.
+[Feature guide (中文)](docs/features.md) · [Workflow](#follow-the-evidence) · [Contributing](CONTRIBUTING.md) · [Contact](#contact)
 
 ## Try the demo
 
@@ -86,7 +79,39 @@ Open the **one-time local link** printed in your terminal. Keep the link private
 
 Live collection, email, and online AI are disabled in the demo. For persistent data, follow the [self-hosting guide in Chinese](docs/self-hosting.md). New accounts on the hosted site require administrator approval.
 
+## Sorftime workspace
+
+**Which sofa would you research first at a $300 price ceiling?** Open **选品机会**, load the sofa example and enter `300` as the maximum price. Four of eight listings remain. Select **生成筛选报告** to recalculate the medians on that smaller group.
+
+[![Filtered Sorftime shortlist with four sofas priced at or below $300](docs/images/sofa-shortlist.png)](docs/sorftime.md#不用积分先做一次选品)
+
+The $229 loveseat has 810 estimated monthly sales and 46 reviews. Its estimated sales exceed the median of 685 units, and its review count falls below the median of 121.5. The $249 sofa has 730 estimated sales but 138 reviews. Use the two Sorftime spreadsheets in the offline case to check the figures.
+
+**Is the competitor really second in organic search?** In a separate power bank example, the product ranks second in ads for `portable charger` but eighth organically. For `power bank`, it ranks second organically. Track both terms and keep sponsored and organic positions separate.
+
+[![Traffic shares and sponsored and organic positions for a power bank across three keywords](docs/images/sorftime-positions.png)](docs/sorftime.md#沿着商品找到流量词)
+
+| Feature | What to try |
+| --- | --- |
+| [Category research and shortlisting](docs/sorftime.md#类目热销榜与价格带) | Compare price bands and brand mix. Set a $300 ceiling in the [eight-sofa exercise](docs/sorftime.md#不用积分先做一次选品) and see why the $229 two-seater makes the shortlist. |
+| [Competitors and variant sales](docs/sorftime.md#竞品销量与类目排名) | Compare up to 10 listings and inspect daily variant estimates. See why [higher sales coincided with a lower rank in one category](docs/images/sorftime-rank.png). |
+| [Traffic keywords](docs/sorftime.md#沿着商品找到流量词) | Look up an Item ID, separate organic from sponsored positions, and check the competing listings and 30-day search volume for each term. |
+| [Patent search](docs/sorftime.md#用图片和关键词查专利) | Start with a product image, keyword or applicant. Use a publication number to review jurisdiction, patent type and status. |
+| [Reports and AI](docs/sorftime.md#先选平台再选-ai-入口) | Export to Excel or print to PDF. Choose from seven Walmart analysis templates. The separate Amazon AI Agent covers products and subcategories in nine marketplaces. |
+| [Dashboard integration](docs/sorftime.md#把真实候选带回主看板) | Monitor terms, group products on a watchlist and check the search snapshots and customer reviews behind a decision. |
+| [Batch queries and budgets](docs/sorftime.md#批量专利与费用控制) | Check up to 20 inputs per batch. Reuse saved results and preview credit costs before refreshing. |
+
+**[Illustrated guide (中文)](docs/sorftime.md)** · **[Download eight Excel examples (ZIP)](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sorftime-examples.zip)** · **[Open the workspace](https://wmtnb.com/sorftime/)**
+
+> Sign in to [wmtnb.com](https://wmtnb.com/) and select **Sorftime 工作台** below the WFS calculator. Sorftime v1.0.21 shares the dashboard login and is deployed separately. The repository and local demo do not include the service. The free examples use fictional data. Live queries require your own Sorftime Account-SK and may cost credits. Sales and revenue figures are estimates.
+
 ## Follow the evidence
+
+**A competing sofa climbed from #11 to #1 and dropped $30 in price. Would you match the discount?**
+
+Follow the green line in the [ranking overview](docs/images/overview.png). By day 10, the sofa was already at #4. Switch from rank (排名) to price (价格) and you'll see the first discount on day 11, when it actually slipped to #5. Comparing only the first and last snapshots would hide that sequence.
+
+[Check the four observations in the workbook](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/comparison.xlsx). Matching the discount on 50 units would cost $1,500 in revenue at the same volume. Start by checking whether the two products compete for the same customer.
 
 ### 1. Compare the listings before changing your price
 
@@ -128,11 +153,20 @@ Switch from **实际核算** (actuals) to **情景测算** (planning). Hold budg
 
 ### 5. Check fulfillment costs across a catalog
 
+In **WFS 费用计算器 → 批量估算**, import the [two-carton workbook](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/wfs-sofa-input.xlsx). Compare the [exported rows](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/wfs-sofa-result.xlsx). Reducing carton height from 16 to 14 inches lowers billable weight from 144 to 126 lb. The base fee drops by $7.20 and the oversize surcharge by $17.00. Change the height in row 5 back to 16 inches and reimport. Both fulfillment fees should now read $74.75.
+
+[![WFS estimates for two cartons weighing 65 lb each](docs/images/wfs-sofa.png)](docs/sofa-case.md#五装箱少两英寸差额有多大)
+
+<details>
+<summary>Single-item fees, storage and blank template</summary>
+
 In **WFS 费用计算器**, select **填写示例**. The example shows $7.75 in fulfillment fees and $4.50 in commission on an item priced at $29.99. The $12.25 subtotal excludes the separate monthly storage estimate. Review billable weight, dimensions, category and prep options before comparing packages.
 
 ![WFS single-item estimator with a separate storage breakdown](docs/images/wfs.png)
 
 For a batch, [download the Excel template](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/static/wfs-cost-template.xlsx), fill in the original columns, select **批量估算**, and check flagged rows before exporting. Use either inches and pounds or centimeters and kilograms. Verify current contract terms and rates before quoting a price.
+
+</details>
 
 ### 6. Take the findings to your weekly meeting
 
@@ -180,6 +214,6 @@ For product conversations or business inquiries, scan the QR code below. Click t
 
 ## License and attribution
 
-Walmart Research is an independent project, unaffiliated with and not endorsed by Walmart.
+Walmart Research is an independent project. Neither Walmart nor Amazon sponsors or endorses it.
 
 The project's original code is available under the [MIT License](LICENSE). The author reserves all rights to the contact card, including the portrait, logo, and QR code. The MIT license does not cover those assets. Third-party components retain their own [licenses and attribution](NOTICE.md).
