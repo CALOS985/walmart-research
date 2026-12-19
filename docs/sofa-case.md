@@ -4,9 +4,13 @@
 
 ![卡洛研究所的沃尔玛选品网站，蓝色 Walmart 纸箱、Amazon 纸箱和放大镜](images/walmart-research.jpg)
 
-我会去亚马逊找产品灵感。可我要给沃尔玛美国站备货，最想知道的是，买家在沃尔玛搜 `small loveseat` 时，跳过广告，前面还剩哪几款双人沙发？这几款过去两周一直在前排吗？
+做亚马逊选品时，我会想到卖家精灵、Helium 10、Jungle Scout。可轮到沃尔玛美国站备货，我最想看的还是沃尔玛买家搜出来的那一页。
 
-这就是我做 [Walmart Research](https://wmtnb.com/) 的起点。下面，假设工厂刚发来一条信息。
+这周排在前面的商品，上周也在吗？哪款刚降价，哪款靠广告拿到了曝光？如果得开几十个商品页，把价格、排名和评论数抄进 Excel，等我找齐上周的截图，工厂早就来催了。
+
+为了把时间留给选品，我做了 [Walmart Research](https://wmtnb.com/)。可以先看[网站全景](images/overview.png)和[四大模块功能图](images/feature-map.png)，也可以跟我一起做下面这次模拟决策。
+
+假设你想给小户型挑一款双人沙发，刚搜完 `small loveseat`，工厂发来一条信息。
 
 > 这款沙发 50 张起做，米白、浅灰各 25 张？今天定下来，还能赶上这批面料。
 
@@ -105,4 +109,4 @@
 
 我还会给下周的自己留三条记录。候选款能不能留在自然前十，样品坐深与详情页能不能对上，实测包装和广告成本代入后还剩多少利润。等这些问题有了答案，再跟工厂谈颜色。
 
-[下载完整案例包](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sofa-lab.zip) · [开始本地演示](../README.md#本地演示) · [继续算广告成本](features.md#广告情景测算) · [联系卡洛斯](../README.md#联系作者)
+[下载完整案例包](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/samples/sofa-lab.zip) · [开始本地演示](../README.md#本地演示) · [继续算广告成本](features.md#广告情景测算) · [为什么开源](../README.md#为什么我要把这个项目开源) · [联系卡洛斯](../README.md#联系作者)

@@ -2,6 +2,8 @@
 
 [回到首页](../README.md) · [跟做沙发案例](tour.md) · [运行与部署](self-hosting.md) · [当前版本](release-notes.md) · [联系作者](../README.md#联系作者)
 
+[查看四大模块与 20 项核心功能](images/feature-map.png) · [English overview](images/feature-map.en.png)
+
 **先挑一条适合你的路线。** 文中的按钮名与简体中文界面一致。截图使用虚构样本，日期随演示启动时间变化。
 
 | 角色 | 推荐操作顺序 | 交付物 |
