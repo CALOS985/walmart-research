@@ -42,6 +42,12 @@ python -m pytest -q
 
 测试默认使用临时 SQLite 数据库。选用 PostgreSQL 时，`TEST_DATABASE_URL` 只能指向专用测试库，测试会创建并删除独立 schema。请清空真实邮箱与模型配置，使用模拟服务。前端资源直接由应用提供，无需 Node 构建。
 
+### 单独验证浏览器扩展
+
+[Chromium extension checks](https://github.com/CALOS985/walmart-research/actions/workflows/extension-checks.yml) 覆盖六个场景，包括扩展安装和更新、暂停恢复与同步、关闭看板后的本机定时任务、TOP100 采集与导出、评论证据回查，以及内容过滤器开启时的广告测算。测试使用临时 SQLite 数据库和模拟页面，无需提供工作台账号。
+
+有仓库写权限的维护者可在 Actions 页面选择 **Run workflow** 手动运行。推送到主分支时，只有修改该工作流文件才会自动触发这组检查。要在本机复现，按上文安装完整 Chromium，具体用例见[工作流文件](.github/workflows/extension-checks.yml)。
+
 ## 反馈与提交
 
 - [报告问题](https://github.com/CALOS985/walmart-research/issues/new)时，附上版本、操作系统、浏览器、最短复现步骤、期望结果和实际结果。尽可能使用演示数据复现。

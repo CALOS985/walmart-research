@@ -23,6 +23,8 @@ Follow the green line. By day 10, the sofa was already at #4. Switch from rank (
 
 These screenshots show the actual dashboard with fictional data. The [sample dataset](examples/demo_seed.py) includes 14 daily snapshots of the `sofa` search results, 36 listings per snapshot, and 432 simulated reviews across three products.
 
+**[Download the five-page PDF in Chinese](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/Walmart-Research-Guide.pdf)** for a team review. Page 2 compares prices and ranks, page 3 traces negative reviews, and page 4 tests the impact of a higher bid. Open the downloaded PDF to follow the chart links.
+
 **[Download all three examples (ZIP)](https://github.com/CALOS985/walmart-research/raw/refs/heads/main/docs/walmart-research-samples.zip)** and extract the files. These exports come from the local demo. The sample products and reviews are fictional. The exported labels are in Chinese.
 
 | Download | What to look for |
@@ -134,7 +136,7 @@ Use [经营简报](docs/images/briefing.png) to revisit changes and follow alert
 
 [Full illustrated guide (Chinese)](docs/features.md) · [Deployment](docs/self-hosting.md) · [Version notes](docs/release-notes.md) · [Contributing and tests](CONTRIBUTING.md)
 
-**Collection.** Download the Chrome or Edge extension from your own installation. It reads pages in your local browser. Scheduled collection requires a running browser and a signed-in account. Complete any site verification yourself. Only process content you have permission to access and use under the relevant platform's terms.
+**Collection.** Use **下载采集助手** in your workspace to download the [Chrome or Edge helper](docs/images/collector-setup.png). Load the extracted folder containing `manifest.json`, refresh your dashboard, then select **连接插件**. With local scheduling enabled, you can close the dashboard tab. Keep the computer awake, the browser open, the extension enabled, and the account signed in. Leave the dashboard tab open during manual batches. Complete any site verification yourself. Only process content you have permission to access and use under the relevant platform's terms.
 
 **Interpretation.** Displayed rank includes sponsored placements. Organic rank is reported separately. Inventory signals reflect what the page allows a buyer to order and can vary with ZIP code, purchase limits, and fulfillment options. A change in the displayed quantity cannot establish sales volume. Review metrics cover the available sample.
 
