@@ -24,7 +24,7 @@
 .auth-story {
   position: relative;
   gap: 0;
-  background: #102c3b url("/assets/observatory.svg?v=2.3.66") center bottom / 100% auto no-repeat;
+  background: #102c3b url("/assets/observatory.svg?v=2.3.67") center bottom / 100% auto no-repeat;
   padding: clamp(30px, 4vw, 52px) clamp(30px, 4.2vw, 58px) 55%;
 }
 .auth-story .brand { font-size: 19px; letter-spacing: .4px; }
@@ -113,3 +113,11 @@
   .email-code-row .btn { padding-inline: 9px; }
   .auth-foot { margin-top: 18px; padding-top: 16px; }
 }
+
+.auth-language { align-self: flex-end; display: block; width: fit-content; margin: 0 0 14px auto; padding: 4px 0 4px 10px; color: var(--teal); font-size: 13px; font-weight: 600; }
+.auth-language:hover { text-decoration: underline; }
+.auth-card #switch-mode:not([hidden]) { width: 100%; border: 1px solid #b8d9d6; border-radius: 9px; padding: 11px 8px; background: #f1faf8; }
+.auth-card #switch-mode:hover { background: #e7f6f3; }
+:lang(en) .auth-story .brand { letter-spacing: 0; }
+:lang(en) .auth-story h1 { line-height: 1.2; }
+:lang(en) .auth-card .email-code-row .btn { white-space: normal; line-height: 1.25; }

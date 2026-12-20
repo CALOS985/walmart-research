@@ -17,7 +17,7 @@ services:
     networks: [private]
   init:
     build: .
-    image: walmart-research:2.3.66
+    image: walmart-research:2.3.67
     command: ["python", "-m", "service.manage", "init-db"]
     environment: &app-env
       DATABASE_URL: postgresql+psycopg://research:${POSTGRES_PASSWORD}@db:5432/research
@@ -30,7 +30,7 @@ services:
       db: {condition: service_healthy}
     networks: [private]
   web:
-    image: walmart-research:2.3.66
+    image: walmart-research:2.3.67
     restart: unless-stopped
     environment:
       <<: *app-env
@@ -54,7 +54,7 @@ services:
       retries: 3
     networks: [private, outbound]
   worker:
-    image: walmart-research:2.3.66
+    image: walmart-research:2.3.67
     command: ["python", "-m", "service.worker"]
     restart: unless-stopped
     init: true

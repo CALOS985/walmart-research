@@ -14,11 +14,21 @@ const captureDate = v => {
 };
 const captureTime = v => v ? new Date(v).toLocaleTimeString("zh-CN",{timeZone:"Asia/Shanghai",hour:"2-digit",minute:"2-digit",hour12:false}) : "";
 const colors = ["#00877c","#e19a26","#5278d5","#c96989","#8170c7","#54883e","#b9683c","#287c9b","#ac8b39","#794d87","#b44952","#569787"];
-const periods = [["3d","3天"],["7d","7天"],["15d","15天"],["1m","1个月"],["3m","3个月"],["6m","6个月"],["12m","12个月"],["all","全部时间"]];
-const labels = {reports:"报告中心",briefing:"经营简报","voc-compare":"多竞品 VOC",compare:"竞品对比",opportunities:"智能选品",agent:"AI 助手",overview:"关键词总览",product:"产品追踪",top100:"TOP100 榜单",voc:"商品评论 VOC",wfs:"WFS 费用计算器",ads:"广告情景测算",keywords:"关键词与定时任务",jobs:"采集记录",settings:"采集设置",help:"使用与统计口径"};
-const siteName = host => host === "business.walmart.com" ? "商业站" : "消费者站";
-const statuses = {queued:"排队中",running:"采集中",waiting:"等待人工操作",completed:"已完成",completed_with_warnings:"完成 · 有提示",partial:"部分数据",failed:"失败",cancelled:"已取消",interrupted:"重启中断"};
-const metricLabels = {rank:"排名",price:"价格",rating:"评分星级",review_count:"文字评论数",rating_count:"评分人数",order_limit:"库存参考"};
+const {english:deskEn, text:deskText}=window.uiLanguage;
+const periods = deskEn ? [["3d","3d"],["7d","7d"],["15d","15d"],["1m","1mo"],["3m","3mo"],["6m","6mo"],["12m","12mo"],["all","All time"]] : [["3d","3天"],["7d","7天"],["15d","15天"],["1m","1个月"],["3m","3个月"],["6m","6个月"],["12m","12个月"],["all","全部时间"]];
+const labels = deskEn ? {
+  overview:"Keyword overview", reports:"Reports", briefing:"Daily briefing", agent:"AI assistant",
+  product:"Product tracking", compare:"Compare products", opportunities:"Opportunities", top100:"Top 100 lists",
+  voc:"Product reviews", "voc-compare":"Compare reviews", ads:"Ad scenarios", wfs:"WFS fees",
+  keywords:"Keywords & plans", jobs:"Collection history", settings:"Collection settings", help:"Help & metrics"
+} : {reports:"报告中心",briefing:"经营简报","voc-compare":"多竞品 VOC",compare:"竞品对比",opportunities:"智能选品",agent:"AI 助手",overview:"关键词总览",product:"产品追踪",top100:"TOP100 榜单",voc:"商品评论 VOC",wfs:"WFS 费用计算器",ads:"广告情景测算",keywords:"关键词与定时任务",jobs:"采集记录",settings:"采集设置",help:"使用与统计口径"};
+const siteName = host => host === "business.walmart.com" ? deskText("商业站","Business") : deskText("消费者站","Consumer");
+const statuses = deskEn ? {
+  queued:"Queued", running:"Collecting", waiting:"Action needed", completed:"Complete",
+  completed_with_warnings:"Complete with notes", partial:"Partial", failed:"Failed", cancelled:"Cancelled", interrupted:"Interrupted"
+} : {queued:"排队中",running:"采集中",waiting:"等待人工操作",completed:"已完成",completed_with_warnings:"完成 · 有提示",partial:"部分数据",failed:"失败",cancelled:"已取消",interrupted:"重启中断"};
+const metricLabels = deskEn ? {rank:"Rank",price:"Price",rating:"Rating",review_count:"Reviews",rating_count:"Ratings",order_limit:"Inventory"} : {rank:"排名",price:"价格",rating:"评分星级",review_count:"文字评论数",rating_count:"评分人数",order_limit:"库存参考"};
+const countLabel = (value, noun) => num(value)+" "+noun+(value===1?"":"s");
 const activeStates = ["queued","running","waiting"];
 const initialRoute=dashboardRoutes.read()||{view:"overview",item:""};
 let dashboardReady=false;
@@ -111,7 +121,7 @@ function safeImage(url){
 }
 function image(p, cls=""){const url=safeImage(p?.image);return url?`<img class="${cls}" src="${url}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer">`:"";}
 function keywordSearchPanel(){
-  return `<section class="panel keyword-search-panel"><form id="keyword-search-form" novalidate><label for="keyword-query">搜索关键词</label><div class="keyword-search-controls"><input class="input" id="keyword-query" name="keyword" value="${esc(keywordQuery)}" placeholder="输入要采集的商品关键词" maxlength="200" autocomplete="off" list="keyword-suggestions" aria-describedby="keyword-search-help" ${keywordSearching?"readonly":""}><datalist id="keyword-suggestions">${state.keywords.map(k=>`<option value="${esc(k.keyword)}"></option>`).join("")}</datalist><button class="btn primary" id="keyword-search-submit" type="submit" ${keywordSearching?"disabled":""}>${keywordSearching?"正在提交…":"采集此关键词"}</button></div><p id="keyword-search-help">自动采集前 3 页，间隔 ${num(state.settings.delay_seconds)} 秒。已有关键词会自动复用。</p></form><div id="collector-cooldown" class="notice warn" role="status" hidden></div><div id="keyword-search-status" role="status" hidden></div></section>`;
+  return `<section class="panel keyword-search-panel"><form id="keyword-search-form" novalidate><label for="keyword-query">${deskText("搜索关键词","Search keywords")}</label><div class="keyword-search-controls"><input class="input" id="keyword-query" name="keyword" value="${esc(keywordQuery)}" placeholder="${deskText("输入要采集的商品关键词","Enter a product keyword")}" maxlength="200" autocomplete="off" list="keyword-suggestions" aria-describedby="keyword-search-help" ${keywordSearching?"readonly":""}><datalist id="keyword-suggestions">${state.keywords.map(k=>`<option value="${esc(k.keyword)}"></option>`).join("")}</datalist><button class="btn primary" id="keyword-search-submit" type="submit" ${keywordSearching?"disabled":""}>${keywordSearching?deskText("正在提交…","Submitting…"):deskText("采集此关键词","Collect keyword")}</button></div><p id="keyword-search-help">${deskEn?`First 3 pages, ${num(state.settings.delay_seconds)} seconds apart. Existing keywords are reused.`:`自动采集前 3 页，间隔 ${num(state.settings.delay_seconds)} 秒。已有关键词会自动复用。`}</p></form><div id="collector-cooldown" class="notice warn" role="status" hidden></div><div id="keyword-search-status" role="status" hidden></div></section>`;
 }
 function renderSearchStatus(){
   const cooldown=$("#collector-cooldown"),paused=state.collector?.until;
@@ -122,8 +132,8 @@ function renderSearchStatus(){
   el.hidden=!run;
   if(!run)return;
   const active=activeStates.includes(run.status);
-  const message=run.status==="waiting"?waitingInfo(run).reason:run.error||run.progress||(active?"采集完成后自动更新排名。":"可在采集记录中查看详情。");
-  el.innerHTML=`${badge(runStatus(run))}<span>${esc(run.keyword)} · ${esc(message)}${active&&dashboard?.keyword.id===kid&&dashboard.latest_run?" 下方显示上次采集结果。":""}</span><button class="row-action" id="search-jobs" type="button">查看采集记录 →</button>`;
+  const message=run.status==="waiting"?waitingInfo(run).reason:run.error||(run.progress==="采集完成"?deskText("采集完成","Collection complete"):run.progress)||(active?"采集完成后自动更新排名。":"可在采集记录中查看详情。");
+  el.innerHTML=`${badge(runStatus(run))}<span>${esc(run.keyword)} · ${esc(message)}${active&&dashboard?.keyword.id===kid&&dashboard.latest_run?" 下方显示上次采集结果。":""}</span><button class="row-action" id="search-jobs" type="button">${deskText("查看采集记录 →","Collection history →")}</button>`;
   $("#search-jobs").onclick=()=>setView("jobs");
 }
 function bindKeywordSearch(){
@@ -138,7 +148,7 @@ function bindKeywordSearch(){
       if(!word||word.length>200)throw new Error("请输入一个 1–200 字符的搜索关键词");
       keywordQuery=word;keywordSearching=true;requestSeq++;
       $("#keyword-query").readOnly=true;
-      const button=$("#keyword-search-submit");button.disabled=true;button.textContent="正在提交…";
+      const button=$("#keyword-search-submit");button.disabled=true;button.textContent=deskText("正在提交…","Submitting…");
       try{
         const result=await api("/api/search",{keyword:word});
         kid=result.keyword.id;keywordQuery=result.keyword.keyword;resetHistory("");
@@ -150,14 +160,14 @@ function bindKeywordSearch(){
         keywordSearching=false;
         const input=$("#keyword-query"),submit=$("#keyword-search-submit");
         if(input)input.readOnly=false;
-        if(submit){submit.disabled=false;submit.textContent="采集此关键词";}
+        if(submit){submit.disabled=false;submit.textContent=deskText("采集此关键词","Collect keyword");}
       }
     });
   };
   renderSearchStatus();
 }
 function historyLabel(group){
-  const sort=group.sort==="best_seller"?"Best Seller":"默认搜索";
+  const sort=group.sort==="best_seller"?"Best Seller":deskText("默认搜索","Best Match");
   return `${siteName(group.site_host)} · ${sort} · ${regionLabel(group.zip_code)}`;
 }
 function snapshotLabel(instant){
@@ -171,20 +181,20 @@ function historyKeywords(){
 
 function controls(){
   const d=dashboard;
-  const options=d.history_groups.map(group=>`<option value="${esc(group.scope)}" ${historyScope===group.scope?"selected":""}>${esc(historyLabel(group))} · 范围内 ${group.in_range} 次 / 累计 ${group.total} 次</option>`).join("");
+  const options=d.history_groups.map(group=>`<option value="${esc(group.scope)}" ${historyScope===group.scope?"selected":""}>${esc(historyLabel(group))} · ${deskEn?`${group.in_range} in range / ${group.total} total`:`范围内 ${group.in_range} 次 / 累计 ${group.total} 次`}</option>`).join("");
   const unknown=d.unknown_history;
   const dates=unknown?.snapshots.map(run=>`<option value="${esc(run.id)}" ${run.id===d.latest_run?.id?"selected":""}>${snapshotLabel(run.collected_at)} · ${esc(statuses[run.status]||run.status)}</option>`).join("");
   const snapshotPicker=unknown?.snapshots.length?`<div class="history-snapshots">
-      <label for="history-snapshot">采集时间（北京时间）</label>
-      <select class="input" id="history-snapshot"><option value="" disabled>选择本页快照</option>${dates}</select>
+      <label for="history-snapshot">${deskText("采集时间（北京时间）","Snapshot (Beijing time)")}</label>
+      <select class="input" id="history-snapshot"><option value="" disabled>${deskText("选择本页快照","Choose snapshot")}</option>${dates}</select>
       ${unknown.pages>1?`<div class="history-pagination"><button class="btn small" data-history-page="${unknown.page-1}" ${unknown.page===1?"disabled":""}>上一批</button><span>第 ${unknown.page}/${unknown.pages} 批</span><button class="btn small" data-history-page="${unknown.page+1}" ${unknown.page===unknown.pages?"disabled":""}>下一批</button></div>`:""}
     </div>`:"";
   return `<div class="filter-bar history-filters">
-    <label><span class="filter-label">查看历史</span><select class="keyword-select" id="keyword-select" aria-label="选择关键词">${historyKeywords().map(k=>`<option value="${k.id}" ${k.id===kid?"selected":""}>${esc(k.keyword)}${k.historyOnly?"（仅历史）":""}</option>`).join("")}</select></label>
-    <label class="history-group"><span class="filter-label">历史分组</span><select class="input" id="history-scope" aria-label="历史分组">
-      <option value="">跟随采集设置${historyScope?"":" · "+esc(historyLabel(d.context))}</option>${options}
+    <label><span class="filter-label">${deskText("查看历史","History")}</span><select class="keyword-select" id="keyword-select" aria-label="${deskText("选择关键词","Choose keyword")}">${historyKeywords().map(k=>`<option value="${k.id}" ${k.id===kid?"selected":""}>${esc(k.keyword)}${k.historyOnly?deskText("（仅历史）"," (archived)"):""}</option>`).join("")}</select></label>
+    <label class="history-group"><span class="filter-label">${deskText("历史分组","Group")}</span><select class="input" id="history-scope" aria-label="${deskText("历史分组","Group")}">
+      <option value="">${deskText("跟随采集设置","Collection settings")}${historyScope?"":" · "+esc(historyLabel(d.context))}</option>${options}
     </select></label>
-    <div class="range" role="group" aria-label="时间范围">
+    <div class="range" role="group" aria-label="${deskText("时间范围","Date range")}">
       ${periods.map(([v,t])=>`<button data-period="${v}" aria-pressed="${period===v}" class="${period===v?"active":""}">${t}</button>`).join("")}
       ${historyRange.button(period)}
     </div>
@@ -284,6 +294,7 @@ function chart(series, key, height=240){
   if(isInventory)series=series.map(s=>({...s,points:s.inventory_points||[]}));
   const visible = series.filter(s=>!hiddenSeries.has(s.item_id));
   const points = visible.flatMap(s=>s.points.filter(p=>p[key]!=null).map(p=>({time:new Date(p.time).getTime(),value:Number(p[key])})));
+  if(!points.length && deskEn)return `<div class="chart-empty"><div>No ${metricLabels[key]} data in this period<br><small>${isInventory?"Refresh inventory in Keyword overview.":"Collect more snapshots to see trends."}</small></div></div>`;
   if(!points.length)return `<div class="chart-empty"><div>该时间段暂无${metricLabels[key]}记录<br><small>${isInventory?"可在关键词总览补采库存参考":"采集后自动形成曲线"}</small></div></div>`;
   const times=isInventory?points.map(p=>p.time):series.flatMap(s=>s.points.map(p=>new Date(p.time).getTime()));
   if(view==="product"&&["rank","price"].includes(key))times.push(...(globalThis.productTimeline?.times()||[]));
@@ -297,7 +308,7 @@ function chart(series, key, height=240){
   const W=chartWidth(),H=height;
   const L=Math.max(W<440?31:44, num(high).length*7+12),R=22,T=12,B=32;
   const x=t=>L+(t-minT)/(maxT-minT)*(W-L-R),y=v=>isRank?T+(v-low)/(high-low)*(H-T-B):H-B-(v-low)/(high-low)*(H-T-B);
-  let svg=`<svg data-chart-key="${key}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(metricLabels[key]||key)}趋势图">`;
+  let svg=`<svg data-chart-key="${key}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(metricLabels[key]||key)}${deskText("趋势图"," trend")}">`;
   for(let i=0;i<5;i++){const v=low+(high-low)*i/4, yy=y(v);let label=isRank||isInventory||key.endsWith("count")?num(v):key==="price"?"$"+num(v,Math.abs(high-low)<20?1:0):num(v,1);svg+=`<line class="gridline" x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}"/><text x="${L-10}" y="${yy+4}" text-anchor="end">${label}</text>`;}
   const intraday=!oneTime&&day(minT)===day(maxT);
   let lastTick="";
@@ -313,10 +324,10 @@ function chart(series, key, height=240){
     svg+=`<g class="plot-series"><path d="${path}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
     for(const p of s.points.filter(p=>p[key]!=null)){
       const value=key==="price"?money(p[key]):num(p[key],key==="rating"?1:0);
-      const inventorySource={product:"商品页",search:"搜索页"}[p.source];
-      const postal=p.zip_code?`邮编 ${p.zip_code}`:"邮编未知";
-      const title=isInventory?[s.name||s.item_id,snapshotLabel(p.time),`${value} 件`,postal,inventorySource].filter(Boolean).join(" · "):
-        `${s.item_id} · ${snapshotLabel(p.time)} · ${value}${isRank?" 名":""} · ${postal}${p.search_complete?"":" · 部分快照"}`;
+      const inventorySource={product:deskText("商品页","Product page"),search:deskText("搜索页","Search page")}[p.source];
+      const postal=p.zip_code?`${deskText("邮编 ","ZIP ")}${p.zip_code}`:deskText("邮编未知","Unknown ZIP");
+      const title=isInventory?[s.name||s.item_id,snapshotLabel(p.time),`${value}${deskText(" 件"," units")}`,postal,inventorySource].filter(Boolean).join(" · "):
+        `${s.item_id} · ${snapshotLabel(p.time)} · ${value}${isRank?deskText(" 名",""):""} · ${postal}${p.search_complete?"":deskText(" · 部分快照"," · Partial snapshot")}`;
       svg+=`<circle class="dot" cx="${x(new Date(p.time).getTime())}" cy="${y(Number(p[key]))}" r="${oneTime?5:3.5}" fill="${color}" tabindex="0" aria-label="${esc(title)}"><title>${esc(title)}</title></circle>`;
     }
     svg+="</g>";
@@ -329,11 +340,11 @@ function inventoryChange(points){
   const [previous,latest]=points.slice(-2);
   const delta=latest.order_limit-previous.order_limit;
   const crossPostal=previous.zip_code&&latest.zip_code&&previous.zip_code!==latest.zip_code;
-  const reading=p=>`${num(p.order_limit)} 件 · ${p.zip_code?`邮编 ${p.zip_code}`:"邮编未知"} · ${snapshotLabel(p.time)}`;
-  return `<small class="inventory-delta" title="${esc(`${reading(previous)} → ${reading(latest)}`)}">较上次 ${delta>0?"+":""}${num(delta)} 件${crossPostal?" · 跨邮编":""}</small>`;
+  const reading=p=>`${num(p.order_limit)}${deskText(" 件"," units")} · ${p.zip_code?`${deskText("邮编 ","ZIP ")}${p.zip_code}`:deskText("邮编未知","Unknown ZIP")} · ${snapshotLabel(p.time)}`;
+  return `<small class="inventory-delta" title="${esc(`${reading(previous)} → ${reading(latest)}`)}">${deskText("较上次 ","Change ")}${delta>0?"+":""}${num(delta)}${deskText(" 件"," units")}${crossPostal?deskText(" · 跨邮编"," · ZIP changed"):""}</small>`;
 }
 function legend(series){return series.map((s,i)=>`<button data-legend="${esc(s.item_id)}" aria-pressed="${!hiddenSeries.has(s.item_id)}" class="${hiddenSeries.has(s.item_id)?"disabled":""}" title="${esc(s.name)}"><i style="background:${colors[i%colors.length]}"></i><span>${esc(s.name.split(" ").slice(0,2).join(" "))} · ${esc(s.item_id)}</span>${metric==="order_limit"?inventoryChange(s.inventory_points||[]):""}</button>`).join("");}
-function feature(p,inventoryPoints){const latest=inventoryPoints.at(-1);return `<aside class="panel feature-product"><div class="feature-label">重点产品 <span class="badge">${p?"#"+p.rank:"等待采集"}</span></div>${p?`${image(p,"feature-image")}<h3>${esc(p.name)}</h3><a class="item-link" href="${esc(p.url)}" target="_blank" rel="noopener">ITEM ${esc(p.item_id)} ↗</a><div class="feature-metrics"><div><span>当前售价</span><strong>${money(p.price)}</strong></div><div><span>库存参考</span><strong class="inventory-value">${num(latest?.order_limit??p.order_limit)}</strong>${latest?`<small class="table-date-zone">${latest.zip_code?`邮编 ${esc(latest.zip_code)}`:"邮编未知"}</small>`:inventoryPostal(p)}${inventoryChange(inventoryPoints)}</div><div><span>产品评分</span><strong class="star">${num(p.rating,1)} <small>★</small></strong></div><div><span>文字评论数</span><strong>${num(p.review_count)}</strong><span class="feature-rating-count">${num(p.rating_count)} 人评分</span></div></div><div class="feature-footer">最早已见评论：${esc(p.earliest_review||"未采集")}<br>${p.earliest_complete?"已遍历评论分页":"评论未采集完整，日期为暂估依据"}<a class="btn small" id="focus-product" href="${dashboardRoutes.path("product",p.item_id)}">查看产品趋势 →</a></div>`:`<p class="muted">完成采集后显示重点产品。</p>`}</aside>`;}
+function feature(p,inventoryPoints){const latest=inventoryPoints.at(-1);return `<aside class="panel feature-product"><div class="feature-label">${deskText("重点产品 ","Featured product ")}<span class="badge">${p?"#"+p.rank:deskText("等待采集","Pending")}</span></div>${p?`${image(p,"feature-image")}<h3>${esc(p.name)}</h3><a class="item-link" href="${esc(p.url)}" target="_blank" rel="noopener">ITEM ${esc(p.item_id)} ↗</a><div class="feature-metrics"><div><span>${deskText("当前售价","Price")}</span><strong>${money(p.price)}</strong></div><div><span>${deskText("库存参考","Inventory")}</span><strong class="inventory-value">${num(latest?.order_limit??p.order_limit)}</strong>${latest?`<small class="table-date-zone">${latest.zip_code?`${deskText("邮编 ","ZIP ")}${esc(latest.zip_code)}`:deskText("邮编未知","Unknown ZIP")}</small>`:inventoryPostal(p)}${inventoryChange(inventoryPoints)}</div><div><span>${deskText("产品评分","Rating")}</span><strong class="star">${num(p.rating,1)} <small>★</small></strong></div><div><span>${deskText("文字评论数","Reviews")}</span><strong>${num(p.review_count)}</strong><span class="feature-rating-count">${num(p.rating_count)} ${deskText("人评分","ratings")}</span></div></div><div class="feature-footer">${deskText("最早已见评论：","Earliest review · ")}${esc(p.earliest_review||deskText("未采集","Not collected"))}<br>${p.earliest_complete?deskText("已遍历评论分页","All review pages checked"):deskText("评论未采集完整，日期为暂估依据","Incomplete review history. Date is provisional.")}<a class="btn small" id="focus-product" href="${dashboardRoutes.path("product",p.item_id)}">${deskText("查看产品趋势 →","View trends →")}</a></div>`:`<p class="muted">${deskText("完成采集后显示重点产品。","A product will appear after collection.")}</p>`}</aside>`;}
 function notices(data){
   const messages=[];
   if(data.unconfirmed_latest){
@@ -362,23 +373,23 @@ function metricEvidence(row, field) {
   if(meta["search_"+field]!=null)return ["搜索页",date(row.collected_at),meta.search_zip?"邮编 "+meta.search_zip:"配送邮编未确认"].join(" · ");
   return "";
 }
-const inventoryStatusText={not_read:"待补采",not_exposed:"商品页未提供",read_interrupted:"详情读取中断",zip_mismatch:"配送邮编不符",zip_unknown:"配送邮编未确认",legacy:"旧快照未记录"};
+const inventoryStatusText=deskEn?{not_read:"Pending",not_exposed:"Unavailable",read_interrupted:"Interrupted",zip_mismatch:"ZIP mismatch",zip_unknown:"Unknown ZIP",legacy:"Not recorded"}:{not_read:"待补采",not_exposed:"商品页未提供",read_interrupted:"详情读取中断",zip_mismatch:"配送邮编不符",zip_unknown:"配送邮编未确认",legacy:"旧快照未记录"};
 function inventoryPostal(row){
   const postal=row.snapshot_meta?.order_limit_zip;
-  return row.order_limit!=null&&postal?`<small class="table-date-zone">邮编 ${esc(postal)}</small>`:"";
+  return row.order_limit!=null&&postal?`<small class="table-date-zone">${deskText("邮编 ","ZIP ")}${esc(postal)}</small>`:"";
 }
 function inventoryCell(row){
   const meta=row.snapshot_meta||{};
   if(row.order_limit==null)return `<td title="${esc(meta.detail_error)}">${esc(inventoryStatusText[row.order_limit_status]||"—")}</td>`;
   const time=row.order_limit_observed_at;
   const current={time,order_limit:row.order_limit,zip_code:meta.order_limit_zip};
-  const source={product:"商品页",search:"搜索页"}[meta.order_limit_source];
-  return `<td class="inventory-cell" title="${esc(source)}"><strong>${num(row.order_limit)}</strong>${inventoryPostal(row)}<time class="table-date-zone" datetime="${esc(time)}" title="库存采集时间（北京时间）">${captureDate(time)} ${captureTime(time)}</time>${row.previous_inventory?inventoryChange([row.previous_inventory,current]):""}</td>`;
+  const source={product:deskText("商品页","Product page"),search:deskText("搜索页","Search page")}[meta.order_limit_source];
+  return `<td class="inventory-cell" title="${esc(source)}"><strong>${num(row.order_limit)}</strong>${inventoryPostal(row)}<time class="table-date-zone" datetime="${esc(time)}" title="${deskText("库存采集时间（北京时间）","Inventory checked (Beijing time)")}">${captureDate(time)} ${captureTime(time)}</time>${row.previous_inventory?inventoryChange([row.previous_inventory,current]):""}</td>`;
 }
 let comparisonFilter="", comparisonRank="rank", comparisonPage=1, comparisonSnapshot, comparisonCollapsed=false;
 const comparisonFilters=[
-  ["","全部变化"],["up","排名上升"],["down","排名下降"],
-  ["new","新进榜"],["out","跌出范围"],["price","价格变化"]
+  ["",deskText("全部变化","All changes")],["up",deskText("排名上升","Rank up")],["down",deskText("排名下降","Rank down")],
+  ["new",deskText("新进榜","New")],["out",deskText("跌出范围","Dropped out")],["price",deskText("价格变化","Price changes")]
 ];
 const pageSizeChanges=5;
 
@@ -387,7 +398,7 @@ function openProductVoc(itemId, host){
   setView("voc");
 }
 function vocLink(id){
-  return `<button type="button" class="row-action" data-item-voc="${esc(id)}">评论分析 →</button>`;
+  return `<button type="button" class="row-action" data-item-voc="${esc(id)}">${deskText("评论分析 →","Reviews →")}</button>`;
 }
 function bindVocLinks(container){
   const host=dashboard.context.site_host;
@@ -407,23 +418,23 @@ function rankSparkline(ranks){
     path+=(ranks[i-1]==null?"M":"L")+x.toFixed(1)+","+y.toFixed(1);
     dots+=`<circle cx="${x}" cy="${y}" r="${i===ranks.length-1?2.8:1.8}"/>`;
   });
-  const label=`最近 ${ranks.length} 次完整快照 · ${ranks.map(v=>v==null?"无排名":"第 "+num(v)+" 名").join(" → ")}`;
+  const label=deskEn?`Last ${ranks.length} full snapshots · ${ranks.map(v=>v==null?"Unranked":"#"+num(v)).join(" → ")}`:`最近 ${ranks.length} 次完整快照 · ${ranks.map(v=>v==null?"无排名":"第 "+num(v)+" 名").join(" → ")}`;
   return `<svg class="rank-sparkline" role="img" aria-label="${esc(label)}" viewBox="0 0 88 30">
     <title>${esc(label)}</title><path d="${path}" stroke="currentColor" stroke-width="1.8" fill="none"/>${dots}</svg>`;
 }
 function priceSummary(row){
   const previous=row.previous_price;
-  return `${money(row.price)}${previous==null?"":`<small class="table-date-zone">上次 ${money(previous)}</small>`}`;
+  return `${money(row.price)}${previous==null?"":`<small class="table-date-zone">${deskText("上次 ","Prev. ")}${money(previous)}</small>`}`;
 }
 function changeRow({row,before,after,movement},products){
-  const names={new:"新进榜",out:"跌出范围",up:"上升",down:"下降"};
-  const delta=movement==="up"||movement==="down"?` ${num(Math.abs(after-before))} 位`:"";
+  const names={new:deskText("新进榜","New"),out:deskText("跌出范围","Dropped out"),up:deskText("上升","Up"),down:deskText("下降","Down")};
+  const delta=movement==="up"||movement==="down"?` ${num(Math.abs(after-before))}${deskText(" 位","")}`:"";
   const ranks=row[comparisonRank+"_history"]||[before,after];
   const product=products?.get(row.item_id);
   return `<tr>
-    <td class="comparison-image">${image(row)||'<span class="muted">暂无图片</span>'}</td>
+    <td class="comparison-image">${image(row)||'<span class="muted">${deskText("暂无图片","No image")}</span>'}</td>
     <td><div class="product-cell"><div><strong title="${esc(row.name)}">${esc(row.name)}</strong>${row.name===row.item_id?"":`<small>${esc(row.item_id)}</small>`}</div></div></td>
-    <td>${num(before)} → <b>${num(after)}</b><small class="table-date-zone change-${movement}">${names[movement]||(!after?"无排名":"持平")}${delta}</small></td>
+    <td>${num(before)} → <b>${num(after)}</b><small class="table-date-zone change-${movement}">${names[movement]||(!after?deskText("无排名","Unranked"):deskText("持平","Unchanged"))}${delta}</small></td>
     <td>${rankSparkline(ranks)}</td>
     <td>${priceSummary(row)}</td>${products?(product?inventoryCell(product):"<td>—</td>"):""}
     <td>${vocLink(row.item_id)}</td></tr>`;
@@ -437,8 +448,8 @@ function renderRankComparison(comparison,focusSelector){
   }
   const container=$("#rank-comparison");
   if(!comparison){
-    const hint=dashboard.context.zip_code==="unknown"?"该快照的邮编未知。选择已确认邮编的历史分组可比较排名。":"当前分组在所选时间内需要两次页数相同的完整采集。";
-    container.innerHTML=`<div class="comparison-empty"><strong>暂无可比快照</strong><span>${hint}</span></div>`;
+    const hint=dashboard.context.zip_code==="unknown"?deskText("该快照的邮编未知。选择已确认邮编的历史分组可比较排名。","Choose a group with a confirmed ZIP to compare ranks."):deskText("当前分组在所选时间内需要两次页数相同的完整采集。","This group needs two complete snapshots covering the same number of pages.");
+    container.innerHTML=`<div class="comparison-empty"><strong>${deskText("暂无可比快照","No comparable snapshots")}</strong><span>${hint}</span></div>`;
     return;
   }
   const changes=comparison.rows.map(row=>{
@@ -457,35 +468,35 @@ function renderRankComparison(comparison,focusSelector){
   const products=current&&current===dashboard.latest_run?.id?new Map(dashboard.products.map(p=>[p.item_id,p])):null;
   const count=comparison.rows[0]?.rank_history?.length||2;
   container.innerHTML=`<div class="panel-head">
-    <div><h2>最近两次完整快照对比</h2>
-      <p>${snapshotLabel(comparison.previous_at)} → ${snapshotLabel(comparison.current_at)} · 北京时间</p></div>
+    <div><h2>${deskText("最近两次完整快照对比","Last two complete snapshots")}</h2>
+      <p>${snapshotLabel(comparison.previous_at)} → ${snapshotLabel(comparison.current_at)} · ${deskText("北京时间","Beijing time")}</p></div>
     <div class="table-tools">
-      <select class="input" id="comparison-rank" aria-label="排名口径"><option value="rank">展示排名</option><option value="organic_rank">自然排名</option></select>
-      <button class="row-action" id="comparison-chart">竞争趋势 ↓</button>
-      <button class="row-action" id="comparison-products">全部商品 ↓</button>
-      <button class="btn small" id="comparison-toggle" aria-controls="comparison-list" aria-expanded="${!comparisonCollapsed}">${comparisonCollapsed?"展开明细":"收起明细"}</button>
+      <select class="input" id="comparison-rank" aria-label="${deskText("排名口径","Rank type")}"><option value="rank">${deskText("展示排名","Display rank")}</option><option value="organic_rank">${deskText("自然排名","Organic rank")}</option></select>
+      <button class="row-action" id="comparison-chart">${deskText("竞争趋势 ↓","Trends ↓")}</button>
+      <button class="row-action" id="comparison-products">${deskText("全部商品 ↓","All products ↓")}</button>
+      <button class="btn small" id="comparison-toggle" aria-controls="comparison-list" aria-expanded="${!comparisonCollapsed}">${comparisonCollapsed?deskText("展开明细","Show details"):deskText("收起明细","Hide details")}</button>
     </div></div>
-    <div class="change-filters" role="group" aria-label="快照变化摘要">
+    <div class="change-filters" role="group" aria-label="${deskText("快照变化摘要","Changes by category")}">
       ${groups.map(g=>`<button type="button" data-change="${g.value}" aria-pressed="${!comparisonCollapsed&&comparisonFilter===g.value}" aria-controls="comparison-list">
         <span>${g.label}</span><b>${num(g.rows.length)}</b></button>`).join("")}
     </div>
     <div id="comparison-list" ${comparisonCollapsed?"hidden":""}>
       <div class="table-scroll"><table class="data-table ${products?"with-inventory":""}"><thead><tr>
-        <th scope="col">商品主图</th><th scope="col">商品 / Item ID</th><th scope="col">上次 → 本次</th><th scope="col">近 ${count} 次排名</th>
-        <th scope="col">价格 / USD</th>${products?"<th scope='col'>库存参考</th>":""}<th scope="col">商品评论</th>
+        <th scope="col">${deskText("商品主图","Image")}</th><th scope="col">${deskText("商品 / Item ID","Product / Item ID")}</th><th scope="col">${deskText("上次 → 本次","Previous → Current")}</th><th scope="col">${deskText("近 ","Last ")}${count}${deskText(" 次排名"," ranks")}</th>
+        <th scope="col">${deskText("价格 / USD","Price / USD")}</th>${products?deskText("<th scope='col'>库存参考</th>","<th scope='col'>Inventory</th>"):""}<th scope="col">${deskText("商品评论","Reviews")}</th>
       </tr></thead>
-      <tbody>${visible.slice((comparisonPage-1)*pageSizeChanges,comparisonPage*pageSizeChanges).map(x=>changeRow(x,products)).join("")||`<tr><td colspan="${products?7:6}" class="muted">当前筛选下暂无变化。</td></tr>`}</tbody></table></div>
+      <tbody>${visible.slice((comparisonPage-1)*pageSizeChanges,comparisonPage*pageSizeChanges).map(x=>changeRow(x,products)).join("")||`<tr><td colspan="${products?7:6}" class="muted">${deskText("当前筛选下暂无变化。","No changes for this filter.")}</td></tr>`}</tbody></table></div>
       <div class="table-foot"><span>
-        <select class="input" id="comparison-filter" aria-label="变化筛选">${groups.map(g=>`<option value="${g.value}">${g.label}</option>`).join("")}</select>
-        <span role="status">${num(visible.length)} 件商品</span> · 排名与价格变化可重叠
-      </span><span><button class="row-action" id="comparison-prev" ${comparisonPage===1?"disabled":""}>← 上一页</button> ${comparisonPage} / ${pages}
-      <button class="row-action" id="comparison-next" ${comparisonPage===pages?"disabled":""}>下一页 →</button></span></div>
+        <select class="input" id="comparison-filter" aria-label="${deskText("变化筛选","Filter changes")}">${groups.map(g=>`<option value="${g.value}">${g.label}</option>`).join("")}</select>
+        <span role="status">${deskEn?countLabel(visible.length,"product"):num(visible.length)+" 件商品"}</span> · ${deskText("排名与价格变化可重叠","Rank and price changes may overlap")}
+      </span><span><button class="row-action" id="comparison-prev" ${comparisonPage===1?"disabled":""}>← ${deskText("上一页","Previous")}</button> ${comparisonPage} / ${pages}
+      <button class="row-action" id="comparison-next" ${comparisonPage===pages?"disabled":""}>${deskText("下一页","Next")} →</button></span></div>
     </div>`;
   $$(".comparison-image img",container).forEach(img=>{
     const showPlaceholder=()=>{
       const placeholder=document.createElement("span");
       placeholder.className="muted";
-      placeholder.textContent="暂无图片";
+      placeholder.textContent=deskText("暂无图片","No image");
       img.replaceWith(placeholder);
     };
     img.addEventListener("error",showPlaceholder,{once:true});
@@ -516,8 +527,8 @@ function renderRankComparison(comparison,focusSelector){
 function renderToday(today){
   if(!today)return;
   const subtitle=$("#page-subtitle");
-  subtitle.textContent=`今日已保存 ${num(today.snapshots)} 次快照 · 覆盖 ${num(today.keywords)} 个关键词${today.partial?" · 含 "+num(today.partial)+" 次部分快照":""}`;
-  subtitle.title=`北京时间 ${today.date} · 当前账号所有关键词的搜索快照，独立于下方筛选范围`;
+  subtitle.textContent=deskEn?`Today · ${countLabel(today.snapshots,"snapshot")} · ${countLabel(today.keywords,"keyword")}${today.partial?" · "+num(today.partial)+" partial":""}`:`今日已保存 ${num(today.snapshots)} 次快照 · 覆盖 ${num(today.keywords)} 个关键词${today.partial?" · 含 "+num(today.partial)+" 次部分快照":""}`;
+  subtitle.title=deskEn?`${today.date} · Beijing time · All keywords in this account, before filters`:`北京时间 ${today.date} · 当前账号所有关键词的搜索快照，独立于下方筛选范围`;
 }
 
 function renderOverview(){
@@ -528,7 +539,17 @@ function renderOverview(){
   const last=d.latest_run;
   const focus=rows.find(row=>row.item_id===iid)||rows.find(row=>row.item_id===d.series[0]?.item_id)||rows[0];
   const focusInventory=d.series.find(series=>series.item_id===focus?.item_id)?.inventory_points||[];
-  $("#view-content").innerHTML=controls()+notices(d)+`<div class="kpis overview-kpis"><div class="kpi"><div class="kpi-label">监测产品<span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg></span></div><div class="kpi-value">${rows.length}<small>个</small></div><div class="kpi-note">${last?`最近快照 · ${last.page_count}/${last.expected_pages} 页`:"等待首次采集"}</div></div><div class="kpi"><div class="kpi-label">样本平均价格<span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9c-1-2-6-2-6 1 0 2.8 6 1.2 6 4 0 3-5 3-6 1m3-9v2m0 8v2"/></svg></span></div><div class="kpi-value">${money(avg)}</div><div class="kpi-note">${priced.length} 个有价格的独立产品</div></div><div class="kpi"><div class="kpi-label">累计保存次数<span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5L2 7zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg></span></div><div class="kpi-value" id="saved-snapshot-count">${d.saved_snapshot_count}<small>次</small></div><div class="kpi-note">当前趋势 <span id="trend-snapshot-count">${d.trend_snapshot_count}</span> 次 · 全部邮编</div></div><div class="kpi"><div class="kpi-label">当前结果快照<span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><div class="kpi-value snapshot-time">${last?date(last.collected_at):"—"}</div><div class="kpi-note ${last?.search_complete?"good":""}">${last?statuses[last.status]:"可导入你保存的网页开始调研"}</div></div></div><div class="content-grid overview-trend"><section class="panel"><div class="panel-head"><div><h2>产品竞争趋势</h2><p>${metric==="order_limit"?`${d.series.filter(s=>!hiddenSeries.has(s.item_id)).reduce((count,s)=>count+(s.inventory_points?.length||0),0)} 条库存观测`:`${d.trend_snapshot_count} 次观测${d.trend_latest_at?` · 趋势末次快照 ${snapshotLabel(d.trend_latest_at)}`:""}`} · 已选 ${d.series.length} 个产品 · ${esc(d.keyword.keyword)}</p></div><span class="badge">${metric==="rank"?"排名越小，位置越靠前":metric==="order_limit"?"Walmart 页面可下单量":"真实采集数据"}</span></div><div class="metric-tabs">${Object.entries(metricLabels).map(([v,t])=>`<button type="button" data-metric="${v}" aria-pressed="${metric===v}" class="${metric===v?"active":""}">${t}</button>`).join("")}</div><div class="chart" id="main-chart">${chart(d.series,metric)}</div><div class="legend">${legend(d.series)}</div><p class="chart-note">${metric==="order_limit"?"汇总全部邮编的库存记录，按实际读取时间绘制。":metric==="rank"?"按主结果区展示顺序累计排名，包含标明的 Sponsored 产品。缺失值留空。":"商品页优先；未获取商品页时保留搜索页指标，并在明细注明来源。"}</p></section>${feature(focus,focusInventory)}</div><section class="panel table-panel"><div class="panel-head"><div><h2>${historySnapshot?"所选快照产品排名":"当前分组最新产品排名"}</h2><p>${last?`${snapshotLabel(last.collected_at)} · 已采 ${last.page_count}/${last.expected_pages} 页 · 库存参考 ${rows.length-missingInventory}/${rows.length} 件有值`:"等待首次采集"}</p></div><div class="table-tools">${rows.length?`<button type="button" class="btn small" id="compare-picked" title="带入趋势图中的已选商品">竞品对比（${d.series.length}）</button><button class="btn small" id="find-opportunities">智能选品</button><button type="button" class="btn small" id="inventory-refresh" ${inventoryJob||activeStates.includes(last?.status)?"disabled":""}>${inventoryJob?"正在补采库存参考":"补采库存参考（"+num(rows.length)+"）"}</button><button type="button" class="btn small" id="inventory-refresh-selected" ${inventoryJob||activeStates.includes(last?.status)?"disabled":""}>补采已勾选</button>`:""}<input class="search" id="table-search" placeholder="搜索名称 / Item ID" value="${esc(tableFilter)}" aria-label="搜索产品"><a class="btn small" href="${esc(historyExport(d))}">↓ 导出 CSV</a></div></div><div id="product-table">${table(rows)}</div></section>`;
+  $("#view-content").innerHTML=controls()+notices(d)+`<div class="kpis overview-kpis">
+    <div class="kpi"><div class="kpi-label">${deskText("监测产品","Products tracked")}<span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg></span></div><div class="kpi-value">${rows.length}<small>${deskText("个","")}</small></div><div class="kpi-note">${last?`${deskText("最近快照 · ","Latest · ")}${last.page_count}/${last.expected_pages}${deskText(" 页"," pages")}`:deskText("等待首次采集","No snapshots yet")}</div></div>
+    <div class="kpi"><div class="kpi-label">${deskText("样本平均价格","Average price")}<span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9c-1-2-6-2-6 1 0 2.8 6 1.2 6 4 0 3-5 3-6 1m3-9v2m0 8v2"/></svg></span></div><div class="kpi-value">${money(avg)}</div><div class="kpi-note">${deskEn?countLabel(priced.length,"priced product"):priced.length+" 个有价格的独立产品"}</div></div>
+    <div class="kpi"><div class="kpi-label">${deskText("累计保存次数","Saved snapshots")}<span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5L2 7zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg></span></div><div class="kpi-value" id="saved-snapshot-count">${d.saved_snapshot_count}<small>${deskText("次","")}</small></div><div class="kpi-note">${deskText("当前趋势 ","In chart ")}<span id="trend-snapshot-count">${d.trend_snapshot_count}</span>${deskText(" 次 · 全部邮编"," · All ZIPs")}</div></div>
+    <div class="kpi"><div class="kpi-label">${deskText("当前结果快照","Current snapshot")}<span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><div class="kpi-value snapshot-time">${last?date(last.collected_at):"—"}</div><div class="kpi-note ${last?.search_complete?"good":""}">${last?statuses[last.status]:deskText("可导入你保存的网页开始调研","Import a saved page to get started")}</div></div></div>
+    <div class="content-grid overview-trend"><section class="panel"><div class="panel-head"><div><h2>${deskText("产品竞争趋势","Product trends")}</h2><p>${metric==="order_limit"?`${d.series.filter(s=>!hiddenSeries.has(s.item_id)).reduce((count,s)=>count+(s.inventory_points?.length||0),0)}${deskText(" 条库存观测"," inventory readings")}`:`${deskEn?countLabel(d.trend_snapshot_count,"observation"):d.trend_snapshot_count+" 次观测"}${d.trend_latest_at?` · ${deskText("趋势末次快照 ","Last snapshot ")}${snapshotLabel(d.trend_latest_at)}`:""}`} · ${deskText("已选 ","Selected ")}${deskEn?countLabel(d.series.length,"product"):d.series.length+" 个产品"} · ${esc(d.keyword.keyword)}</p></div><span class="badge">${metric==="rank"?deskText("排名越小，位置越靠前","Lower rank is better"):metric==="order_limit"?deskText("Walmart 页面可下单量","Orderable quantity"):deskText("按观测值展示","Observed values")}</span></div>
+    <div class="metric-tabs">${Object.entries(metricLabels).map(([v,t])=>`<button type="button" data-metric="${v}" aria-pressed="${metric===v}" class="${metric===v?"active":""}">${t}</button>`).join("")}</div>
+    <div class="chart" id="main-chart">${chart(d.series,metric)}</div><div class="legend">${legend(d.series)}</div><p class="chart-note">${metric==="order_limit"?deskText("汇总全部邮编的库存记录，按实际读取时间绘制。","Inventory readings across all ZIPs, plotted by observation time."):metric==="rank"?deskText("按主结果区展示顺序累计排名，包含标明的 Sponsored 产品。缺失值留空。","Rank follows the order of search results, including sponsored listings. Missing values are left blank."):deskText("商品页优先；未获取商品页时保留搜索页指标，并在明细注明来源。","Product page data takes priority. Search results fill gaps, with sources shown in the table.")}</p></section>${feature(focus,focusInventory)}</div>
+    <section class="panel table-panel"><div class="panel-head"><div><h2>${historySnapshot?deskText("所选快照产品排名","Selected snapshot rankings"):deskText("当前分组最新产品排名","Latest product rankings")}</h2><p>${last?`${snapshotLabel(last.collected_at)} · ${deskText("已采 ","Collected ")}${last.page_count}/${last.expected_pages}${deskText(" 页"," pages")} · ${deskText("库存参考 ","Inventory ")}${rows.length-missingInventory}/${rows.length}${deskText(" 件有值"," available")}`:deskText("等待首次采集","No snapshots yet")}</p></div>
+    <div class="table-tools">${rows.length?`<button type="button" class="btn small" id="compare-picked" title="${deskText("带入趋势图中的已选商品","Compare the products selected in the chart")}">${deskText("竞品对比（","Compare (")}${d.series.length}${deskText("）",")")}</button><button class="btn small" id="find-opportunities">${deskText("智能选品","Opportunities")}</button><button type="button" class="btn small" id="inventory-refresh" ${inventoryJob||activeStates.includes(last?.status)?"disabled":""}>${inventoryJob?deskText("正在补采库存参考","Refreshing inventory"):deskText("补采库存参考（","Refresh inventory (")+num(rows.length)+deskText("）",")")}</button><button type="button" class="btn small" id="inventory-refresh-selected" ${inventoryJob||activeStates.includes(last?.status)?"disabled":""}>${deskText("补采已勾选","Refresh selected")}</button>`:""}<input class="search" id="table-search" placeholder="${deskText("搜索名称 / Item ID","Search by name or Item ID")}" value="${esc(tableFilter)}" aria-label="${deskText("搜索产品","Search products")}"><a class="btn small" href="${esc(historyExport(d))}">${deskText("↓ 导出 CSV","↓ Export CSV")}</a></div></div>
+    <div id="product-table">${table(rows)}</div></section>`;
   $("#view-content").insertAdjacentHTML("afterbegin",'<section class="panel wd-hub" id="watch-hub"></section>'+keywordSearchPanel());
   watchDesk.mount();
   const comparisonPanel=document.createElement("section");
@@ -572,15 +593,15 @@ function table(rows){
   const compared=dashboard.comparison;
   const lookup=compared?.current_id&&compared.current_id===dashboard.latest_run?.id?
     new Map(compared.rows.map(r=>[r.item_id,r])):new Map();
-  return `<div class="table-scroll"><table class="data-table"><thead><tr><th>对比</th><th>采集日期<small class="table-date-zone">北京时间</small></th><th>排名</th><th>产品</th><th>价格 / USD</th><th title="Walmart 页面返回的可下单数量">库存参考</th><th>评分</th><th>文字评论 / 评分人数</th><th>位置</th><th>指标来源</th><th></th></tr></thead><tbody>${visible.map(r=>`<tr>
-    <td><input type="checkbox" class="checkbox" data-compare="${r.item_id}" ${dashboard.series.some(s=>s.item_id===r.item_id)?"checked":""} aria-label="对比 ${esc(r.item_id)}"></td>
-    <td class="capture-date"><time datetime="${esc(r.collected_at)}" title="采集时间（北京时间）">${captureDate(r.collected_at)}<small>${captureTime(r.collected_at)}</small></time></td>
+  return `<div class="table-scroll"><table class="data-table"><thead><tr><th>${deskText("对比","Compare")}</th><th>${deskText("采集日期","Collected")}<small class="table-date-zone">${deskText("北京时间","Beijing time")}</small></th><th>${deskText("排名","Rank")}</th><th>${deskText("产品","Product")}</th><th>${deskText("价格 / USD","Price / USD")}</th><th title="${deskText("Walmart 页面返回的可下单数量","Quantity available to order on Walmart")}">${deskText("库存参考","Inventory")}</th><th>${deskText("评分","Rating")}</th><th>${deskText("文字评论 / 评分人数","Reviews / Ratings")}</th><th>${deskText("位置","Position")}</th><th>${deskText("指标来源","Source")}</th><th></th></tr></thead><tbody>${visible.map(r=>`<tr>
+    <td><input type="checkbox" class="checkbox" data-compare="${r.item_id}" ${dashboard.series.some(s=>s.item_id===r.item_id)?"checked":""} aria-label="${deskText("对比 ","Compare ")}${esc(r.item_id)}"></td>
+    <td class="capture-date"><time datetime="${esc(r.collected_at)}" title="${deskText("采集时间（北京时间）","Collected (Beijing time)")}">${captureDate(r.collected_at)}<small>${captureTime(r.collected_at)}</small></time></td>
     <td><span class="rank-number ${r.rank<=3?"top":""}">${r.rank}</span>${lookup.get(r.item_id)?.rank_history?rankSparkline(lookup.get(r.item_id).rank_history):""}</td>
     <td><div class="product-cell">${image(r)}<div><strong title="${esc(r.name)}">${esc(r.name)}</strong><small>${esc(r.item_id)} ${r.sponsored?"· Sponsored":""} ${watchDesk.star(r.item_id,r.name,dashboard.context.site_host)}</small></div></div></td>
     <td class="price" title="${esc(metricEvidence(r,"price"))}">${priceSummary(lookup.get(r.item_id)||{price:r.price})}</td>${inventoryCell(r)}<td class="star" title="${esc(metricEvidence(r,"rating"))}">${r.rating==null?"—":"★ "+num(r.rating,1)}</td>
     <td><span title="${esc(metricEvidence(r,"review_count"))}">${num(r.review_count)}</span> <span class="muted" title="${esc(metricEvidence(r,"rating_count"))}">/ ${num(r.rating_count)}</span></td><td class="muted">P${r.page} · ${r.position}</td>
-    <td><span class="badge ${r.price_source==="search"?"warn":""}">${r.price_source==="product"?"商品页价格":"搜索页价格"}</span>${r.snapshot_meta?.detail_status==="zip_mismatch"?'<small class="table-date-zone">详情邮编不符</small>':""}${!r.snapshot_meta?.name?'<small class="table-date-zone">原快照标题未保存</small>':""}</td><td class="product-actions"><a class="row-action" data-detail="${esc(r.item_id)}" href="${dashboardRoutes.path("product",r.item_id)}">趋势 ↗</a>${vocLink(r.item_id)}</td>
-    </tr>`).join("")||`<tr><td colspan="11" class="muted">暂无匹配产品</td></tr>`}</tbody></table></div><div class="table-foot"><span>显示 ${visible.length} / ${filtered.length} 个产品 · 库存参考为页面可下单量。补采会按当前时间刷新库存参考</span><span><button class="row-action" id="table-prev" ${tablePage===1?"disabled":""}>← 上一页</button> &nbsp; ${tablePage} / ${pages} &nbsp; <button class="row-action" id="table-next" ${tablePage===pages?"disabled":""}>下一页 →</button></span></div>`;
+    <td><span class="badge ${r.price_source==="search"?"warn":""}">${r.price_source==="product"?deskText("商品页价格","Product page"):deskText("搜索页价格","Search results")}</span>${r.snapshot_meta?.detail_status==="zip_mismatch"?'<small class="table-date-zone">详情邮编不符</small>':""}${!r.snapshot_meta?.name?'<small class="table-date-zone">原快照标题未保存</small>':""}</td><td class="product-actions"><a class="row-action" data-detail="${esc(r.item_id)}" href="${dashboardRoutes.path("product",r.item_id)}">${deskText("趋势 ↗","Trends ↗")}</a>${vocLink(r.item_id)}</td>
+    </tr>`).join("")||`<tr><td colspan="11" class="muted">${deskText("暂无匹配产品","No matching products")}</td></tr>`}</tbody></table></div><div class="table-foot"><span>${deskText("显示 ","Showing ")}${visible.length} / ${filtered.length}${deskText(" 个产品 · 库存参考为页面可下单量。补采会按当前时间刷新库存参考"," products · Inventory shows the quantity available to order at the time of the last check.")}</span><span><button class="row-action" id="table-prev" ${tablePage===1?"disabled":""}>← ${deskText("上一页","Previous")}</button> &nbsp; ${tablePage} / ${pages} &nbsp; <button class="row-action" id="table-next" ${tablePage===pages?"disabled":""}>${deskText("下一页","Next")} →</button></span></div>`;
 }
 function bindTable(){
   globalThis.savedViews?.mount("overview",$("#product-table"),()=>{
@@ -872,9 +893,9 @@ async function refreshState(){
   keywordBatches.strip();
   const enabled=state.keywords.filter(k=>k.enabled).length;
   const collectAll=$("#collect-all");
-  collectAll.textContent=`采集全部启用词（${num(enabled)}）`;
+  collectAll.textContent=deskEn?`Collect active keywords (${num(enabled)})`:`采集全部启用词（${num(enabled)}）`;
   collectAll.disabled=!enabled;
-  $("#ranking-mode").textContent=state.settings.sort==="best_seller"?"Best Seller":"默认搜索";
+  $("#ranking-mode").textContent=state.settings.sort==="best_seller"?"Best Seller":deskText("默认搜索","Best Match");
   const waiting=state.runs.find(r=>r.status==="waiting");
   const nextVerification=waiting?await api("/api/runs/"+waiting.id):null;
   if(seq!==stateRequest)return;
@@ -894,7 +915,7 @@ async function loadDashboard(){
   if(!kid){
     dashboard=null;
     if(view==="product"){renderProduct();return;}
-    $("#view-content").innerHTML=(view==="overview"?keywordSearchPanel():"")+`<section class="panel empty"><div><div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="/assets/sidebar-icons.svg#keyword-overview"/></svg></div><h2>开始你的第一次市场观察</h2><p>在上方输入关键词开始搜索，或添加、导入关键词及保存网页。</p><button class="btn primary" id="empty-add">添加关键词</button> <button class="btn" id="empty-import">导入保存网页</button></div></section>`;
+    $("#view-content").innerHTML=(view==="overview"?keywordSearchPanel():"")+`<section class="panel empty"><div><div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="/assets/sidebar-icons.svg#keyword-overview"/></svg></div><h2>${deskText("开始你的第一次市场观察","Start tracking a keyword")}</h2><p>${deskText("在上方输入关键词开始搜索，或添加、导入关键词及保存网页。","Enter a keyword above or import a keyword list or saved pages.")}</p><button class="btn primary" id="empty-add">${deskText("添加关键词","Add keywords")}</button> <button class="btn" id="empty-import">${deskText("导入保存网页","Import pages")}</button></div></section>`;
     $("#view-content").insertAdjacentHTML("afterbegin",'<section class="panel wd-hub" id="watch-hub"></section>');
     watchDesk.mount();
     bindKeywordSearch();$("#empty-add").onclick=()=>setView("keywords");$("#empty-import").onclick=()=>openImport();return;
@@ -913,8 +934,48 @@ async function render(){
     return desk.mount(host);
   }
   if(view==="agent")await agentDesk.mount($("#view-content"));else if(view==="top100")await top100View.mount($("#view-content"));else if(view==="voc")await vocView.mount($("#view-content"),state.settings.site_host);else if(view==="wfs")wfsView.mount($("#view-content"));else if(view==="ads")await adsScenarioView.mount($("#view-content"));else if(["overview","product"].includes(view))await loadDashboard();else ({keywords:renderKeywords,jobs:renderJobs,settings:renderSettings,help:renderHelp})[view]();}
+function localizeDashboard(){
+  if(!deskEn)return;
+  const sidebar=$(".dashboard-sidebar");
+  $("nav",sidebar).setAttribute("aria-label","Main navigation");
+  for(const item of $$("[data-view]",sidebar)){
+    const label=labels[item.dataset.view];
+    $(".nav-label",item).textContent=label;
+    item.title=label;
+    item.setAttribute("aria-label",label);
+  }
+  $(".brand span:last-child",sidebar).firstChild.textContent="Walmart Research";
+  $(".nav-caption",sidebar).textContent="Manage";
+  $(".side-note .live-dot",sidebar).nextSibling.textContent="Snapshot history";
+  $(".side-note p",sidebar).textContent="Revisit the data behind each decision.";
+  $(".breadcrumb").firstChild.textContent="Workspace ";
+  $("#admin-link").textContent="Admin";
+  $("#logout").textContent="Sign out";
+  $("#import-open").textContent="↥ Import";
+  $("#collect-all").textContent="Collect active keywords";
+  $(".footer > span").textContent="Public pages and saved snapshots · USD";
+  $("#postal-footer").previousSibling.textContent="Time zone Asia/Shanghai · ";
+}
 function updateHeading(next){
-  const subtitles={
+  window.uiLanguage.switchLink($("#desk-language"));
+  const subtitles=deskEn ? {
+    overview:"Track rank, pricing, inventory and reviews across the first three pages of results.",
+    briefing:"Review daily risks, opportunities and the data behind each alert. Times are in Beijing time.",
+    reports:"Review, export and verify research findings alongside their sources.",
+    "voc-compare":"Compare negative reviews across products and read the original feedback.",
+    compare:"Compare prices, rankings, inventory and buyer feedback over time.",
+    opportunities:"Find products to investigate in keyword and Top 100 history.",
+    agent:"Choose a model and your research data to start a conversation.",
+    product:"Enter an Item ID to see changes in ranking, price, inventory and reviews.",
+    top100:"Save lists, refresh inventory and export products by snapshot.",
+    voc:"Explore ratings and original reviews to understand buyer feedback.",
+    wfs:"Estimate fulfillment, storage and referral fees using packaged dimensions.",
+    ads:"Compare budgets and profits for Walmart Connect ads.",
+    keywords:"Select multiple keywords to set their collection dates and times together.",
+    jobs:"Check progress, results and tasks that need your attention.",
+    settings:"Set the region, collection mode and listing date assumptions.",
+    help:"Learn how to use the dashboard and interpret its metrics."
+  } : {
     reports:"把调研结论和引用依据保存在一起，随时复核、导出。",
     briefing:"按北京时间汇总风险与机会，查看触发预警的采集记录。",
     "voc-compare":"并排查看竞品差评趋势，从买家原文找到值得优先改进的问题。",
@@ -932,10 +993,10 @@ function updateHeading(next){
     settings:"配置地区、采集模式与上架时间估算参数。",
     help:"了解使用步骤、采集范围和统计口径。"
   };
-  document.title=labels[next]+" - 沃尔玛调研";
+  document.title=labels[next]+deskText(" - 沃尔玛调研"," - Walmart Research");
   $("#main").dataset.activeView=next;
   $("#breadcrumb").textContent=labels[next];
-  $("#page-title").textContent=next==="top100"?"Walmart TOP100 榜单":labels[next];
+  $("#page-title").textContent=next==="top100"?deskText("Walmart TOP100 榜单","Walmart Top 100 lists"):labels[next];
   $("#page-subtitle").textContent=subtitles[next];
   $("#page-subtitle").removeAttribute("title");
 }
@@ -951,21 +1012,27 @@ function showRoute(){
     ask=document.createElement("button");
     ask.id="ask-agent";
     ask.className="btn";
-    ask.textContent="✧ 问 AI 助手";
+    ask.textContent=deskText("✧ 问 AI 助手","✧ Ask AI");
     $(".page-heading").insertBefore(ask,$(".heading-actions"));
     ask.onclick=()=>action(()=>agentDesk.drawer(agentHint()||{kind:view==="overview"?"keyword":view}));
     const toggle=document.createElement("button");
     toggle.id="agent-toggle";
     toggle.className="btn small";
-    toggle.setAttribute("aria-label","打开 AI 侧栏");
+    toggle.setAttribute("aria-label",deskText("打开 AI 侧栏","Open AI sidebar"));
     toggle.setAttribute("aria-expanded","false");
-    toggle.innerHTML='✧ <span>AI 助手</span>';
+    toggle.innerHTML="✧ <span>"+labels.agent+"</span>";
     $(".top-right").prepend(toggle);
     toggle.onclick=()=>action(()=>agentDesk.drawer());
   }
   $("#agent-toggle").hidden=view==="agent";
   globalThis.briefMail?.install();
   globalThis.lookupDesk?.install();
+  if(deskEn && $("#lookup-open")){
+    const lookup=$("#lookup-open");
+    lookup.title="Search, favorites and recent visits";
+    lookup.setAttribute("aria-label",lookup.title);
+    $("span",lookup).textContent="Search";
+  }
   globalThis.tableTools?.install();
   ask.hidden=!["overview","product","top100","voc"].includes(view);
   keywordBatches.strip();
@@ -1023,6 +1090,7 @@ function bindRouteLink(link){
   });
 }
 if(["/","/dashboard.html"].includes(location.pathname))history.replaceState(null,"","/overview");
+localizeDashboard();
 showRoute();
 $$("[data-view]").forEach(bindRouteLink);
 dashboardRoutes.link($(".dashboard-sidebar .brand"),()=>setView("overview"));
@@ -1096,11 +1164,11 @@ function renderVerificationBanner(){
   el.hidden=false;el.innerHTML=`<div><strong>${esc(info.title)} · ${esc(run.keyword)}</strong><p>${esc(info.reason)}</p><p>本次配送地区：<b>${esc(info.auto?"跟随网页地区":regionLabel(info.expected))}</b>。${info.auto?"无需设置为 90060。":"可在采集设置改为跟随网页地区。"}</p></div><div class="verification-actions"><button class="btn" id="banner-human">查看详情</button><button class="btn" id="banner-focus">显示采集标签页</button><button class="btn primary" id="banner-resume">重新检查，继续采集</button></div>`;
   $("#banner-human").onclick=()=>action(()=>showHuman(run.id));$("#banner-focus").onclick=()=>control(run.id,"focus");$("#banner-resume").onclick=()=>control(run.id,"resume");
 }
-function regionLabel(value){return value==="unknown"?"地区未知":value==="auto"||!value?"跟随网页地区":"邮编 "+value;}
+function regionLabel(value){return value==="unknown"?deskText("地区未知","Unknown ZIP"):value==="auto"||!value?deskText("跟随网页地区","Use page location"):deskText("邮编 ","ZIP ")+value;}
 function currentRegion(){
   if(state.settings.zip_mode==="fixed")return regionLabel(state.settings.zip_code);
   const context=dashboard?.keyword.id===kid&&dashboard.context.site_host===state.settings.site_host&&dashboard.context.sort===state.settings.sort?dashboard.context:null;
-  return context?.zip_code?"跟随网页 · "+regionLabel(context.zip_code)+(context.zip_code==="unknown"?"（仅本次快照）":""):"跟随网页地区";
+  return context?.zip_code?deskText("跟随网页 · ","Page · ")+regionLabel(context.zip_code)+(context.zip_code==="unknown"?deskText("（仅本次快照）"," (this snapshot)"):""):regionLabel("auto");
 }
 function waitingInfo(run){
   const detail=run.verification?run:verificationDetails?.id===run.id?verificationDetails:run;

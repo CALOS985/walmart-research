@@ -1,8 +1,15 @@
-# Walmart Research v2.3.66
+# Walmart Research v2.3.67
 
 [项目首页](../README.md) · [English](../README.en.md) · [五页产品指南（PDF）](Walmart-Research-Guide.pdf) · [完整功能指南](features.md) · [下载当前源码](https://github.com/CALOS985/walmart-research/archive/refs/heads/main.zip)
 
-**本次更新集中在产品导览和演示资料。** 主看板仍为 v2.3.66。现有部署无需迁移数据、升级服务或更换浏览器助手。
+[在线申请](https://wmtnb.com/login#register) · [下载正式发布包](https://github.com/CALOS985/walmart-research/releases/tag/v2.3.67)
+
+- **注册与语言**　保留邮箱验证和管理员审批。登录页可切换语言，英文还覆盖工作台导航、关键词总览的主要指标和趋势筛选。业务详情页和导出文件仍以中文为主。
+- **本地演示**　Windows x64 可解压双击启动。报告中心内置 Aster 模拟报告，点引用可回查排名与价格。正式站点不提供匿名工作台。
+- **自托管**　修正 Docker 构建目标，统一处理配置域名的大小写和默认端口。保留非默认端口校验。现有服务需要更新代码才会生效，浏览器助手仍为 v2.3.15。
+- **资料**　双语首页增加三段操作动图和路线图。[调研手记](research-notes.md)收录完整的业务案例。下方的原始表格、PDF 和包装计算仍采用 v2.3.66 的演示样本及估算口径。
+
+## v2.3.66 资料与案例
 
 ## 产品全景与开发者故事
 

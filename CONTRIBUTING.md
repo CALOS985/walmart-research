@@ -46,7 +46,13 @@ python -m pytest -q
 
 [Chromium extension checks](https://github.com/CALOS985/walmart-research/actions/workflows/extension-checks.yml) 覆盖六个场景，包括扩展安装和更新、暂停恢复与同步、关闭看板后的本机定时任务、TOP100 采集与导出、评论证据回查，以及内容过滤器开启时的广告测算。测试使用临时 SQLite 数据库和模拟页面，无需提供工作台账号。
 
-有仓库写权限的维护者可在 Actions 页面选择 **Run workflow** 手动运行。推送到主分支时，只有修改该工作流文件才会自动触发这组检查。要在本机复现，按上文安装完整 Chromium，具体用例见[工作流文件](.github/workflows/extension-checks.yml)。
+有仓库写权限的维护者可在 Actions 页面选择 **Run workflow** 手动运行。涉及扩展、服务端、前端、演示、依赖、测试或工作流的主分支推送和拉取请求会自动触发检查。要在本机复现，按上文安装完整 Chromium，具体用例见[工作流文件](.github/workflows/extension-checks.yml)。
+
+## 发布前检查
+
+- 运行 `python -m pytest -q tests/test_public_materials.py tests/test_demo_launcher.py tests/test_demo_report.py` 检查项目内链接、案例包、表格数据、演示启动和模拟报告。文档检查不访问外部服务。
+- 使用 [Windows 构建脚本](scripts/build_windows_demo.py)顶部的命令，在干净的 Windows x64 Python 3.12 环境重新构建本机演示包。发布前核对包内文件，确保只包含演示所需内容。
+- 在未使用真实凭据的环境验证 `docker compose config --quiet` 和 `docker compose build init`。参阅[部署指南](docs/self-hosting.md#服务器部署)。
 
 ## 反馈与提交
 

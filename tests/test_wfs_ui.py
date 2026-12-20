@@ -1,4 +1,5 @@
 import base64
+import random
 import socket
 import threading
 import time
@@ -16,8 +17,17 @@ from service.app import create_app
 @contextmanager
 def running_server(database_url):
     with socket.socket() as listener:
-        listener.bind(("127.0.0.1", 0))
-        origin = "http://127.0.0.1:" + str(listener.getsockname()[1])
+        # On some hosts bind(0) can choose ports Chromium blocks (e.g. 1723 or 6000).
+        # Keep the selected socket bound until Uvicorn takes it, even in parallel runs.
+        for attempt in range(32):
+            port = random.randrange(49152, 65536)
+            try:
+                listener.bind(("127.0.0.1", port))
+                break
+            except OSError:
+                if attempt == 31:
+                    raise
+        origin = f"http://127.0.0.1:{port}"
         app = create_app(database_url, origin)
         server = uvicorn.Server(uvicorn.Config(app, log_level="error"))
         thread = threading.Thread(target=lambda: server.run(sockets=[listener]), daemon=True)

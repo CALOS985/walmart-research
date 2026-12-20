@@ -1,9 +1,6 @@
 import json
 import os
 import re
-import socket
-import threading
-import time
 import uuid
 import zipfile
 from datetime import datetime, timedelta, timezone
@@ -11,39 +8,25 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
-import uvicorn
 from playwright.sync_api import expect, sync_playwright
 
 from service import VERSION, auth, browser as browser_service, database as db, research as r
-from service.app import create_app
+from test_wfs_ui import running_server
 from test_worker import search_html
 
 
 def test_browser_registration_admin_approval_and_dashboard(tmp_path,test_database_url,acknowledge_release,email_outbox):
-    with socket.socket() as s:
-        s.bind(("127.0.0.1",0))
-        port=s.getsockname()[1]
-    base=f"http://127.0.0.1:{port}"
-    app=create_app(test_database_url,base)
-    engine=app.state.engine
-    db.initialize(engine)
-    with engine.begin() as c:
-        c.execute(db.users.insert().values(id=str(uuid.uuid4()),username="owner",role="admin",enabled=True,
-            password_hash=auth.hash_password("ui-password-2026!"),created_at=auth.now(),
-            settings={**r.DEFAULTS, "site_host": "business.walmart.com"}))
-        c.execute(db.users.insert().values(id=str(uuid.uuid4()),username="legacy@163.com",role="user",enabled=True,
-            password_hash=auth.hash_password("ui-password-2026!"),created_at=auth.now(),settings=r.DEFAULTS))
-    server=uvicorn.Server(uvicorn.Config(app,host="127.0.0.1",port=port,log_level="error"))
-    thread=threading.Thread(target=server.run,daemon=True);thread.start()
-    for _ in range(100):
-        if server.started:
-            break
-        time.sleep(.1)
-    assert server.started
-    errors=[]
-    screenshots=Path(os.getenv("UI_SCREENSHOT_DIR",str(tmp_path)))
-    screenshots.mkdir(parents=True,exist_ok=True)
-    try:
+    with running_server(test_database_url) as (app, base):
+        engine = app.state.engine
+        with engine.begin() as c:
+            c.execute(db.users.insert().values(id=str(uuid.uuid4()),username="owner",role="admin",enabled=True,
+                password_hash=auth.hash_password("ui-password-2026!"),created_at=auth.now(),
+                settings={**r.DEFAULTS, "site_host": "business.walmart.com"}))
+            c.execute(db.users.insert().values(id=str(uuid.uuid4()),username="legacy@163.com",role="user",enabled=True,
+                password_hash=auth.hash_password("ui-password-2026!"),created_at=auth.now(),settings=r.DEFAULTS))
+        errors=[]
+        screenshots=Path(os.getenv("UI_SCREENSHOT_DIR",str(tmp_path)))
+        screenshots.mkdir(parents=True,exist_ok=True)
         with sync_playwright() as pw:
             browser=pw.chromium.launch(headless=True)
             admin_context=browser.new_context(viewport=dict(width=1440,height=1050))
@@ -364,5 +347,3 @@ def test_browser_registration_admin_approval_and_dashboard(tmp_path,test_databas
             expect(admin.get_by_role("cell",name="删除用户",exact=True)).to_be_visible()
             assert not errors,errors
             browser.close()
-    finally:
-        server.should_exit=True;thread.join(timeout=10)

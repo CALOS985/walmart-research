@@ -1,0 +1,16 @@
+.top-right #desk-language {
+  flex: none;
+  white-space: nowrap;
+  color: #006d67;
+  text-decoration: none;
+}
+html:lang(en) .dashboard-sidebar .brand span:last-child { font-size: 16px; }
+html:lang(en) .overview-trend .metric-tabs { display: flex; flex-wrap: wrap; }
+html:lang(en) .overview-trend .metric-tabs button { white-space: nowrap; }
+@media (max-width: 1160px) {
+  .topbar:has(#desk-language) .top-right { flex-wrap: wrap; justify-content: flex-end; }
+  .topbar:has(#desk-language) { height: auto; min-height: 52px; padding-block: 8px; }
+}
+@media (max-width: 660px) {
+  html:lang(en) .heading-actions .btn { white-space: normal; }
+}

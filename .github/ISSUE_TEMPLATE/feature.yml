@@ -1,0 +1,18 @@
+name: 调研需求 / Feature request
+description: 说说你想用哪项数据做什么决定。
+title: "[Feature] "
+body:
+  - type: textarea
+    id: decision
+    attributes:
+      label: 你要做什么决定？ / What decision are you making?
+      placeholder: "例如，比较同一个关键词下三人沙发的自然位次，排除双人款。"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 哪个步骤最费时间？ / Where do you lose time?
+      description: 请用虚构样本说明希望看到的字段或操作。Use fictional data only.
+    validations:
+      required: true

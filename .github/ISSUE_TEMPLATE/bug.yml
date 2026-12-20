@@ -1,0 +1,26 @@
+name: 使用问题 / Bug report
+description: 提供最短复现步骤和预期结果。请勿公开账号、密钥或真实业务数据。
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "公开讨论请使用模拟数据。安全与隐私问题请通过 README 的联系方式私下反馈。Never include credentials or real customer data."
+  - type: input
+    id: environment
+    attributes:
+      label: 版本和环境 / Version and environment
+      placeholder: "v2.3.67 · Windows 11 · Chrome · 本地演示"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 预期与实际结果 / Expected and actual behavior
+    validations:
+      required: true

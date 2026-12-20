@@ -238,7 +238,7 @@ dialog::backdrop { background: #091e3080; }
     padding: 16px 14px 90px;
     border-radius: 12px;
     background: linear-gradient(#17394a, #17394a 34%, transparent 65%),
-                #102c3b url("/assets/observatory.svg?v=2.3.66") center bottom / 100% auto no-repeat;
+                #102c3b url("/assets/observatory.svg?v=2.3.67") center bottom / 100% auto no-repeat;
     box-shadow: inset 0 0 0 1px #ffffff0d;
   }
 }
@@ -513,7 +513,7 @@ main { padding: 23px var(--gutter) 0; max-width: 1680px; }
 .feature-metrics span { font-size: 12px; margin-bottom: 3px; color: var(--muted); }
 .feature-metrics strong { font-size: 18px; }
 .feature-footer { font-size: 11px; margin-top: auto; padding-top: 12px; }
-.feature-footer .btn { color: #006a63; background: #f1faf8; border-color: #cbe6e1; margin-top: 10px; }
+.feature-footer .btn { display: flex; align-items: center; justify-content: center; color: #006a63; background: #f1faf8; border-color: #cbe6e1; margin-top: 10px; }
 .star, .feature-metrics strong.star { color: #a0690e; }
 .table-tools { flex-wrap: wrap; max-width: 100%; gap: 8px; }
 .table-tools .input { width: auto; }

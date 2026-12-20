@@ -23,16 +23,16 @@ const historyRange = (() => {
   function label(range){
     const {start,end} = range;
     if(start===end) return start;
-    return start+" 至 "+(start.slice(0,4)===end.slice(0,4)?end.slice(5):end);
+    return start+deskText(" 至 "," to ")+(start.slice(0,4)===end.slice(0,4)?end.slice(5):end);
   }
 
   function button(value){
     const range = parse(value);
-    return `<button type="button" id="custom-period" class="${range?"active":""}" aria-label="自定义时间"
-        aria-haspopup="dialog" aria-expanded="false" aria-pressed="${!!range}" title="${range?label(range)+"（北京时间）":"按起止日期筛选"}">
+    return `<button type="button" id="custom-period" class="${range?"active":""}" aria-label="${deskText("自定义时间","Custom range")}"
+        aria-haspopup="dialog" aria-expanded="false" aria-pressed="${!!range}" title="${range?label(range)+deskText("（北京时间）"," (Beijing time)"):deskText("按起止日期筛选","Filter by dates")}">
       <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
         <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/>
-      </svg>自定义时间${range?`<span>${label(range)}</span>`:""}
+      </svg>${deskText("自定义时间","Custom range")}${range?`<span>${label(range)}</span>`:""}
       <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
     </button>`;
   }
@@ -43,32 +43,32 @@ const historyRange = (() => {
     const panel = document.createElement("section");
     panel.id = "history-calendar";
     panel.setAttribute("role","dialog");
-    panel.setAttribute("aria-label","自定义时间");
+    panel.setAttribute("aria-label",deskText("自定义时间","Custom range"));
     panel.innerHTML = `
-      <header><strong>自定义时间</strong><span>北京时间 · 含起止日</span></header>
+      <header><strong>${deskText("自定义时间","Custom range")}</strong><span>${deskText("北京时间 · 含起止日","Beijing time · Inclusive")}</span></header>
       <div class="range-fields">
-        <label>开始日期<input type="date" id="range-start" min="${firstDay}" max="${last}" value="${current?.start||""}"></label>
-        <label>结束日期<input type="date" id="range-end" min="${firstDay}" max="${last}" value="${current?.end||""}"></label>
+        <label>${deskText("开始日期","Start date")}<input type="date" id="range-start" min="${firstDay}" max="${last}" value="${current?.start||""}"></label>
+        <label>${deskText("结束日期","End date")}<input type="date" id="range-end" min="${firstDay}" max="${last}" value="${current?.end||""}"></label>
       </div>
       <div class="range-shortcuts">
-        <button type="button" data-shortcut="today">今天</button>
-        <button type="button" data-shortcut="yesterday">昨天</button>
-        <button type="button" data-shortcut="week">本周</button>
-        <button type="button" data-shortcut="month">本月</button>
-        <button type="button" data-shortcut="prior">上月</button>
+        <button type="button" data-shortcut="today">${deskText("今天","Today")}</button>
+        <button type="button" data-shortcut="yesterday">${deskText("昨天","Yesterday")}</button>
+        <button type="button" data-shortcut="week">${deskText("本周","This week")}</button>
+        <button type="button" data-shortcut="month">${deskText("本月","This month")}</button>
+        <button type="button" data-shortcut="prior">${deskText("上月","Last month")}</button>
       </div>
       <div class="range-navigation">
-        <button type="button" id="range-prev" aria-label="上个月">‹</button>
-        <select id="range-year" aria-label="年份"></select>
-        <select id="range-month" aria-label="月份"></select>
-        <button type="button" id="range-next" aria-label="下个月">›</button>
+        <button type="button" id="range-prev" aria-label="${deskText("上个月","Previous month")}">‹</button>
+        <select id="range-year" aria-label="${deskText("年份","Year")}"></select>
+        <select id="range-month" aria-label="${deskText("月份","Month")}"></select>
+        <button type="button" id="range-next" aria-label="${deskText("下个月","Next month")}">›</button>
       </div>
-      <div class="range-week" aria-hidden="true">${[..."一二三四五六日"].map(d=>`<span>${d}</span>`).join("")}</div>
-      <div class="range-days" role="group" aria-label="选择日期"></div>
+      <div class="range-week" aria-hidden="true">${(deskEn?["Mo","Tu","We","Th","Fr","Sa","Su"]:[..."一二三四五六日"]).map(d=>`<span>${d}</span>`).join("")}</div>
+      <div class="range-days" role="group" aria-label="${deskText("选择日期","Select dates")}"></div>
       <footer>
         <span id="range-status" role="status"></span>
-        <button type="button" class="btn small" id="range-cancel">取消</button>
-        <button type="button" class="btn small primary" id="range-apply">应用</button>
+        <button type="button" class="btn small" id="range-cancel">${deskText("取消","Cancel")}</button>
+        <button type="button" class="btn small primary" id="range-apply">${deskText("应用","Apply")}</button>
       </footer>`;
     trigger.closest(".range").after(panel);
     trigger.setAttribute("aria-expanded","true");
@@ -130,22 +130,22 @@ const historyRange = (() => {
 
     function draw(focusDay){
       const a = start.value, b = end.value;
-      const error = start.validity.badInput || end.validity.badInput ? "请填写完整日期" :
-        a>last || b>last ? "日期不能晚于今天" :
-        (a && !valid(a)) || (b && !valid(b)) ? "日期无效" : a && b && a>b ? "结束日期早于开始日期" : "";
+      const error = start.validity.badInput || end.validity.badInput ? deskText("请填写完整日期","Enter full dates") :
+        a>last || b>last ? deskText("日期不能晚于今天","No future dates") :
+        (a && !valid(a)) || (b && !valid(b)) ? deskText("日期无效","Invalid date") : a && b && a>b ? deskText("结束日期早于开始日期","End precedes start") : "";
       save.disabled = !!error || !a || !b;
       status.classList.toggle("range-invalid",!!error);
-      status.textContent = error || (!a?"请选择开始日期":!b?"请选择结束日期，可选同一天":`已选 ${(Date.parse(b)-Date.parse(a))/dayMs+1} 天`);
+      status.textContent = error || (!a?deskText("请选择开始日期","Select a start date"):!b?deskText("请选择结束日期，可选同一天","Select an end date"):deskEn?`Days selected · ${(Date.parse(b)-Date.parse(a))/dayMs+1}`:`已选 ${(Date.parse(b)-Date.parse(a))/dayMs+1} 天`);
       const year = Number(month.slice(0,4)), maxYear = Number(last.slice(0,4));
       // The date fields can also navigate directly to older years.
       const years = Array.from({length:31},(_,i)=>maxYear-i);
       if(year<years.at(-1)) years.push(year);
       yearBox.innerHTML = years.map(y=>{
-        return `<option value="${String(y).padStart(4,"0")}" ${year===y?"selected":""}>${y} 年</option>`;
+        return `<option value="${String(y).padStart(4,"0")}" ${year===y?"selected":""}>${y}${deskText(" 年","")}</option>`;
       }).join("");
       monthBox.innerHTML = Array.from({length:12},(_,i)=>{
         const m = pad(i+1);
-        return `<option value="${m}" ${m===month.slice(5)?"selected":""} ${month.slice(0,5)+m>monthOf(last)?"disabled":""}>${i+1} 月</option>`;
+        return `<option value="${m}" ${m===month.slice(5)?"selected":""} ${month.slice(0,5)+m>monthOf(last)?"disabled":""}>${deskEn?["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][i]:i+1+" 月"}</option>`;
       }).join("");
       find("#range-prev").disabled = month===monthOf(firstDay);
       find("#range-next").disabled = month===monthOf(last);

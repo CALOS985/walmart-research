@@ -3,7 +3,7 @@ import json
 import random
 from datetime import datetime, timedelta, timezone
 
-from service import imports, voc
+from service import agent, auth, imports, reports, voc
 
 
 def thumbnail(i):
@@ -144,8 +144,33 @@ def review_sample(i):
     return {"product": {"name": TITLES[i], "item_id": item_id(i)}, "reviews": samples}
 
 
+def _sample_report(c, uid):
+    """Save a worked example with a real citation to the imported fixture. No model calls."""
+    source = agent.preview(c, uid, {"kind": "product", "id": item_id(0), "site_host": "www.walmart.com"})
+    rows = "\n".join(
+        f"| 第 {day + 1} 次 | ${listing(0, day)['price']:.2f} | 第 {RANKINGS[0][day]} 名 |"
+        for day in (0, 9, 10, 13)
+    )
+    answer = f"""## 先看降价之前
+首次看到降价前，Aster 的展示排名已从第 11 升到第 4，提升了 7 位。[1]
+
+| 观测次序 | 页面价格 | 展示排名 |
+| --- | --- | --- |
+{rows}
+
+## 下一步
+首次观察到降价时，展示排名反而回落了 1 位。仅凭这组记录，不能判断降价带来了多少提升。[1]
+- 暂缓跟价，继续跟踪自然排名，单独检查广告位的变化。
+- 按同一邮编和排序复查价格，记录下一次促销时间。"""
+    reports._save(
+        c, uid, reports._key(uid, "demo/aster"), "Aster 沙发的排名提升发生在降价前吗？", "competition",
+        "对照 14 次观测，说明排名和价格变化的先后顺序，列出下一步行动。",
+        answer, auth.now(), "模拟报告 · 未调用模型", [source],
+    )
+
+
 def seed(c, user):
-    """Load 14 complete search snapshots and 432 fictional reviews via the regular importers."""
+    """Import 14 complete snapshots and 432 fictional reviews, then link a sample report."""
     now = datetime.now(timezone(timedelta(hours=8)))
     for day in range(14):
         timestamp = now - timedelta(days=13 - day)
@@ -155,3 +180,4 @@ def seed(c, user):
         voc.import_files(c, user["id"], {
             "item_id": item_id(i), "files": [{"name": "review.json", "content": data}],
         })
+    _sample_report(c, user["id"])

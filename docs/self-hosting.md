@@ -66,14 +66,15 @@ python3.12 -m venv .venv
 ```bash
 python3 configure.py --domain research.example.com
 docker compose config --quiet
-docker compose build web
+docker compose build init
 docker compose up -d
 docker compose ps -a
 docker compose exec web python -m service.manage create-admin --username demo_admin
 ```
 
 - `configure.py` 仅首次运行，生成私有 `.env`，包含域名、随机数据库密码和模型加密密钥。已有 `.env` 时直接复用。请单独备份此文件，丢失加密密钥会影响已保存模型渠道的读取。
-- `init` 建表后正常退出，状态应为 `Exited (0)`。待 `web`、`worker`、`db`、`proxy` 启动后，打开自己域名下的 `/health` 和 `/login`。排查问题可运行 `docker compose logs --tail=80 web worker`。
+- `init`、`web` 和 `worker` 共用同一个应用镜像，构建配置写在 `init` 下。启动后，`init` 建表并退出，状态应为 `Exited (0)`。待 `web`、`worker`、`db`、`proxy` 启动后，打开自己域名下的 `/health` 和 `/login`。排查问题可运行 `docker compose logs --tail=80 web worker`。
+- 手动配置 `PUBLIC_URL` 时，请用浏览器访问的完整根地址，公网使用 HTTPS，不带路径、账号、查询参数或片段。服务会把 `https://Research.Example.com:443/` 统一为 `https://research.example.com`。若使用 `:8443` 等非默认端口，请在地址和反向代理转发的 `Host` 中都保留端口。
 - 数据库存放在 Docker 的 `sql_data` 命名卷中。停机可用 `docker compose stop`，重新启动用 `docker compose up -d`。不要用 `docker compose down -v` 停机，该命令会删除数据卷。升级前应另做数据库备份。
 
 ## 连接采集助手
@@ -92,6 +93,8 @@ docker compose exec web python -m service.manage create-admin --username demo_ad
 手动采集时保持看板打开。定时采集还需在「关键词与定时任务」启用本机定时采集，保持浏览器运行和账号登录。worker 负责任务调度，网页由本机浏览器读取。遇到验证时可点「显示采集标签页」，人工处理后再继续。
 
 **更换域名、协议或端口后**，从新地址重新下载、解压并重新加载扩展，再刷新网页。
+
+**同时使用在线版和自托管版时**，请为两个站点各建一个 Chrome 或 Edge 个人资料，分别登录对应站点并安装该站点提供的助手。两份助手的扩展 ID 相同，但绑定的工作台地址不同。在同一份浏览器个人资料里切换助手，可能导致另一个站点无法连接。
 
 ## 邮箱与账号
 

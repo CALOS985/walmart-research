@@ -1,7 +1,7 @@
 "use strict";
 // Account-owned favorites. Only the explicit product path contains an Item ID.
 globalThis.watchDesk=(()=>{
-  const labels={mine:"自家",rival:"竞品",candidate:"候选"};
+  const labels=window.uiLanguage.english?{mine:"Mine",rival:"Competitor",candidate:"Candidate"}:{mine:"自家",rival:"竞品",candidate:"候选"};
   const consumer="www.walmart.com", business="business.walmart.com";
   let data=null, items=[], index=new Map(), tab="new", kind="", group="", filter="", page=1, selectedEvent="";
   let seq=0,pending=false,stale=true,failed=false,collapsed=false,working=false;
@@ -13,14 +13,14 @@ globalThis.watchDesk=(()=>{
   const newDay=()=>!!data&&data.date!==captureDate(new Date());
   function star(id,name,host,large=false){
     const found=find(host,id);
-    return `<button type="button" class="${large?"btn":"row-action"} wd-star" data-watch-item="${esc(id)}" data-watch-host="${esc(host)}" data-watch-name="${esc(name||"")}" aria-pressed="${!!found}" aria-label="${found?"编辑关注":"关注商品"} ${esc(id)}">${found?"★ 已关注":"☆ 关注"}</button>`;
+    return `<button type="button" class="${large?"btn":"row-action"} wd-star" data-watch-item="${esc(id)}" data-watch-host="${esc(host)}" data-watch-name="${esc(name||"")}" aria-pressed="${!!found}" aria-label="${found?deskText("编辑关注","Edit watch"):deskText("关注商品","Watch product")} ${esc(id)}">${found?deskText("★ 已关注","★ Watching"):deskText("☆ 关注","☆ Watch")}</button>`;
   }
   function syncStars(){
     for(const el of $$("[data-watch-item]")){
       const yes=!!find(el.dataset.watchHost,el.dataset.watchItem);
-      el.textContent=yes?"★ 已关注":"☆ 关注";
+      el.textContent=yes?deskText("★ 已关注","★ Watching"):deskText("☆ 关注","☆ Watch");
       el.setAttribute("aria-pressed",String(yes));
-      el.setAttribute("aria-label",(yes?"编辑关注 ":"关注商品 ")+el.dataset.watchItem);
+      el.setAttribute("aria-label",(yes?deskText("编辑关注 ","Edit watch "):deskText("关注商品 ","Watch product "))+el.dataset.watchItem);
     }
   }
   function accept(result){
@@ -131,37 +131,37 @@ globalThis.watchDesk=(()=>{
     const list=items.filter(x=>(!kind||kind===x.kind)&&(!group||group===x.group)&&[x.name,x.item_id,x.note,x.group].join(" ").toLowerCase().includes(filter.trim().toLowerCase()));
     const options=(values,current)=>values.map(([id,label])=>`<option value="${esc(id)}" ${id===current?"selected":""}>${esc(label)}</option>`).join("");
     return `<div class="wd-actions wd-filter">
-      <input class="input" type="search" id="wd-search" value="${esc(filter)}" placeholder="搜索名称、编号或备注" aria-label="搜索关注商品">
-      <select class="input" id="wd-category" aria-label="按商品类型筛选"><option value="">全部类型</option>${options(Object.entries(labels),kind)}</select>
-      <select class="input" id="wd-group" aria-label="按分组筛选"><option value="">全部分组</option>${options(groupNames().map(g=>[g,g]),group)}</select>
-      <button type="button" class="btn small" data-add-watch>＋ 关注商品</button></div>`+
+      <input class="input" type="search" id="wd-search" value="${esc(filter)}" placeholder="${deskText("搜索名称、编号或备注","Search name, ID or note")}" aria-label="${deskText("搜索关注商品","Search watchlist")}">
+      <select class="input" id="wd-category" aria-label="${deskText("按商品类型筛选","Filter by type")}"><option value="">${deskText("全部类型","All types")}</option>${options(Object.entries(labels),kind)}</select>
+      <select class="input" id="wd-group" aria-label="${deskText("按分组筛选","Filter by group")}"><option value="">${deskText("全部分组","All groups")}</option>${options(groupNames().map(g=>[g,g]),group)}</select>
+      <button type="button" class="btn small" data-add-watch>${deskText("＋ 关注商品","+ Watch product")}</button></div>`+
       paginate(list,x=>`<div class="wd-favorite">
-        <span class="wd-chip ${esc(x.kind)}">${labels[x.kind]}</span><span class="wd-name"><strong>${esc(x.name)}</strong><small>${siteName(x.site_host)} · ${esc(x.item_id)} · ${esc(x.group||"未分组")}</small></span>
+        <span class="wd-chip ${esc(x.kind)}">${labels[x.kind]}</span><span class="wd-name"><strong>${esc(x.name)}</strong><small>${siteName(x.site_host)} · ${esc(x.item_id)} · ${esc(x.group||deskText("未分组","Ungrouped"))}</small></span>
         <span class="wd-note">${esc(x.note||"")}</span>
-        <div class="wd-actions"><a class="row-action" data-wd-product="${x.site_host}" href="/product/${x.item_id}">产品追踪 ↗</a>${star(x.item_id,x.name,x.site_host)}</div></div>`,
-        items.length?"没有符合筛选条件的商品。":"在商品列表点击「☆ 关注」，或在这里添加 Item ID。");
+        <div class="wd-actions"><a class="row-action" data-wd-product="${x.site_host}" href="/product/${x.item_id}">${deskText("产品追踪 ↗","Track product ↗")}</a>${star(x.item_id,x.name,x.site_host)}</div></div>`,
+        items.length?deskText("没有符合筛选条件的商品。","No products match the filters."):deskText("在商品列表点击「☆ 关注」，或在这里添加 Item ID。","Click ☆ Watch in a product list or add an Item ID here."));
   }
   function paginate(rows,render,empty){
     if(!rows.length)return `<div class="wd-empty">${empty}</div>`;
     const size=8,max=Math.ceil(rows.length/size);
     page=Math.min(page,max);
-    return rows.slice((page-1)*size,page*size).map(render).join("")+(max>1?`<div class="wd-actions wd-pager"><button class="row-action" data-step="-1" ${page===1?"disabled":""}>上一页</button> ${page} / ${max} <button class="row-action" data-step="1" ${page===max?"disabled":""}>下一页</button></div>`:"");
+    return rows.slice((page-1)*size,page*size).map(render).join("")+(max>1?`<div class="wd-actions wd-pager"><button class="row-action" data-step="-1" ${page===1?"disabled":""}>${deskText("上一页","Previous")}</button> ${page} / ${max} <button class="row-action" data-step="1" ${page===max?"disabled":""}>${deskText("下一页","Next")}</button></div>`:"");
   }
   function paint(){
     const box=$("#watch-hub");
     if(!box)return;
     if(!data){
-      box.innerHTML=failed?'<div class="wd-empty">关注列表暂时无法加载。<button class="row-action" data-refresh>重新加载</button></div>':'<div class="wd-empty">正在读取今日关注…</div>';
+      box.innerHTML=failed?`<div class="wd-empty">${deskText("关注列表暂时无法加载。","Watchlist unavailable. ")}<button class="row-action" data-refresh>${deskText("重新加载","Retry")}</button></div>`:`<div class="wd-empty">${deskText("正在读取今日关注…","Loading watchlist…")}</div>`;
       box.onclick=e=>{if(e.target.closest("[data-refresh]")&&!pending)load();};
       return;
     }
     const events=data.events;
-    const tabs=[["new","待查看"],["read","已查看"],["snoozed","已静音"],["items","我的关注"]];
+    const tabs=[["new",deskText("待查看","Unread")],["read",deskText("已查看","Read")],["snoozed",deskText("已静音","Muted")],["items",deskText("我的关注","Watching")]];
     const count=t=>t==="items"?items.length:events.filter(e=>e.status===t).length;
-    const empty=tab==="new"?items.length?"今日暂无待查看提醒。变化以已保存的可比快照为准。":"从关键词表或 TOP100 关注商品，查看排名、降价和进出榜提醒。":tab==="read"?"今天还没有已查看的提醒。":"今天没有已静音的提醒。";
+    const empty=tab==="new"?items.length?deskText("今日暂无待查看提醒。变化以已保存的可比快照为准。","No unread alerts today. Changes use comparable snapshots."):deskText("从关键词表或 TOP100 关注商品，查看排名、降价和进出榜提醒。","Watch products from keyword or Top 100 lists to see changes in rank, price and visibility."):tab==="read"?deskText("今天还没有已查看的提醒。","No alerts read today."):deskText("今天没有已静音的提醒。","No alerts muted today.");
     box.innerHTML=`<div class="wd-head">
-      <div class="wd-actions"><h2>今日关注</h2><span class="wd-caption">${esc(data.date)} · 北京时间 · ${data.latest_at?"关键词最近完整采集 "+date(data.latest_at):"暂无完整关键词快照"}</span></div>
-      <div class="wd-actions"><button type="button" class="row-action" data-briefing>经营简报 →</button><button type="button" class="row-action" data-refresh>↻ 刷新</button><button type="button" class="row-action" aria-expanded="${!collapsed}" data-collapse>${collapsed?"展开":"收起"}</button></div>
+      <div class="wd-actions"><h2>${deskText("今日关注","Watchlist")}</h2><span class="wd-caption">${esc(data.date)} · ${deskText("北京时间","Beijing time")} · ${data.latest_at?deskText("关键词最近完整采集 ","Last complete snapshot ")+date(data.latest_at):deskText("暂无完整关键词快照","No complete snapshots")}</span></div>
+      <div class="wd-actions"><button type="button" class="row-action" data-briefing>${deskText("经营简报 →","Daily briefing →")}</button><button type="button" class="row-action" data-refresh>${deskText("↻ 刷新","↻ Refresh")}</button><button type="button" class="row-action" aria-expanded="${!collapsed}" data-collapse>${collapsed?deskText("展开","Expand"):deskText("收起","Collapse")}</button></div>
       </div><div class="wd-tabs">${tabs.map(([v,label])=>`<button type="button" data-wd-tab="${v}" aria-pressed="${v===tab&&!collapsed}">${label} <b>${count(v)}</b></button>`).join("")}</div>
       ${failed?'<div class="wd-empty">未能刷新，暂时显示上次结果。</div>':""}
       ${collapsed?"":tab==="items"?favorites():paginate(events.filter(e=>e.status===tab),eventRow,empty)}`;

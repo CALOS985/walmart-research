@@ -12,6 +12,7 @@ from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.exc import IntegrityError
 
 from . import VERSION, auth, browser, database as db, email_auth, imports, research as r, scheduling, top100, top100_batch, voc, voc_models, voc_reports
+from .public_url import normalize_public_url
 from .voc_engine import ai as voc_ai, extract as voc_extract
 from . import keyword_batch, watch, workspace
 
@@ -19,13 +20,14 @@ STATIC = Path(__file__).resolve().parents[1] / "static"
 
 
 def create_app(database_url=None, public_url=None, registration=None):
-    engine = db.make_engine(database_url or db.DATABASE_URL)
-    public_url = (public_url or os.getenv("PUBLIC_URL", "http://127.0.0.1:4200")).rstrip("/")
+    if public_url is None:
+        public_url = os.getenv("PUBLIC_URL", "http://127.0.0.1:4200")
+    try:
+        public_url = normalize_public_url(public_url)
+    except ValueError as exc:
+        raise RuntimeError(str(exc)) from exc
     address = urlsplit(public_url)
-    if address.scheme not in ["http", "https"] or not address.netloc or address.path or address.username:
-        raise RuntimeError("PUBLIC_URL 须为网站的完整根地址。")
-    if address.scheme != "https" and address.hostname not in ["127.0.0.1", "localhost", "testserver"]:
-        raise RuntimeError("公网部署必须使用 HTTPS PUBLIC_URL。")
+    engine = db.make_engine(database_url or db.DATABASE_URL)
     registration = registration if registration is not None else os.getenv("REGISTRATION_ENABLED", "true").lower() == "true"
     smtp = email_auth.SMTPConfig.from_env()
 

@@ -1,44 +1,26 @@
-import socket
-import threading
-import time
 import uuid
 
-import uvicorn
 from playwright.sync_api import TimeoutError as PlaywrightTimeout, expect, sync_playwright
 
 from service import auth, database as db, research as r
-from service.app import create_app
+from test_wfs_ui import running_server
 
 
 def test_empty_product_input_and_shared_browser_account_switch(test_database_url, acknowledge_release):
-    with socket.socket() as sock:
-        sock.bind(("127.0.0.1", 0))
-        port = sock.getsockname()[1]
-    base = f"http://127.0.0.1:{port}"
-    app = create_app(test_database_url, base)
-    engine = app.state.engine
-    db.initialize(engine)
-    password, private_id = "privacy-test-password!", "880011002233"
-    with engine.begin() as c:
-        for name, iid in [("alice", private_id), ("bob", "880011002244")]:
-            uid = str(uuid.uuid4())
-            c.execute(db.users.insert().values(id=uid, username=name, role="user", enabled=True,
-                password_hash=auth.hash_password(password), created_at=auth.now(), settings=r.DEFAULTS))
-            key, _ = r.ensure_keyword(c, uid, "bed")
-            rid = r.enqueue(c, uid, [key], r.settings(r.DEFAULTS), source="import")[0]
-            r.save_search(c, uid, rid, dict(kind="search", site_host=r.HOSTS[0], keyword="bed", sort="best_seller",
-                page=1, max_page=1, zip_code="90060", rows=[dict(item_id=iid, name=name+" confidential product", price=29)]))
-            r.finish(c, uid, r.load_run(c, uid, rid), "completed")
-    server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="error"))
-    thread = threading.Thread(target=server.run, daemon=True)
-    thread.start()
-    for _ in range(100):
-        if server.started:
-            break
-        time.sleep(.1)
-    assert server.started
-    errors = []
-    try:
+    with running_server(test_database_url) as (app, base):
+        engine = app.state.engine
+        password, private_id = "privacy-test-password!", "880011002233"
+        with engine.begin() as c:
+            for name, iid in [("alice", private_id), ("bob", "880011002244")]:
+                uid = str(uuid.uuid4())
+                c.execute(db.users.insert().values(id=uid, username=name, role="user", enabled=True,
+                    password_hash=auth.hash_password(password), created_at=auth.now(), settings=r.DEFAULTS))
+                key, _ = r.ensure_keyword(c, uid, "bed")
+                rid = r.enqueue(c, uid, [key], r.settings(r.DEFAULTS), source="import")[0]
+                r.save_search(c, uid, rid, dict(kind="search", site_host=r.HOSTS[0], keyword="bed", sort="best_seller",
+                    page=1, max_page=1, zip_code="90060", rows=[dict(item_id=iid, name=name+" confidential product", price=29)]))
+                r.finish(c, uid, r.load_run(c, uid, rid), "completed")
+        errors = []
         with sync_playwright() as pw:
             browser = pw.chromium.launch(headless=True)
             context = browser.new_context()
@@ -123,6 +105,3 @@ def test_empty_product_input_and_shared_browser_account_switch(test_database_url
             second.wait_for_url(base+"/login")
             assert not errors, errors
             browser.close()
-    finally:
-        server.should_exit = True
-        thread.join(timeout=10)

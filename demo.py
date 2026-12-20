@@ -4,7 +4,9 @@ import os
 from pathlib import Path
 import secrets
 import socket
+import sys
 from tempfile import TemporaryDirectory
+from threading import Thread
 import uuid
 
 import uvicorn
@@ -18,7 +20,20 @@ OFFLINE_COLLECTOR = """
 (() => {
   const notice = document.createElement("p");
   notice.className = "notice";
-  notice.textContent = "本地演示 · 14 天沙发行情与 432 条评论均为虚构数据。采集、发信和在线 AI 已关闭，退出程序后数据清除。";
+  const access = document.createElement("a");
+  access.target = "_blank";
+  access.rel = "noreferrer noopener";
+  function renderNotice() {
+    const en = document.documentElement.lang === "en";
+    access.href = en ? "https://wmtnb.com/login?lang=en#register" : "https://wmtnb.com/login#register";
+    access.textContent = en ? "Request access ↗" : "申请正式账号 ↗";
+    notice.replaceChildren(en
+      ? "Local demo · 14 days of sample sofa data and 432 fictional reviews. Collection, email and online AI are off. Data is cleared when you exit. "
+      : "本地演示 · 14 天沙发行情与 432 条评论均为虚构数据。采集、发信和在线 AI 已关闭，退出程序后数据清除。 ",
+      access);
+  }
+  renderNotice();
+  new MutationObserver(renderNotice).observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
   document.querySelector(".page-heading").after(notice);
   const offline = async () => { throw Error("演示模式已关闭在线采集，请浏览现有样本。"); };
   globalThis.browserCollector = {
@@ -66,7 +81,7 @@ def prepare(directory, origin, port):
         nonlocal ticket
         # No await between checking and consuming this single-use ticket.
         if not ticket or not secrets.compare_digest(code.encode(), ticket.encode()):
-            raise HTTPException(410, "演示链接已使用或失效。请重新启动 demo.py 获取新链接。")
+            raise HTTPException(410, "演示链接已使用或失效。请重新启动演示程序获取新链接。")
         ticket = None
         with engine.begin() as c:
             token, _ = auth.issue_session(c, user)
@@ -100,9 +115,42 @@ def prepare(directory, origin, port):
     return app, f"{origin}/demo/open/{ticket}"
 
 
+class DemoServer(uvicorn.Server):
+    """Only offer the one-time URL after the loopback listener is ready."""
+
+    def __init__(self, config, url, packaged, no_browser):
+        super().__init__(config)
+        self.demo_url = url
+        self.packaged = packaged
+        self.no_browser = no_browser
+
+    async def startup(self, sockets=None):
+        await super().startup(sockets=sockets)
+        if not self.started:
+            return
+        print("\n打开以下一次性链接进入沙发调研演示，无需注册或输入密码。")
+        print(self.demo_url, flush=True)
+        print("请勿分享此链接。按 Ctrl+C 停止演示并清除临时数据。\n", flush=True)
+        if not self.packaged:
+            return
+        if not self.no_browser:
+            try:
+                os.startfile(self.demo_url)
+            except OSError:
+                print("未能自动打开默认浏览器，请复制上方链接打开。", flush=True)
+        print("按回车键也可停止演示并退出。", flush=True)
+        Thread(target=self.wait_for_enter, daemon=True).start()
+
+    def wait_for_enter(self):
+        if sys.stdin and sys.stdin.readline():
+            self.should_exit = True
+
+
 def main():
+    packaged = getattr(sys, "frozen", False) and sys.platform == "win32"
     parser = argparse.ArgumentParser(description="临时沙发调研演示，仅在本机运行。")
-    parser.add_argument("--port", type=int, default=4210, help="默认 4210，传 0 自动分配空闲端口")
+    parser.add_argument("--port", type=int, default=0 if packaged else 4210, help="传 0 自动分配空闲端口")
+    parser.add_argument("--no-browser", action="store_true", help="Windows 演示包只打印链接，不自动打开浏览器")
     args = parser.parse_args()
     if not 0 <= args.port <= 65535:
         parser.error("端口应在 0 到 65535 之间。")
@@ -110,16 +158,13 @@ def main():
         try:
             sock.bind(("127.0.0.1", args.port))
         except OSError:
-            parser.error("无法绑定当前端口，请使用 python demo.py --port 0 自动选择空闲端口。")
+            parser.error("无法绑定当前端口，请使用 --port 0 自动选择空闲端口。")
         host, port = sock.getsockname()
         origin = f"http://{host}" if port == 80 else f"http://{host}:{port}"
         app, url = prepare(Path(work), origin, port)
         config = uvicorn.Config(app, host=host, port=port, proxy_headers=False, access_log=False)
-        print("\n打开以下一次性链接进入沙发调研演示，无需注册或输入密码。")
-        print(url, flush=True)
-        print("请勿分享此链接。按 Ctrl+C 停止演示并清除临时数据。\n", flush=True)
         try:
-            uvicorn.Server(config).run(sockets=[sock])
+            DemoServer(config, url, packaged, args.no_browser).run(sockets=[sock])
         except KeyboardInterrupt:
             pass
         finally:

@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="/assets/language.js?v=2.3.67"></script>
   <title>登录 · 沃尔玛调研</title>
   <link rel="stylesheet" href="/assets/style.css">
-  <link rel="stylesheet" href="/assets/server.css?v=2.3.66">
-  <link rel="stylesheet" href="/assets/auth-design.css?v=2.3.66">
+  <link rel="stylesheet" href="/assets/server.css?v=2.3.67">
+  <link rel="stylesheet" href="/assets/auth-design.css?v=2.3.67">
   <link rel="icon" type="image/png" sizes="50x50" href="/assets/favicon.png?v=d8b2bac489e5">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=d8b2bac489e5">
 </head>
@@ -20,6 +21,7 @@
       </div>
     </section>
     <section class="auth-card">
+      <a class="auth-language" id="auth-language" href="?lang=en" hreflang="en">English</a>
       <h1 id="auth-title">登录调研工作台</h1>
       <p id="auth-hint" class="muted">可使用用户名或已绑定的邮箱登录。</p>
       <form id="auth-form">
@@ -49,7 +51,7 @@
             </button>
           </div>
         </div>
-        <label class="inline-check" id="remember-field"><input class="checkbox" id="remember-device" type="checkbox">在此设备保持登录 30 天</label>
+        <label class="inline-check" id="remember-field"><input class="checkbox" id="remember-device" type="checkbox"><span id="remember-text">在此设备保持登录 30 天</span></label>
         <p id="auth-message" role="status" hidden></p>
         <button class="btn primary auth-submit" id="auth-submit" type="submit">登录</button>
       </form>
@@ -57,7 +59,8 @@
       <p class="auth-foot">新账号需管理员审批开通。遇到登录问题请联系管理员。</p>
     </section>
   </main>
-  <script src="/assets/routes.js?v=2.3.66"></script><script src="/assets/session-privacy.js?v=2.3.66"></script>
-  <script src="/assets/login.js?v=2.3.66"></script>
+  <script src="/assets/routes.js?v=2.3.67"></script><script src="/assets/session-privacy.js?v=2.3.67"></script>
+  <script src="/assets/auth-language.js?v=2.3.67"></script>
+  <script src="/assets/login.js?v=2.3.67"></script>
 </body>
 </html>

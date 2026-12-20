@@ -20,6 +20,7 @@ from sqlalchemy import func, select, update
 from . import VERSION
 from . import database as db, keyword_batch, research as r
 from .auth import now
+from .public_url import normalize_public_url
 
 COMPANION = Path(__file__).resolve().parents[1] / "companion"
 LEASE_SECONDS = 120
@@ -32,6 +33,7 @@ MINIMUM_ASSISTANTS = {"keywords": "2.2.2", "top100": "2.3.4", "schedule": "2.3.5
 
 
 def configuration(public_url):
+    public_url = normalize_public_url(public_url)
     manifest = json.loads((COMPANION / "manifest.json").read_text(encoding="utf-8"))
     import base64
     digest = hashlib.sha256(base64.b64decode(manifest["key"])).hexdigest()[:32]
@@ -126,15 +128,10 @@ def release_notice(public_url):
 
 def archive(public_url="https://wmtnb.com"):
     """Bind the downloadable helper to the configured site, never a request header."""
+    public_url = normalize_public_url(public_url)
     origin = urlsplit(public_url)
-    host = origin.hostname or ""
-    if (not re.fullmatch(r"[a-z0-9][a-z0-9.-]*", host)
-            or origin.scheme not in ("http", "https")
-            or (origin.scheme == "http" and host not in ("localhost", "127.0.0.1", "testserver"))
-            or public_url != f"{origin.scheme}://{host}" + (f":{origin.port}" if origin.port else "")):
-        raise ValueError("请检查 PUBLIC_URL 的协议、域名和端口。")
     # Chrome host patterns omit the port. The worker checks the full sender origin.
-    pattern = f"{origin.scheme}://{host}/*"
+    pattern = f"{origin.scheme}://{origin.hostname}/*"
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for name in ["manifest.json", "background.js", "local-schedule.js", "README.md", "top100-parser.js",

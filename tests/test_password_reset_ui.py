@@ -30,6 +30,8 @@ def login_page():
         path = urlsplit(request.url).path
         if path == "/login":
             return route.fulfill(path=STATIC / "login.html")
+        if path == "/register/pending":
+            return route.fulfill(path=STATIC / "registration-pending.html")
         if path.startswith("/assets/"):
             return route.fulfill(path=STATIC / Path(path).name)
         if path == "/api/auth/config":
@@ -178,3 +180,34 @@ def test_reset_against_local_server(test_database_url, email_outbox, monkeypatch
         expect(page).to_have_url(origin + "/overview")
         assert page.request.get(origin + "/api/auth/me").json()["user"]["id"] == uid
         browser.close()
+
+def test_english_registration_link_requires_approval(login_page):
+    page, settings, posts = login_page
+    settings["registration_enabled"] = True
+    page.set_viewport_size({"width": 375, "height": 812})
+    page.goto(LOGIN + "&lang=en#register")
+    expect(page.locator("#auth-title")).to_have_text("Request an account")
+    expect(page.locator("#auth-hint")).to_contain_text("approve")
+    preview(page, "english-register")
+    page.locator("#username").fill("sofa_research")
+    page.locator("#register-email").fill(EMAIL)
+    page.get_by_role("button", name="Send code").click()
+    expect(page.locator("#auth-message")).to_contain_text("10 minutes")
+    page.locator("#register-code").fill("123456")
+    page.locator("#password").fill(PASSWORD)
+    page.locator("#confirm-password").fill(PASSWORD)
+    page.locator("#auth-submit").click()
+    expect(page.locator(".registration-status")).to_contain_text("awaiting administrator approval")
+    assert [url for url, _ in posts] == ["/api/auth/register/code", "/api/auth/register"]
+    page.locator("#auth-language").click()
+    expect(page.locator(".registration-status")).to_have_text("请等待管理员开通账号")
+
+
+def test_registration_link_respects_closed_registration(login_page):
+    page, settings, posts = login_page
+    page.goto(LOGIN + "#register")
+    expect(page.locator("#auth-submit")).to_be_enabled()
+    expect(page.locator("#auth-title")).to_have_text("登录调研工作台")
+    expect(page.locator("#register-email-fields")).to_be_hidden()
+    expect(page.locator("#switch-mode")).to_be_hidden()
+    assert not posts
