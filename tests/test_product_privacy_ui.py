@@ -24,8 +24,19 @@ def test_empty_product_input_and_shared_browser_account_switch(test_database_url
         with sync_playwright() as pw:
             browser = pw.chromium.launch(headless=True)
             context = browser.new_context()
-            context.on("page", lambda page: page.on("pageerror", lambda err: errors.append(str(err))))
+            context.on("page", lambda page: page.on("pageerror",
+                lambda err: errors.append(f"{page.url} · {err.stack or err}")))
             tab = context.new_page()
+
+            def early_input(route):
+                # A shared-browser login can reload this tab between pointer and
+                # keyboard events. Exercise the actual listeners before app.js loads.
+                response = route.fetch()
+                route.fulfill(response=response, body=response.text() + """
+                    document.body.click();
+                    document.dispatchEvent(new KeyboardEvent("keydown", {key:"Escape"}));
+                """)
+            tab.route("**/assets/agent.js*", early_input, times=1)
 
             def sign_in(page, name, *, show_notice=True):
                 page.goto(base+"/login")
@@ -99,7 +110,11 @@ def test_empty_product_input_and_shared_browser_account_switch(test_database_url
             tab.evaluate("dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}))")
             expect(tab.locator("#account-open")).to_have_text("alice")
             empty_product(tab)
-            # Logout must also invalidate other open account pages.
+            # The cookie-only switch may already have sent Bob's tab to the
+            # login page. Verify logout with two live pages of Alice's session.
+            second.goto(base + "/overview")
+            expect(second.locator("#account-open")).to_have_text("alice")
+            expect(second.locator("#product-table")).to_contain_text("alice confidential product")
             tab.locator("#logout").click()
             tab.wait_for_url(base+"/login")
             second.wait_for_url(base+"/login")

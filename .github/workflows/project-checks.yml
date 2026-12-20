@@ -37,7 +37,7 @@ jobs:
         run: |
           python -m pip install -r requirements-dev.txt
           python -m playwright install --with-deps chromium
-          python -m pytest -q tests/test_server.py tests/test_password_reset.py tests/test_password_reset_ui.py tests/test_desk_language_ui.py
+          python -m pytest -q tests/test_server.py tests/test_password_reset.py tests/test_password_reset_ui.py tests/test_desk_language_ui.py tests/test_product_privacy_ui.py
       - name: Build shared server image with placeholder settings
         env:
           DOMAIN: research.example.com

@@ -69,15 +69,19 @@ globalThis.agentDesk=(()=>{
       else if(!flight)el("input")?.focus({preventScroll:true});
     }catch(e){if(aside.isConnected)closeDrawer(true);throw e;}
   }
+  // The page can receive input before app.js initializes its selector helpers.
+  function drawerActive(){
+    return document.getElementById("ai-drawer")&&!document.querySelector("dialog[open]");
+  }
   document.addEventListener("keydown",e=>{
-    if(e.key==="Escape"&&!e.defaultPrevented&&!$("dialog[open]")&&$("#ai-drawer")){
+    if(e.key==="Escape"&&!e.defaultPrevented&&drawerActive()){
       if(root?.classList.contains("ai-open"))root.classList.remove("ai-open");
       else closeDrawer();
     }
   });
   document.addEventListener("click",e=>{
-    if($("#ai-drawer")&&!e.target.closest("#ai-drawer,#agent-toggle,#ask-agent,dialog")&&
-       e.target.isConnected&&!$("dialog[open]")&&!flight&&mode!=="settings")closeDrawer();
+    if(drawerActive()&&!e.target.closest("#ai-drawer,#agent-toggle,#ask-agent,dialog")&&
+       e.target.isConnected&&!flight&&mode!=="settings")closeDrawer();
   });
   function history(){
     const q=el("search").value.trim().toLowerCase();
